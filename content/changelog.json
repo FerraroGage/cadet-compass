@@ -1,5 +1,13 @@
 [
   {
+    "version": 10,
+    "date": "2026-12-02",
+    "branch": "usmc",
+    "changes": [
+      "Drill commands added from the drill manual, MCO 5060.20: which foot each marching command is given on, and what to do, for halts, steps, flanks, to the rear, column movements, obliques, eyes right and the color guard."
+    ]
+  },
+  {
     "version": 9,
     "date": "2026-11-25",
     "branch": "usmc",

@@ -46,13 +46,13 @@
   {/if}
 
   <div class="actions">
+    {#if current.id === 'drill'}<a class="act" href="#/tools/drill"><Icon name="drill" /><b>Drill commands</b><small>Which foot each command falls on</small></a>{/if}
     <a class="act" href="#/cards/{current.id}"><Icon name="cards" /><b>Flashcards</b><small>Study {current.name}, a few cards at a time</small></a>
     <a class="act" href="#/train/quiz?module={current.id}&n=10"><Icon name="quiz" /><b>Test yourself</b><small>10 questions on {current.name}</small></a>
     <a class="act" href="#/train/speed?module={current.id}"><Icon name="speed" /><b>Speed Round</b><small>Beat the clock on {current.name}</small></a>
     {#if current.id === 'uniform' && app.profile?.branch === 'usmc'}
       <a class="act" href="#/tools"><Icon name="tools" /><b>Uniform tools</b><small>Rack builder, placement guide, checklist</small></a>
     {/if}
-    {#if current.id === 'drill'}<a class="act" href="#/train/metronome"><Icon name="metronome" /><b>Drill metronome</b><small>Hear the cadence</small></a>{/if}
   </div>
 
   {#if current.id === 'uniform' && app.profile?.branch === 'usmc'}<UniformPhotos />{/if}

@@ -595,5 +595,893 @@
     "verified_on": "2026-11-13",
     "confidence": "high",
     "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-rule-right",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "The general rule: a movement to the right is commanded as the right foot strikes the deck, and a movement to the left as the left foot strikes. The preparatory command ends on that foot, a full count passes, and the command of execution falls on the same foot.",
+    "q": "While marching, on which foot is the command of execution given for a movement to the right?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 1, para 6g and 6h(1)(b)"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Platoon, HALT (at quick time or half step): Take one more step with the left foot, then bring the right heel against the left and stand at attention. Two counts.",
+    "q": "On which foot is \"Platoon, HALT\" given at quick time or half step?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 4 and 4a"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-double",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Platoon, HALT (at double time): Take one more 36-inch step with the right foot, a 30-inch step with the left while slowing to quick time, then bring the right heel against the left. Three counts.",
+    "q": "On which foot is \"Platoon, HALT\" given at double time?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 4b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-mark",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Platoon, HALT (while marking time): Take one 2-inch step in place with the left foot, then one with the right, and bring the right heel against the left.",
+    "q": "On which foot is \"Platoon, HALT\" given while marking time?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 4e"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-back",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Platoon, HALT (while marching backward): Take one more 15-inch step back with the left foot, then bring the right heel against the left.",
+    "q": "On which foot is \"Platoon, HALT\" given while marching backward?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 4d"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-side",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Platoon, HALT (while side stepping): Both the preparatory command and the command of execution are given when the heels are together. Take one more 12-inch step to the side, then bring the other heel against it.",
+    "q": "When is \"Platoon, HALT\" given while side stepping?",
+    "a": "When the heels are together",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 4c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-mark-time",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Mark Time, MARCH (while marching): Take one more 30-inch step as if halting, bring the heels together, and mark time with the opposite foot without losing cadence.",
+    "q": "On which foot is \"Mark Time, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 5 and 5b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-half-step",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Half Step, MARCH (while marching): Take one more 30-inch step, then march with 15-inch steps at quick time.",
+    "q": "On which foot is \"Half Step, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 7 and 7b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-forward-half",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Forward, MARCH (from half step): Take one more half step, then step off at quick time.",
+    "q": "On which foot is \"Forward, MARCH\" given from half step?",
+    "a": "Either foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 7c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-forward-mark",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Forward, MARCH (from mark time): Take one more step in place, then step off with a 30-inch step. The left foot is the suggested foot in Table 1-1.",
+    "q": "On which foot is \"Forward, MARCH\" given from mark time?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 1, table 1-1; ch. 2, sec. 2, para 5c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-double",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Double Time, MARCH (while marching): Take one more 30-inch step, then step off at double time, 180 steps a minute with 36-inch steps.",
+    "q": "On which foot is \"Double Time, MARCH\" given while marching?",
+    "a": "Either foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 3 and 3b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-change-step",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Change Step, MARCH: Take one more step. As the right foot comes forward, place its toe near the left heel and step out again with the left foot. This changes the count, not the rhythm.",
+    "q": "On which foot is \"Change Step, MARCH\" given?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 13"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-side-step",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Right Step, MARCH: Given only at a halt. Move the right foot 12 inches to the right, then place the left foot beside it, at quick time. Arms stay at the sides.",
+    "q": "When can \"Right Step, MARCH\" be given?",
+    "a": "Only at a halt",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 8"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-back-step",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Backward, MARCH: Given only at a halt. Take a 15-inch step back with the left foot, ball of the foot first, and keep marching backward.",
+    "q": "When can \"Backward, MARCH\" be given?",
+    "a": "Only at a halt",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 9"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-at-ease",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Route Step, MARCH: Given only at quick time. Troops no longer march in cadence but keep interval and distance, and may talk in a low voice. At Ease, MARCH is given the same way, but troops do not talk.",
+    "q": "On which foot is \"Route Step, MARCH\" given?",
+    "a": "Either foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 14 and 15"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-count",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Halts and steps",
+    "text": "Count Cadence, COUNT: Everyone counts cadence for 8 steps, starting when the left foot next strikes the deck.",
+    "q": "On which foot is \"Count Cadence, COUNT\" given?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 1, para 8c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-right-flank",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Flanks and to the rear",
+    "text": "By the Right Flank, MARCH (while marching): Take one more step, pivot 90 degrees right on the ball of the left foot, and step off 30 inches in the new direction with the right foot.",
+    "q": "On which foot is \"By the Right Flank, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 12 and 12b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-left-flank",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Flanks and to the rear",
+    "text": "By the Left Flank, MARCH (while marching): Take one more step, pivot 90 degrees left on the ball of the right foot, and step off 30 inches in the new direction with the left foot.",
+    "q": "On which foot is \"By the Left Flank, MARCH\" given while marching?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 12 and 12b"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-rear",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Flanks and to the rear",
+    "text": "To the Rear, MARCH (while marching): Take one more step, turn about to the right on the balls of both feet, and step off to the rear with the left foot. Only To the Rear, MARCH can be given next, to return to the original front.",
+    "q": "On which foot is \"To the Rear, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 2, para 11"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-column-right",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Column movements",
+    "text": "Column Right, MARCH (while marching): The leader takes one more 30-inch step, pivots 90 degrees right on the ball of the left foot, and steps off in the new direction. Everyone else marches to the spot where the leader pivoted and pivots there.",
+    "q": "On which foot is \"Column Right, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 14"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-column-left",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Column movements",
+    "text": "Column Left, MARCH (while marching): The leader takes one more 30-inch step, pivots 90 degrees left on the ball of the right foot, and steps off in the new direction. Everyone else pivots at the same spot.",
+    "q": "On which foot is \"Column Left, MARCH\" given while marching?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 14"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-column-half-right",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Column movements",
+    "text": "Column Half Right, MARCH (while marching): The same as column right, but the pivot is 45 degrees.",
+    "q": "On which foot is \"Column Half Right, MARCH\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 14d; ch. 1, para 6d(1)"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-column-half-left",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Column movements",
+    "text": "Column Half Left, MARCH (while marching): The same as column left, but the pivot is 45 degrees.",
+    "q": "On which foot is \"Column Half Left, MARCH\" given while marching?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 14d; ch. 1, para 6d(1)"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-right-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Right Oblique, MARCH: Take one more 30-inch step with the left foot, pivot 45 degrees right on the ball of the left foot, and march in the oblique. Keep your shoulders parallel to the cadet in front of you.",
+    "q": "On which foot is \"Right Oblique, MARCH\" given?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11a and 11c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-left-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Left Oblique, MARCH: Take one more 30-inch step with the right foot, pivot 45 degrees left on the ball of the right foot, and march in the oblique.",
+    "q": "On which foot is \"Left Oblique, MARCH\" given?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11a and 11c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-forward-right-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Forward, MARCH (to come out of a right oblique): Given on the foot toward the original front. Take one more step in the oblique, pivot back to the original front and keep marching.",
+    "q": "On which foot is \"Forward, MARCH\" given to come out of a right oblique?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11a and 11c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-forward-left-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Forward, MARCH (to come out of a left oblique): Given on the foot toward the original front. Take one more step in the oblique, pivot back to the original front and keep marching.",
+    "q": "On which foot is \"Forward, MARCH\" given to come out of a left oblique?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11a and 11c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-right-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Squad, HALT (in a right oblique): Take one more step in the oblique, pivot to the original front on the toe of the right foot, and place the left foot beside it at attention.",
+    "q": "On which foot is \"Squad, HALT\" given in a right oblique?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11d"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-halt-left-oblique",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "Squad, HALT (in a left oblique): Take one more step in the oblique, pivot to the original front on the toe of the left foot, and place the right foot beside it at attention.",
+    "q": "On which foot is \"Squad, HALT\" given in a left oblique?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11d"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-in-place-halt",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Obliques",
+    "text": "In Place, HALT (in an oblique): Halts the unit in two counts still facing the oblique, to correct errors. The only command that can follow is Resume, MARCH, which continues the oblique.",
+    "q": "On which foot is \"In Place, HALT\" given in an oblique?",
+    "a": "Either foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 8, para 11e and 11f"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-eyes-right",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Eyes right and left",
+    "text": "Eyes, RIGHT (while marching): Turn the head and eyes 45 degrees to the right, shoulders square to the front.",
+    "q": "On which foot is \"Eyes, RIGHT\" given while marching?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 1, para 3a and 3c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-eyes-left",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Eyes right and left",
+    "text": "Eyes, LEFT (while marching): Turn the head and eyes 45 degrees to the left, shoulders square to the front.",
+    "q": "On which foot is \"Eyes, LEFT\" given while marching?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 1,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 1, para 3c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-front-from-right",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Eyes right and left",
+    "text": "Ready, FRONT (from eyes right): Turn the head and eyes back to the front.",
+    "q": "On which foot is \"Ready, FRONT\" given from eyes right?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 1, para 3b and 3c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-front-from-left",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Eyes right and left",
+    "text": "Ready, FRONT (from eyes left): Turn the head and eyes back to the front.",
+    "q": "On which foot is \"Ready, FRONT\" given from eyes left?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 2, sec. 1, para 3b and 3c"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-cg-right-turn",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Color guard",
+    "text": "Right Turn, MARCH (to a color guard): The right flank member is a stationary pivot. The color guard half steps around to the right, keeping its alignment, and marks time when the turn is done. The senior color bearer then commands Forward, MARCH or Colors, HALT. Right foot is the suggested foot in Table 1-1.",
+    "q": "On which foot is \"Right Turn, MARCH\" given to a color guard?",
+    "a": "Right foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 7, sec. 2, para 1; ch. 1, table 1-1"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-cg-left-turn",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Color guard",
+    "text": "Left Turn, MARCH (to a color guard): The left flank member is a stationary pivot. The color guard half steps around to the left, keeping its alignment, and marks time when the turn is done. Left foot is the suggested foot in Table 1-1.",
+    "q": "On which foot is \"Left Turn, MARCH\" given to a color guard?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 7, sec. 2, para 1; ch. 1, table 1-1"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usmc.drill.cmd-cg-countermarch",
+    "branch": [
+      "usmc"
+    ],
+    "module": "drill",
+    "topic": "Color guard",
+    "text": "Countermarch, MARCH (to a color guard): Faces the color guard to the rear. Take one more step with the right foot, then the national color bearer pivots left, the organizational color bearer takes one half step and pivots right, the right rifle takes two and pivots left, and the left rifle takes three and pivots right. Everyone marks time in the new direction.",
+    "q": "On which foot is \"Countermarch, MARCH\" given to a color guard?",
+    "a": "Left foot",
+    "group": "drill-foot",
+    "difficulty": 2,
+    "source": {
+      "title": "MCO 5060.20, Marine Corps Drill and Ceremonies Manual (Enclosure 1)",
+      "publisher": "U.S. Marine Corps",
+      "url": "https://www.marines.mil/portals/1/Publications/MCO%205060.20_Enclosure%201_signed_EDD.pdf",
+      "locator": "Ch. 7, sec. 2, para 2"
+    },
+    "edition": "15 May 2019",
+    "effective_from": "2019-05-15",
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
   }
 ]

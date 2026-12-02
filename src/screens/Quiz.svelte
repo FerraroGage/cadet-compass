@@ -22,6 +22,7 @@
     quizzable(f, t) &&
     (!p('module') || f.module === p('module')) &&
     (!p('topic') || f.topic === p('topic')) &&
+    (!p('group') || f.group === p('group')) &&
     (!p('diff') || (f.difficulty ?? 2) === Number(p('diff'))) &&
     (p('pool') !== 'due' || (app.progress[f.id] && app.progress[f.id].due <= t)) &&
     (p('pool') !== 'missed' || (app.progress[f.id]?.lapses ?? 0) > 0 || placementMisses.has(f.id)) &&

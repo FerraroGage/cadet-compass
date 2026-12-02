@@ -15,7 +15,6 @@
   import RankStudy from './screens/RankStudy.svelte';
   import Order from './screens/Order.svelte';
   import Board from './screens/Board.svelte';
-  import Metronome from './screens/Metronome.svelte';
   import Profile from './screens/Profile.svelte';
   import EditProfile from './screens/EditProfile.svelte';
   import Learn from './screens/Learn.svelte';
@@ -25,6 +24,7 @@
   import RackBuilder from './screens/RackBuilder.svelte';
   import Checklist from './screens/Checklist.svelte';
   import Sizing from './screens/Sizing.svelte';
+  import DrillCommands from './screens/DrillCommands.svelte';
   import Tools from './screens/Tools.svelte';
   import Dev from './screens/Dev.svelte';
 
@@ -76,7 +76,7 @@
     ['profile', 'Profile', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
-  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'train' && parts[1] === 'metronome' ? 'tools' : section);
+  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section);
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
   let navDir = $state('fwd'), navWas = 0;
@@ -129,6 +129,7 @@
           {:else if parts[1] === 'checklist'}<Checklist />
           {:else if parts[1] === 'placement'}<UniformGuide />
           {:else if parts[1] === 'sizing'}<Sizing />
+          {:else if parts[1] === 'drill'}<DrillCommands />
           {:else}<Tools />{/if}
         {:else if section === 'ranks'}
           <RankStudy tab={parts[1]} />
@@ -142,7 +143,6 @@
           {:else if parts[1] === 'match'}<Match {params} />
           {:else if parts[1] === 'order'}<Order which={parts[2]} set={params.get('set')} />
           {:else if parts[1] === 'board'}<Board />
-          {:else if parts[1] === 'metronome'}<Metronome />
           {:else}<Train custom={parts[1] === 'custom'} />{/if}
         {:else if section === 'profile'}
           {#if parts[1] === 'edit'}<EditProfile />{:else}<Profile />{/if}

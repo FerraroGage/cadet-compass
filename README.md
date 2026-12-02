@@ -15,6 +15,16 @@ The app runs guest-only until you connect a Supabase project (free tier).
 3. Authentication > Providers: Email is on by default. For Google, turn on the Google provider and add a Google OAuth client ID and secret (Google Cloud Console, free).
 4. Authentication > URL Configuration: set Site URL to where the app is hosted, and add `http://localhost:5173` and `http://localhost:4173` to the redirect URLs for local testing.
 5. Copy `.env.example` to `.env` and fill in the project URL and anon key. Rebuild.
+6. For the published site and the APK: GitHub repo > Settings > Secrets and variables > Actions > Variables, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (both are public values). Add the site's address and `https://localhost` (the APK) to the redirect URLs.
+
+Supabase settings worth turning on (all free):
+
+- Authentication > Sign In / Providers > Email: keep "Confirm email" on, and set the minimum password length to 8.
+- Authentication > URL Configuration: list only the app's own addresses as redirect URLs. Any other address could receive sign-in links.
+- Authentication > Attack Protection: turn on CAPTCHA (Cloudflare Turnstile is free) once the app sends a CAPTCHA token; until then leave it off or sign-up stops working.
+- Project Settings > Data API: expose only the `public` schema.
+
+Classes and leaderboards are in the same `schema.sql`. The class tables cannot be read or written by the app at all; every action is a database function that checks the caller first. `npm test` runs `supabase/schema.test.ts`, which loads the schema into a local Postgres set up like Supabase and tries to get around those rules. Run it after any change to the schema.
 
 Never put the `service_role` key in this repo or in `.env`. XP is worked out in the database by `award_xp`; the app never sends a point value. Keep `src/lib/xp.ts` and `src/lib/names.ts` in step with the matching functions in `supabase/schema.sql`.
 

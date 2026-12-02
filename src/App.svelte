@@ -17,6 +17,7 @@
   import Board from './screens/Board.svelte';
   import Profile from './screens/Profile.svelte';
   import EditProfile from './screens/EditProfile.svelte';
+  import Classes from './screens/Classes.svelte';
   import Learn from './screens/Learn.svelte';
   import Speed from './screens/Speed.svelte';
   import Match from './screens/Match.svelte';
@@ -145,7 +146,7 @@
           {:else if parts[1] === 'board'}<Board />
           {:else}<Train custom={parts[1] === 'custom'} />{/if}
         {:else if section === 'profile'}
-          {#if parts[1] === 'edit'}<EditProfile />{:else}<Profile />{/if}
+          {#if parts[1] === 'edit'}<EditProfile />{:else if parts[1] === 'classes'}<Classes />{:else}<Profile />{/if}
         {:else if section === 'settings'}
           <Settings page={parts[1] ?? ''} />
         {:else}

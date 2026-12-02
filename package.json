@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.6.2",
+    "@electric-sql/pglite": "0.5.16",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@tsconfig/svelte": "^5.0.9",
     "@types/node": "^26.6.6",

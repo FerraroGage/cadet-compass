@@ -28,11 +28,12 @@
   };
   // Rank Study sets, named service-kind: the ordered facts of the group where there are some, else the rank chart.
   // svelte-ignore state_referenced_locally (the screen is rebuilt whenever the address changes)
-  const [setService, setKind] = (set ?? '').split('-') as [Service, 'enlisted' | 'officer'];
-  const picked: [string, string[], string] | undefined = which === 'ranks' && setService in CHARTS && (setKind === 'enlisted' || setKind === 'officer')
+  const setName = set ?? '', ranksGame = which === 'ranks';
+  const [setService, setKind] = setName.split('-') as [Service, 'enlisted' | 'officer'];
+  const picked: [string, string[], string] | undefined = ranksGame && setService in CHARTS && (setKind === 'enlisted' || setKind === 'officer')
     ? [`${isCadet(setService) ? 'Cadet' : SERVICE_NAMES[setService]} ${setKind === 'officer' ? 'officers' : 'enlisted'}`,
-       ordered(`rank-${set}`).length ? ordered(`rank-${set}`).map((f) => f.a) : chart(setService, setKind),
-       first(`rank-${set}`) || (setService === 'cadet' ? 'usmc.ranks.bn-cdr' : citeFor(setService))]
+       ordered(`rank-${setName}`).length ? ordered(`rank-${setName}`).map((f) => f.a) : chart(setService, setKind),
+       first(`rank-${setName}`) || (setService === 'cadet' ? 'usmc.ranks.bn-cdr' : citeFor(setService))]
     : undefined;
   if (picked) GAMES.ranks = { title: picked[0] + ': put in order', task: 'Put these ranks in order, senior at the top.', items: picked[1], cite: picked[2] };
   // svelte-ignore state_referenced_locally (the screen is rebuilt whenever the address changes)

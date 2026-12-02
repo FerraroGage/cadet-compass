@@ -126,6 +126,36 @@ export async function signOut() {
   await wipeLocal();
 }
 
+// ---- Classes and leaderboards ----------------------------------------------------
+// Every call goes through a database function that checks the caller (supabase/schema.sql). The app cannot
+// read the class tables, and it only ever gets names, avatars and XP this week back.
+
+export interface ClassRow { class_id: string; name: string; owner: boolean; members: number; join_code: string | null }
+export interface BoardRow { member: string; name: string; avatar: number; points: number; me: boolean; owner: boolean }
+export interface LinkedRow { class_id: string; name: string; members: number; points: number; mine: boolean }
+
+/** Calls a class function. Returns its data, or a message to show. */
+async function call<T>(fn: string, args: Record<string, unknown> = {}): Promise<{ data?: T; error?: string }> {
+  if (!configured || !app.user) return { error: 'Sign in to use classes.' };
+  if (!navigator.onLine) return { error: 'No connection. Try again when you are online.' };
+  const { data, error } = await (await sb()).rpc(fn, args);
+  return error ? { error: plain(error) } : { data: data as T };
+}
+const one = <T>(r: { data?: T[]; error?: string }) => ({ data: r.data?.[0], error: r.error });
+
+export const myClasses = () => call<ClassRow[]>('my_classes');
+/** Sends any waiting XP first, so the board counts this cadet's latest work. */
+export const classBoard = async (id: string) => (await sync(), call<BoardRow[]>('class_board', { p_class: id }));
+export const linkedBoard = (id: string) => call<LinkedRow[]>('linked_board', { p_class: id });
+export const createClass = async (name: string) => one(await call<{ class_id: string; join_code: string; problem: string | null }[]>('create_class', { p_name: name }));
+export const joinClass = async (code: string) => one(await call<{ class_id: string | null; problem: string | null }[]>('join_class', { p_code: code }));
+export const leaveClass = (id: string) => call('leave_class', { p_class: id });
+export const removeMember = (member: string) => call('remove_member', { p_member: member });
+export const resetCode = (id: string) => call<string>('reset_code', { p_class: id });
+export const makeLinkCode = (id: string) => call<string>('make_link_code', { p_class: id });
+export const linkClass = (id: string, code: string) => call<string | null>('link_class', { p_class: id, p_code: code });
+export const unlinkClass = (id: string, other: string) => call('unlink_class', { p_class: id, p_other: other });
+
 /** Deletes the account and every row that belongs to it on the server, then clears this device. */
 export async function deleteAccount(): Promise<string> {
   const c = await sb();

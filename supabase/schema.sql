@@ -80,21 +80,32 @@ create trigger on_auth_user_created after insert on auth.users for each row exec
 -- ---- Display names -----------------------------------------------------------
 -- The same check as src/lib/names.ts. Keep the two word lists the same.
 
-create or replace function public.clean_name() returns trigger
-language plpgsql set search_path = '' as $$
+-- What is wrong with a name, or null if it is fine. Display names and class names both use it.
+create or replace function public.name_problem(t text, hi integer) returns text
+language plpgsql immutable set search_path = '' as $$
 declare
-  plain text := translate(lower(trim(new.display_name)), '013457@$!8', 'oieastasib');
+  plain text := translate(lower(trim(t)), '013457@$!8', 'oieastasib');
   squeezed text := regexp_replace(regexp_replace(plain, '[^a-z]', '', 'g'), '(.)\1+', '\1', 'g');
 begin
-  new.display_name := trim(new.display_name);
-  if char_length(new.display_name) not between 2 and 20 or new.display_name !~ '^[[:alnum:] ._-]+$' then
-    raise exception 'Use 2 to 20 letters, numbers, spaces, dots, dashes or underscores.';
+  if t is null or char_length(trim(t)) not between 2 and hi or trim(t) !~ '^[[:alnum:] ._-]+$' then
+    return format('Use 2 to %s letters, numbers, spaces, dots, dashes or underscores.', hi);
   end if;
   -- squeezed has repeated letters collapsed, so the words are written that way here.
   if squeezed ~ '(fuck|shit|bitch|cunt|niger|niga|fagot|retard|whore|slut|ashole|pusy|penis|vagina|porn|nazi|hitler|bastard|jiz|dildo|molest|suicide)'
      or plain ~ '(^|[^a-z])(kkk|ass|dick|cock|rape|pedo|wank|sex|fag|cum|tit|tits|hoe|admin|moderator|mod|staff|official|instructor|support)($|[^a-z])' then
-    raise exception 'Pick a different name. That one is not allowed.';
+    return 'Pick a different name. That one is not allowed.';
   end if;
+  return null;
+end $$;
+revoke all on function public.name_problem(text, integer) from public, anon, authenticated;
+
+-- security definer so the trigger can call name_problem, which no app role may call directly.
+create or replace function public.clean_name() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare problem text := public.name_problem(new.display_name, 20);
+begin
+  if problem is not null then raise exception '%', problem; end if;
+  new.display_name := trim(new.display_name);
   return new;
 end $$;
 drop trigger if exists profiles_clean_name on public.profiles;
@@ -169,3 +180,321 @@ begin
 end $$;
 revoke all on function public.delete_account() from public, anon;
 grant execute on function public.delete_account() to authenticated;
+
+-- ==== Classes and leaderboards =================================================
+-- Rules this section enforces:
+--   1. No app role can read or write the class tables directly: they have row-level security on and no
+--      policies, and every privilege is revoked. All reads and changes go through the functions below,
+--      and each one checks who is asking before it does anything.
+--   2. Members see only a class's name, its members' display names and avatars, and weekly XP.
+--      Never an email, an account id or a region. Members are handled by a random member id.
+--   3. Join and link codes are made here, from 10 characters of a 31-symbol alphabet (about 50 bits).
+--      Wrong codes are limited to 10 an hour per account, so codes cannot be guessed by script.
+--   4. Limits: 60 members a class, 5 classes joined, 3 classes owned, 5 classes created a day,
+--      5 linked classes. A link code works once and only for a day.
+--   5. Linked classes see each other's name, member count and weekly XP totals, never anyone's name.
+-- Weekly XP is the sum of points the server awarded (award_xp) since Monday, so it cannot be typed in.
+
+create table if not exists public.classes (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) <= 30),
+  owner uuid not null references auth.users on delete cascade,
+  join_code text not null unique check (join_code ~ '^[A-Z0-9]{10}$'),
+  link_code text unique check (link_code ~ '^[A-Z0-9]{10}$'),
+  link_expires timestamptz,
+  created_at timestamptz not null default now()
+);
+create index if not exists classes_owner on public.classes (owner);
+
+create table if not exists public.class_members (
+  id uuid primary key default gen_random_uuid(),
+  class_id uuid not null references public.classes on delete cascade,
+  user_id uuid not null references auth.users on delete cascade,
+  joined_at timestamptz not null default now(),
+  unique (class_id, user_id)
+);
+create index if not exists class_members_user on public.class_members (user_id);
+
+create table if not exists public.class_links (
+  a uuid not null references public.classes on delete cascade,
+  b uuid not null references public.classes on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (a, b),
+  check (a < b)
+);
+create index if not exists class_links_b on public.class_links (b);
+
+-- Wrong codes and new classes, counted per account for the limits above. Rows older than a day are cleared.
+create table if not exists public.class_attempts (
+  user_id uuid not null references auth.users on delete cascade,
+  kind text not null check (kind in ('code', 'create')),
+  at timestamptz not null default now()
+);
+create index if not exists class_attempts_user on public.class_attempts (user_id, kind, at);
+
+alter table public.classes enable row level security;
+alter table public.class_members enable row level security;
+alter table public.class_links enable row level security;
+alter table public.class_attempts enable row level security;
+revoke all on public.classes, public.class_members, public.class_links, public.class_attempts from public, anon, authenticated;
+
+-- ---- Helpers (no app role may call these) -----------------------------------
+
+-- A random code. gen_random_uuid() is cryptographically random; bytes of 248 and up are skipped so every symbol is equally likely.
+-- Version 4 UUIDs fix the high bits of bytes 6 and 8, so only the other 14 bytes are used.
+create or replace function public.new_code() returns text
+language plpgsql volatile set search_path = '' as $$
+declare
+  alphabet constant text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  code text := '';
+  bytes bytea;
+  b integer;
+begin
+  while char_length(code) < 10 loop
+    bytes := uuid_send(gen_random_uuid());
+    for i in 0..15 loop
+      continue when i in (6, 8);
+      b := get_byte(bytes, i);
+      if b < 248 and char_length(code) < 10 then code := code || substr(alphabet, b % 31 + 1, 1); end if;
+    end loop;
+  end loop;
+  return code;
+end $$;
+
+-- A typed code, cleaned: capitals, no spaces or dashes. Anything else is not a code.
+create or replace function public.tidy_code(p text) returns text
+language sql immutable set search_path = '' as $$
+  select case when c ~ '^[A-Z0-9]{10}$' then c end from (select upper(regexp_replace(coalesce(p, ''), '[[:space:]-]', '', 'g')) as c) x
+$$;
+
+-- True when this account has used up its wrong-code tries for the hour. Also clears old rows.
+create or replace function public.too_many_tries(uid uuid) returns boolean
+language plpgsql set search_path = '' as $$
+begin
+  delete from public.class_attempts where user_id = uid and at < now() - interval '1 day';
+  return (select count(*) from public.class_attempts where user_id = uid and kind = 'code' and at > now() - interval '1 hour') >= 10;
+end $$;
+
+create or replace function public.is_member(uid uuid, cid uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select exists (select 1 from public.class_members m where m.user_id = uid and m.class_id = cid)
+$$;
+
+create or replace function public.is_owner(uid uuid, cid uuid) returns boolean
+language sql stable set search_path = '' as $$
+  select exists (select 1 from public.classes c where c.id = cid and c.owner = uid)
+$$;
+
+-- Points the server awarded this week (Monday on), per account.
+create or replace function public.week_points(uid uuid) returns integer
+language sql stable set search_path = '' as $$
+  select coalesce(sum(e.pts), 0)::integer from public.xp_events e where e.user_id = uid and e.day >= date_trunc('week', current_date)::date
+$$;
+
+-- A fresh code that no class uses yet.
+create or replace function public.unused_code() returns text
+language plpgsql volatile set search_path = '' as $$
+declare code text;
+begin
+  loop
+    code := public.new_code();
+    exit when not exists (select 1 from public.classes c where c.join_code = code or c.link_code = code);
+  end loop;
+  return code;
+end $$;
+
+revoke all on function public.new_code(), public.tidy_code(text), public.too_many_tries(uuid), public.is_member(uuid, uuid),
+  public.is_owner(uuid, uuid), public.week_points(uuid), public.unused_code() from public, anon, authenticated;
+
+-- ---- What the app may call ---------------------------------------------------
+-- Problems come back as a message instead of an error where a failed try has to be counted:
+-- an error would undo the row that counts it.
+
+create or replace function public.create_class(p_name text) returns table (class_id uuid, join_code text, problem text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  bad text := public.name_problem(p_name, 30);
+  cid uuid;
+  code text;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  perform 1 from public.profiles p where p.id = uid for update; -- one change at a time per account, so the limits hold
+  if bad is not null then return query select null::uuid, null::text, bad; return; end if;
+  if (select count(*) from public.classes c where c.owner = uid) >= 3 then
+    return query select null::uuid, null::text, 'You can run up to 3 classes. Delete one first.'; return;
+  end if;
+  if (select count(*) from public.class_members m where m.user_id = uid) >= 5 then
+    return query select null::uuid, null::text, 'You are in 5 classes, the most allowed. Leave one first.'; return;
+  end if;
+  if (select count(*) from public.class_attempts a where a.user_id = uid and a.kind = 'create' and a.at > now() - interval '1 day') >= 5 then
+    return query select null::uuid, null::text, 'You have made 5 classes today. Try again tomorrow.'; return;
+  end if;
+  code := public.unused_code();
+  insert into public.classes (name, owner, join_code) values (trim(p_name), uid, code) returning id into cid;
+  insert into public.class_members (class_id, user_id) values (cid, uid);
+  insert into public.class_attempts (user_id, kind) values (uid, 'create');
+  return query select cid, code, null::text;
+end $$;
+
+create or replace function public.join_class(p_code text) returns table (class_id uuid, problem text)
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  code text := public.tidy_code(p_code);
+  cid uuid;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  perform 1 from public.profiles p where p.id = uid for update;
+  if public.too_many_tries(uid) then
+    return query select null::uuid, 'Too many wrong codes. Wait an hour and try again.'; return;
+  end if;
+  select c.id into cid from public.classes c where c.join_code = code;
+  if cid is null then
+    insert into public.class_attempts (user_id, kind) values (uid, 'code');
+    return query select null::uuid, 'No class has that code. Check it with whoever runs the class.'; return;
+  end if;
+  if public.is_member(uid, cid) then return query select cid, null::text; return; end if;
+  if (select count(*) from public.class_members m where m.user_id = uid) >= 5 then
+    return query select null::uuid, 'You are in 5 classes, the most allowed. Leave one first.'; return;
+  end if;
+  perform 1 from public.classes c where c.id = cid for update; -- so two cadets cannot both take the last seat
+  if (select count(*) from public.class_members m where m.class_id = cid) >= 60 then
+    return query select null::uuid, 'That class is full.'; return;
+  end if;
+  insert into public.class_members (class_id, user_id) values (cid, uid);
+  return query select cid, null::text;
+end $$;
+
+-- The caller's classes. The join code is shown only to the class's owner.
+create or replace function public.my_classes() returns table (class_id uuid, name text, owner boolean, members integer, join_code text)
+language plpgsql security definer stable set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  return query
+    select c.id, c.name, c.owner = uid, (select count(*)::integer from public.class_members x where x.class_id = c.id),
+           case when c.owner = uid then c.join_code end
+    from public.classes c join public.class_members m on m.class_id = c.id and m.user_id = uid
+    order by m.joined_at;
+end $$;
+
+-- A class's members, most XP this week first. Only members can see it.
+create or replace function public.class_board(p_class uuid) returns table (member uuid, name text, avatar smallint, points integer, me boolean, owner boolean)
+language plpgsql security definer stable set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_member(uid, p_class) then raise exception 'Not a member of that class.'; end if;
+  return query
+    select m.id, p.display_name, p.avatar, public.week_points(m.user_id), m.user_id = uid, c.owner = m.user_id
+    from public.class_members m join public.profiles p on p.id = m.user_id join public.classes c on c.id = m.class_id
+    where m.class_id = p_class
+    order by 4 desc, 2;
+end $$;
+
+-- Leaving a class you run deletes it, with everyone's membership; the app warns first.
+create or replace function public.leave_class(p_class uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if public.is_owner(uid, p_class) then delete from public.classes where id = p_class;
+  else delete from public.class_members where class_id = p_class and user_id = uid;
+  end if;
+end $$;
+
+create or replace function public.remove_member(p_member uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  delete from public.class_members m using public.classes c
+   where m.id = p_member and c.id = m.class_id and c.owner = uid and m.user_id <> uid;
+  if not found then raise exception 'Only the person who runs the class can remove members.'; end if;
+end $$;
+
+-- A new join code, for when the old one got out. Members already in stay in.
+create or replace function public.reset_code(p_class uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); code text;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_owner(uid, p_class) then raise exception 'Only the person who runs the class can do that.'; end if;
+  code := public.unused_code();
+  update public.classes set join_code = code where id = p_class;
+  return code;
+end $$;
+
+-- A one-time code another class's owner can use, within a day, to link the two classes.
+create or replace function public.make_link_code(p_class uuid) returns text
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid(); code text;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_owner(uid, p_class) then raise exception 'Only the person who runs the class can do that.'; end if;
+  code := public.unused_code();
+  update public.classes set link_code = code, link_expires = now() + interval '1 day' where id = p_class;
+  return code;
+end $$;
+
+create or replace function public.link_class(p_class uuid, p_code text) returns text
+language plpgsql security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  code text := public.tidy_code(p_code);
+  other uuid;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_owner(uid, p_class) then raise exception 'Only the person who runs the class can do that.'; end if;
+  perform 1 from public.profiles p where p.id = uid for update;
+  if public.too_many_tries(uid) then return 'Too many wrong codes. Wait an hour and try again.'; end if;
+  select c.id into other from public.classes c where c.link_code = code and c.link_expires > now() and c.id <> p_class;
+  if other is null then
+    insert into public.class_attempts (user_id, kind) values (uid, 'code');
+    return 'That link code is wrong or has expired. Ask for a new one.';
+  end if;
+  if exists (select 1 from public.class_links l where l.a = least(p_class, other) and l.b = greatest(p_class, other)) then
+    return null;
+  end if;
+  if (select count(*) from public.class_links l where p_class in (l.a, l.b)) >= 5
+     or (select count(*) from public.class_links l where other in (l.a, l.b)) >= 5 then
+    return 'A class can be linked to 5 others at most.';
+  end if;
+  insert into public.class_links (a, b) values (least(p_class, other), greatest(p_class, other));
+  update public.classes set link_code = null, link_expires = null where id = other; -- one use only
+  return null;
+end $$;
+
+create or replace function public.unlink_class(p_class uuid, p_other uuid) returns void
+language plpgsql security definer set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_owner(uid, p_class) then raise exception 'Only the person who runs the class can do that.'; end if;
+  delete from public.class_links where a = least(p_class, p_other) and b = greatest(p_class, p_other);
+end $$;
+
+-- This class and the classes linked to it: totals only, never a person.
+create or replace function public.linked_board(p_class uuid) returns table (class_id uuid, name text, members integer, points integer, mine boolean)
+language plpgsql security definer stable set search_path = '' as $$
+declare uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if not public.is_member(uid, p_class) then raise exception 'Not a member of that class.'; end if;
+  return query
+    select c.id, c.name, (select count(*)::integer from public.class_members m where m.class_id = c.id),
+           (select coalesce(sum(public.week_points(m.user_id)), 0)::integer from public.class_members m where m.class_id = c.id),
+           c.id = p_class
+    from public.classes c
+    where c.id = p_class
+       or c.id in (select l.b from public.class_links l where l.a = p_class union select l.a from public.class_links l where l.b = p_class)
+    order by 4 desc;
+end $$;
+
+revoke all on function public.create_class(text), public.join_class(text), public.my_classes(), public.class_board(uuid),
+  public.leave_class(uuid), public.remove_member(uuid), public.reset_code(uuid), public.make_link_code(uuid),
+  public.link_class(uuid, text), public.unlink_class(uuid, uuid), public.linked_board(uuid) from public, anon;
+grant execute on function public.create_class(text), public.join_class(text), public.my_classes(), public.class_board(uuid),
+  public.leave_class(uuid), public.remove_member(uuid), public.reset_code(uuid), public.make_link_code(uuid),
+  public.link_class(uuid, text), public.unlink_class(uuid, uuid), public.linked_board(uuid) to authenticated;

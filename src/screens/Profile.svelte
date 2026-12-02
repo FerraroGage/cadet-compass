@@ -44,7 +44,7 @@
   <span class="meter"><i style="width: {(lv.into / lv.span) * 100}%"></i></span>
 </div>
 
-<div class="row"><a class="btn wide" href="#/profile/edit">Edit profile</a></div>
+<div class="row"><a class="btn wide" href="#/profile/edit">Edit profile</a>{#if configured}<a class="btn wide" href="#/profile/classes">Classes</a>{/if}</div>
 
 <h2>Badges <span class="label">{list.filter((b) => b.earned).length} of {list.length}</span></h2>
 <ul class="badges">

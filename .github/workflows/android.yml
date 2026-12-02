@@ -22,6 +22,10 @@ jobs:
       - run: npm run content:check
       - run: npm test
       - run: npm run build
+        # Public project URL and anon key, from repository variables. Unset, the build is guest-only.
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       - run: npx cap sync android
       - uses: actions/setup-java@v4
         with:

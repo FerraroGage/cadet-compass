@@ -73,10 +73,6 @@ a { color: var(--navy); text-underline-offset: 3px; }
 .band .brand img { height: 36px; width: auto; } /* no display here: the light/dark logo rules decide which one shows */
 .chip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; }
 .chip svg { flex: none; }
-.band .gear { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border-radius: 50%; color: var(--ink-2); transition: background 0.15s, color 0.15s; }
-.band .gear svg { transition: transform 0.4s var(--ease); }
-.band .gear:hover svg, .band .gear[aria-current] svg { transform: rotate(60deg); }
-.band .gear:active, .band .gear[aria-current] { background: var(--fill); color: var(--navy); }
 .notice { border-radius: var(--r); background: var(--gold-tint); border: 2px solid var(--gold); padding: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 2); }
 
 /* Card with a numbered heading */
@@ -282,7 +278,7 @@ nav.bar a[aria-current='page'] svg { transform: translateY(-2px) scale(1.12); }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
 
 @media print {
-  #splash, .band .gear, .band .chip, .toast, nav.bar, .tabs, .btn, .row { display: none; }
+  #splash, .band .pm, .band .chip, .toast, nav.bar, .tabs, .btn, .row { display: none; }
   body { background: #fff; font-size: 10.5pt; }
   .sheet { max-width: none; padding: 0; }
   .band { position: static; border-bottom: 1pt solid #000; }

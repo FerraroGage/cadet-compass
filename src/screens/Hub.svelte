@@ -1,6 +1,7 @@
 <script lang="ts">
   // Home: today's goal, level and a short plan. Reference tables are on Learn.
-  import { app, facts, today, fmtDate, level, streak, branchName } from '../lib/store.svelte';
+  import { app, facts, today, fmtDate, level, streak, branchName, save, xpTotal } from '../lib/store.svelte';
+  import { configured } from '../lib/backend';
   import { MODULES, quizzable, modulePriority, summarize } from '../lib/quiz';
   import Icon from '../lib/Icon.svelte';
 
@@ -28,12 +29,24 @@
     [quiz, `Quiz: ${focus.name}`, 'Pass with 70 percent. More XP for a higher score.', 'up to +30 XP', 'quiz'],
   ].filter(Boolean) as string[][]);
   const R = 34, C = 2 * Math.PI * R;
+  // Guests are asked now and then to make an account, so a lost phone does not take their progress with it.
+  // "Not now" puts it off for 5 days.
+  const NUDGE_DAYS = 5;
+  const nudge = $derived(configured && !app.user && xpTotal() > 0 && (!app.nudgeAt || (Date.parse(t) - Date.parse(app.nudgeAt)) / 864e5 >= NUDGE_DAYS));
 </script>
 
 <h1>{p.name === 'Cadet' ? 'Welcome, cadet' : `Welcome, ${p.name}`}</h1>
 <p class="label">{[branchName(p.branch) + ' JROTC', p.level, p.region].filter(Boolean).join(' / ')}</p>
 {#if p.eventType && days !== null && days >= 0}
   <p class="notice"><strong>{p.eventType}</strong> in {days} {days === 1 ? 'day' : 'days'}, on {fmtDate(p.eventDate)}.</p>
+{/if}
+
+{#if nudge}
+  <div class="nudge" role="region" aria-label="Save your progress">
+    <h2>Save your progress</h2>
+    <p>Your {xpTotal()} XP{streak() ? ` and ${streak()}-day streak are` : ' is'} only on this device. A free account keeps {streak() ? 'them' : 'it'} safe if you lose or change phones, and lets you join your class's leaderboard.</p>
+    <div class="row"><a class="btn primary" href="#/login?mode=up&next=/hub">Create account</a><button class="btn link" onclick={() => save('nudgeAt', t)}>Not now</button></div>
+  </div>
 {/if}
 
 {#if !cards.length}
@@ -72,3 +85,9 @@
 {/if}
 
 <p class="help" style="margin-top: 24px">Your instructor and your unit's standing orders outrank anything in this app. Cadet Compass is an unofficial study aid.</p>
+
+<style>
+  .nudge { margin-top: 16px; padding: 16px; border: 2px solid var(--gold); border-radius: var(--r); background: var(--gold-tint); }
+  .nudge h2 { margin: 0; }
+  .nudge p { margin: 6px 0 0; }
+</style>

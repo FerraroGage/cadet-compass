@@ -4,7 +4,6 @@
   import { app } from '../lib/store.svelte';
   import * as api from '../lib/backend';
   import Avatar from '../lib/Avatar.svelte';
-  import Account from './Account.svelte';
 
   let classes = $state<api.ClassRow[]>([]);
   let current = $state<string | null>(null);
@@ -113,7 +112,7 @@
   <p class="notice">Classes need accounts, which are not turned on in this copy of the app yet.</p>
 {:else if !app.user}
   <p class="notice">Make a free account or sign in to join a class. Classmates see only your display name, avatar and XP this week.</p>
-  <Account />
+  <div class="row"><a class="btn primary wide" href="#/login?mode=up&next=/profile/classes">Create account</a><a class="btn wide" href="#/login?mode=in&next=/profile/classes">Sign in</a></div>
 {:else}
   {#if msg}<p class="err" role="alert">{msg}</p>{/if}
   {#if ok}<p class="notice" role="status">{ok}</p>{/if}

@@ -9,7 +9,6 @@
   import type { Fact } from '../lib/bundle';
   import { TERMS } from '../legal/terms';
   import { configured } from '../lib/backend';
-  import Account from './Account.svelte';
   import Skip from '../lib/Skip.svelte';
 
   const STEPS = ['splash', 'branch', 'region', 'level', 'goal', 'exp', 'time', 'theme', 'test', 'build', 'results', 'remind', 'account'] as const;
@@ -20,8 +19,9 @@
 
   let step = $state<Step>(STEPS.includes(app.step as Step) ? (app.step as Step) : 'splash');
   let dir = $state(1);
-  let signingIn = $state(false);
-  let agreed = $state(false);
+  let agreed = $state(!!app.terms);
+  // Signed in before setup (a new account): the welcome screen has done its job.
+  $effect(() => { if (app.user && step === 'splash') void show('branch', 1); });
   const p = $state<Profile>({ ...BLANK, ...$state.snapshot(app.profile) });
   const t = today();
   const slide = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 240;
@@ -158,7 +158,6 @@
             <p>Find your way through JROTC.</p>
             <span class="help">Ranks, ribbons, chain of command, uniform, drill and general knowledge. An unofficial study aid.</span>
           </div>
-          {#if signingIn}<Account start="in" />{/if}
 
         {:else if step === 'branch'}
           <h1 tabindex="-1">Which JROTC program are you in?</h1>
@@ -281,12 +280,18 @@
 
         {:else if step === 'account'}
           <h1 tabindex="-1">Save your progress</h1>
-          <p>Make a free account to keep your progress if you change phones, or carry on as a guest and make one later. Nothing you have done so far is lost either way.</p>
+          {#if app.user}
+            <p>You are signed in as <strong>{app.user.email}</strong>. Your plan and progress are saved to your account.</p>
+          {:else}
+            <p>Make a free account to keep your progress on any phone and join your class, or use a guest profile that stays on this device. You can make an account later and nothing is lost.</p>
+          {/if}
           <label class="opt" style="margin-top: 8px">
             <input type="checkbox" bind:checked={agreed} />
             <span>I am 13 or older and I agree to the <a href="#/settings/terms">Terms of Service</a> and <a href="#/settings/privacy">Privacy Policy</a>. <small>Cadet Compass is an unofficial study aid, not endorsed by any military service.</small></span>
           </label>
-          <Account {agreed} />
+          {#if configured && !app.user}
+            <div class="row"><a class="btn wide" href="#/login?mode=up">Create account</a><a class="btn wide" href="#/login?mode=in">Sign in</a></div>
+          {/if}
         {/if}
       </section>
     {/key}
@@ -296,8 +301,13 @@
     <div class="ob-foot">
       <div>
         {#if step === 'splash'}
-          <button class="btn primary wide" onclick={next}>Get started</button>
-          {#if configured && !signingIn}<button class="btn link wide" onclick={() => (signingIn = true)}>I already have an account</button>{/if}
+          {#if configured}
+            <a class="btn primary wide" href="#/login?mode=up">Create a free account</a>
+            <a class="btn wide" href="#/login?mode=in">Sign in</a>
+            <button class="btn link wide" onclick={next}>Continue as a guest</button>
+          {:else}
+            <button class="btn primary wide" onclick={next}>Get started</button>
+          {/if}
         {:else if step === 'test' && pool.length >= TEST_LENGTH}
           {#if cur}
             <button class="btn primary wide" disabled={picked === null} onclick={() => { if (app.placement!.done) { cur = null; picked = null; void next(); } else loadQuestion(); }}>Continue</button>
@@ -309,7 +319,7 @@
           <button class="btn primary wide" onclick={() => remind(true)}>Turn on reminders</button>
           <button class="btn link wide" onclick={() => remind(false)}>Not now</button>
         {:else if step === 'account'}
-          <button class="btn primary wide" disabled={!agreed} onclick={finish}>{app.user ? 'Finish' : 'Continue as guest'}</button>
+          <button class="btn primary wide" disabled={!agreed} onclick={finish}>{app.user ? 'Finish' : configured ? 'Continue as a guest' : 'Finish'}</button>
         {:else}
           <button class="btn primary wide" disabled={!ok} onclick={next}>Continue</button>
           {#if OPTIONAL.includes(step)}<button class="btn link wide" onclick={next}>Skip</button>{/if}

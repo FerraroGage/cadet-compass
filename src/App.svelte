@@ -18,6 +18,9 @@
   import Profile from './screens/Profile.svelte';
   import EditProfile from './screens/EditProfile.svelte';
   import Classes from './screens/Classes.svelte';
+  import Login from './screens/Login.svelte';
+  import AgeCheck from './screens/AgeCheck.svelte';
+  import ProfileMenu from './lib/ProfileMenu.svelte';
   import Learn from './screens/Learn.svelte';
   import Speed from './screens/Speed.svelte';
   import Match from './screens/Match.svelte';
@@ -84,7 +87,11 @@
   $effect.pre(() => { if (navAt >= 0) { if (navAt !== navWas) navDir = navAt > navWas ? 'fwd' : 'back'; navWas = navAt; } });
 </script>
 
-{#if usable && !inApp && !readingLegal}
+{#if usable && app.needAge}
+  <AgeCheck />
+{:else if usable && section === 'login'}
+  <Login {params} />
+{:else if usable && !inApp && !readingLegal}
   <Onboarding />
 {:else}
   <header class="band">
@@ -96,9 +103,7 @@
           {streak()}
         </a>
         {#key xpTotal()}<a class="chip bump" href="#/profile" aria-label="{xpTotal()} XP">{Math.round(xpShown.current)} XP</a>{/key}
-        <a class="gear" href="#/settings" aria-label="Settings" aria-current={section === 'settings' ? 'page' : undefined}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
-        </a>
+        <ProfileMenu />
       {/if}
     </div>
   </header>

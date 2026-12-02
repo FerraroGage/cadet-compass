@@ -38,6 +38,14 @@ export async function signIn(email: string, password: string) {
   const { error } = await (await sb()).auth.signInWithPassword({ email, password });
   return plain(error);
 }
+let providers: Promise<boolean> | undefined;
+/** Whether Google sign-in is turned on for the project. The button stays hidden until it is. */
+export const googleOn = () =>
+  (providers ??= fetch(`${URL}/auth/v1/settings`, { headers: { apikey: KEY! } })
+    .then((r) => (r.ok ? r.json() : {}))
+    .then((s: { external?: { google?: boolean } }) => !!s.external?.google)
+    .catch(() => false));
+
 export async function google() {
   const { error } = await (await sb()).auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } });
   return plain(error);
@@ -50,8 +58,10 @@ const better = (a: Card, b: Card) => a.reps + a.lapses > b.reps + b.lapses || (a
 async function signedIn() {
   try {
     const c = await sb(), uid = app.user!.id;
-    const [{ data: remote }, { data: rows }, { data: events }] = await Promise.all([
-      c.from('profiles').select('display_name, avatar, branch, region, level, created_at').eq('id', uid).maybeSingle(),
+    const { data: remote } = await c.from('profiles').select('display_name, avatar, branch, region, level, created_at').eq('id', uid).maybeSingle();
+    // A new account that skipped the age check (Google sign-up) answers it before anything is merged or sent.
+    if (!remote?.branch && !app.ageOk) { app.needAge = true; return; }
+    const [{ data: rows }, { data: events }] = await Promise.all([
       c.from('progress').select('fact_id, card').eq('user_id', uid),
       // shortcut: the API returns 1,000 rows at most, enough for badges and streaks for a long while. Page this when a cadet can pass 1,000 events.
       c.from('xp_events').select('id, kind, day, pts, score, n').eq('user_id', uid).order('day', { ascending: false }),
@@ -155,6 +165,17 @@ export const resetCode = (id: string) => call<string>('reset_code', { p_class: i
 export const makeLinkCode = (id: string) => call<string>('make_link_code', { p_class: id });
 export const linkClass = (id: string, code: string) => call<string | null>('link_class', { p_class: id, p_code: code });
 export const unlinkClass = (id: string, other: string) => call('unlink_class', { p_class: id, p_other: other });
+
+/** The age check after a Google sign-up: 13 or older carries on; younger deletes the new account at once
+ *  and signs out, keeping this device's guest progress. */
+export async function answerAge(oldEnough: boolean) {
+  app.needAge = false;
+  if (oldEnough) { await save('ageOk', true); await signedIn(); return; }
+  await save('ageBlocked', true);
+  const c = await sb();
+  await c.rpc('delete_account');
+  await c.auth.signOut();
+}
 
 /** Deletes the account and every row that belongs to it on the server, then clears this device. */
 export async function deleteAccount(): Promise<string> {

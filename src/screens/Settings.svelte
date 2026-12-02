@@ -54,6 +54,8 @@
     ['Space Force enlisted insignia', 'Areoseph, Wikimedia Commons; resized', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
     ['Cadet enlisted insignia, PFC to Sergeant', 'Cdjp1, Wikimedia Commons; recolored to black', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
     ['Navy officer insignia', 'Officer781, Wikimedia Commons; resized', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
+    ['Roboto font, in the Google sign-in button', 'Christian Robertson, Google Fonts (via Fontsource)', 'SIL Open Font License 1.1'],
+    ['Google "G" logo, in the Google sign-in button', 'Google LLC, shown as its sign-in branding guidelines require', 'Trademark of Google LLC'],
     ['Logo, app icon and avatars', 'Made for this app', 'Original work'],
   ];
   const sources = [...new Map(b.facts.map((f) => [f.source.url, f])).values()];

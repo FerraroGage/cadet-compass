@@ -4,7 +4,6 @@
   import { badges } from '../lib/xp';
   import { configured, signOut, unsynced } from '../lib/backend';
   import Avatar from '../lib/Avatar.svelte';
-  import Account from './Account.svelte';
 
   const p = app.profile!;
   const t = today();
@@ -63,6 +62,6 @@
   <p>Signed in as <strong>{app.user.email}</strong>. Your progress is saved to your account{unsynced() ? ', and some of it is waiting to upload' : ''}.</p>
   <div class="row"><button class="btn" onclick={out} disabled={busy}>{#if busy}<span class="spin" aria-hidden="true"></span>{/if}Sign out</button></div>
 {:else}
-  {#if configured}<p>You are using the app as a guest. Make an account and everything you have done so far moves into it.</p>{/if}
-  <Account />
+  <p>Guest profile. Everything is saved on this device only.{configured ? ' Make an account and everything you have done so far moves into it.' : ''}</p>
+  {#if configured}<div class="row"><a class="btn primary wide" href="#/login?mode=up">Create account</a><a class="btn wide" href="#/login?mode=in">Sign in</a></div>{/if}
 {/if}

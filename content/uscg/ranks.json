@@ -1,0 +1,818 @@
+[
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-seaman-apprentice",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Seaman Apprentice insignia is two silver diagonal stripes, worn as a collar device.",
+    "q": "Which cadet rank's insignia is two silver diagonal stripes?",
+    "a": "Cadet Seaman Apprentice",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-seaman",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Seaman insignia is three silver diagonal stripes, worn as a collar device.",
+    "q": "Which cadet rank's insignia is three silver diagonal stripes?",
+    "a": "Cadet Seaman",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-petty-officer-third-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer Third Class insignia is one chevron on a shield, worn as a collar device.",
+    "q": "Which cadet rank's insignia is one chevron on a shield?",
+    "a": "Cadet Petty Officer Third Class",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-petty-officer-second-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer Second Class insignia is two chevrons on a shield, worn as a collar device.",
+    "q": "Which cadet rank's insignia is two chevrons on a shield?",
+    "a": "Cadet Petty Officer Second Class",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-petty-officer-first-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer First Class insignia is three chevrons on a shield, worn as a collar device.",
+    "q": "Which cadet rank's insignia is three chevrons on a shield?",
+    "a": "Cadet Petty Officer First Class",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Chief Petty Officer insignia is a white and blue Coast Guard racing stripe on a red background, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a white and blue Coast Guard racing stripe on a red background?",
+    "a": "Cadet Chief Petty Officer",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-senior-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Senior Chief Petty Officer insignia is a white and blue Coast Guard racing stripe on a red background with one diamond, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a white and blue Coast Guard racing stripe on a red background with one diamond?",
+    "a": "Cadet Senior Chief Petty Officer",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-master-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Master Chief Petty Officer insignia is a white and blue Coast Guard racing stripe on a red background with two diamonds, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a white and blue Coast Guard racing stripe on a red background with two diamonds?",
+    "a": "Cadet Master Chief Petty Officer",
+    "group": "ins-cgjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. B, pp. FM-40 to FM-41"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-ensign",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Ensign insignia is a single gold bar, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a single gold bar?",
+    "a": "Cadet Ensign",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-lieutenant-junior-grade",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant (Junior Grade) insignia is two attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is two attached gold bars?",
+    "a": "Cadet Lieutenant (Junior Grade)",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-lieutenant",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant insignia is three attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is three attached gold bars?",
+    "a": "Cadet Lieutenant",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-lieutenant-commander",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant Commander insignia is four attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is four attached gold bars?",
+    "a": "Cadet Lieutenant Commander",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-commander",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Commander insignia is five attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is five attached gold bars?",
+    "a": "Cadet Commander",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-cgjrotc-cadet-captain",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Captain insignia is six attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is six attached gold bars?",
+    "a": "Cadet Captain",
+    "group": "ins-cgjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "CGJROTC Cadet Field Manual, 5th Edition",
+      "publisher": "U.S. Coast Guard JROTC",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/3653/Uscgjrotc/8f9448bf-6737-4848-aaf3-5c043b387748/CGJROTC_Cadet_Field_Manual_JUL_2025.pdf?disposition=inline",
+      "locator": "ch. 2, sec. C, p. FM-42"
+    },
+    "edition": "July 2025, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 2
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-seaman-recruit",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Seaman Recruit insignia is one diagonal stripe.",
+    "q": "Which Coast Guard enlisted rank's insignia is one diagonal stripe?",
+    "a": "Seaman Recruit",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-1"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-seaman-apprentice",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Seaman Apprentice insignia is two diagonal stripes.",
+    "q": "Which Coast Guard enlisted rank's insignia is two diagonal stripes?",
+    "a": "Seaman Apprentice",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-seaman",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Seaman insignia is three diagonal stripes.",
+    "q": "Which Coast Guard enlisted rank's insignia is three diagonal stripes?",
+    "a": "Seaman",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-petty-officer-third-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Petty Officer Third Class insignia is an eagle and rating mark over one red chevron.",
+    "q": "Which Coast Guard enlisted rank's insignia is an eagle and rating mark over one red chevron?",
+    "a": "Petty Officer Third Class",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-petty-officer-second-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Petty Officer Second Class insignia is an eagle and rating mark over two red chevrons.",
+    "q": "Which Coast Guard enlisted rank's insignia is an eagle and rating mark over two red chevrons?",
+    "a": "Petty Officer Second Class",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-petty-officer-first-class",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Petty Officer First Class insignia is an eagle and rating mark over three red chevrons.",
+    "q": "Which Coast Guard enlisted rank's insignia is an eagle and rating mark over three red chevrons?",
+    "a": "Petty Officer First Class",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Chief Petty Officer insignia is an eagle and rating mark under an arched rocker, over three chevrons, with no stars.",
+    "q": "Which Coast Guard enlisted rank's insignia is an eagle and rating mark under an arched rocker, over three chevrons, with no stars?",
+    "a": "Chief Petty Officer",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-senior-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Senior Chief Petty Officer insignia is the chief's eagle, rocker and three chevrons with one star above.",
+    "q": "Which Coast Guard enlisted rank's insignia is the chief's eagle, rocker and three chevrons with one star above?",
+    "a": "Senior Chief Petty Officer",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-master-chief-petty-officer",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Master Chief Petty Officer insignia is the chief's eagle, rocker and three chevrons with two stars above.",
+    "q": "Which Coast Guard enlisted rank's insignia is the chief's eagle, rocker and three chevrons with two stars above?",
+    "a": "Master Chief Petty Officer",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-master-chief-petty-officer-of-the-coast-guard",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Master Chief Petty Officer of the Coast Guard insignia is an eagle and the Coast Guard shield under an arched rocker, over three chevrons, with three stars above.",
+    "q": "Which Coast Guard enlisted rank's insignia is an eagle and the Coast Guard shield under an arched rocker, over three chevrons, with three stars above?",
+    "a": "Master Chief Petty Officer of the Coast Guard",
+    "group": "ins-uscg-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-ensign",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Ensign insignia is a gold bar on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is a gold bar on the collar?",
+    "a": "Ensign",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-1"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-lieutenant-junior-grade",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Lieutenant (Junior Grade) insignia is a silver bar on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is a silver bar on the collar?",
+    "a": "Lieutenant (Junior Grade)",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-lieutenant",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Lieutenant insignia is two silver bars on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is two silver bars on the collar?",
+    "a": "Lieutenant",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-lieutenant-commander",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Lieutenant Commander insignia is a gold oak leaf on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is a gold oak leaf on the collar?",
+    "a": "Lieutenant Commander",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-commander",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Commander insignia is a silver oak leaf on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is a silver oak leaf on the collar?",
+    "a": "Commander",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-captain",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Captain insignia is a silver eagle on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is a silver eagle on the collar?",
+    "a": "Captain",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-rear-admiral-lower-half",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Rear Admiral (Lower Half) insignia is one silver star on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is one silver star on the collar?",
+    "a": "Rear Admiral (Lower Half)",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-rear-admiral-upper-half",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Rear Admiral (Upper Half) insignia is two silver stars on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is two silver stars on the collar?",
+    "a": "Rear Admiral (Upper Half)",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-vice-admiral",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Vice Admiral insignia is three silver stars on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is three silver stars on the collar?",
+    "a": "Vice Admiral",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "uscg.ranks.ins-uscg-admiral",
+    "branch": [
+      "uscg"
+    ],
+    "module": "ranks",
+    "topic": "Coast Guard insignia",
+    "text": "The Admiral insignia is four silver stars on the collar.",
+    "q": "Which Coast Guard officer rank's insignia is four silver stars on the collar?",
+    "a": "Admiral",
+    "group": "ins-uscg-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-10"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  }
+]

@@ -9,7 +9,7 @@
     "text": "Cadet Ensign is number 6 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 6 from the top (1 is highest)?",
     "a": "Cadet Ensign",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 6,
     "difficulty": 2,
     "source": {
@@ -34,7 +34,7 @@
     "text": "Cadet Lieutenant Junior Grade is number 5 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 5 from the top (1 is highest)?",
     "a": "Cadet Lieutenant Junior Grade",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 5,
     "difficulty": 2,
     "source": {
@@ -59,7 +59,7 @@
     "text": "Cadet Lieutenant is number 4 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 4 from the top (1 is highest)?",
     "a": "Cadet Lieutenant",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 4,
     "difficulty": 2,
     "source": {
@@ -84,7 +84,7 @@
     "text": "Cadet Lieutenant Commander is number 3 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 3 from the top (1 is highest)?",
     "a": "Cadet Lieutenant Commander",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 3,
     "difficulty": 2,
     "source": {
@@ -109,7 +109,7 @@
     "text": "Cadet Commander is number 2 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 2 from the top (1 is highest)?",
     "a": "Cadet Commander",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 2,
     "difficulty": 2,
     "source": {
@@ -134,7 +134,7 @@
     "text": "Cadet Captain is number 1 from the top of the NJROTC cadet officer ranks (1 is highest).",
     "q": "Which NJROTC cadet officer rank is number 1 from the top (1 is highest)?",
     "a": "Cadet Captain",
-    "group": "rank-officer",
+    "group": "rank-njrotc-officer",
     "order": 1,
     "difficulty": 2,
     "source": {
@@ -159,7 +159,7 @@
     "text": "Cadet Seaman Recruit is number 9 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 9 from the top (1 is highest)?",
     "a": "Cadet Seaman Recruit",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 9,
     "difficulty": 2,
     "source": {
@@ -184,7 +184,7 @@
     "text": "Cadet Seaman Apprentice is number 8 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 8 from the top (1 is highest)?",
     "a": "Cadet Seaman Apprentice",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 8,
     "difficulty": 2,
     "source": {
@@ -209,7 +209,7 @@
     "text": "Cadet Seaman is number 7 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 7 from the top (1 is highest)?",
     "a": "Cadet Seaman",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 7,
     "difficulty": 2,
     "source": {
@@ -234,7 +234,7 @@
     "text": "Cadet Petty Officer 3rd Class is number 6 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 6 from the top (1 is highest)?",
     "a": "Cadet Petty Officer 3rd Class",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 6,
     "difficulty": 2,
     "source": {
@@ -259,7 +259,7 @@
     "text": "Cadet Petty Officer 2nd Class is number 5 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 5 from the top (1 is highest)?",
     "a": "Cadet Petty Officer 2nd Class",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 5,
     "difficulty": 2,
     "source": {
@@ -284,7 +284,7 @@
     "text": "Cadet Petty Officer 1st Class is number 4 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 4 from the top (1 is highest)?",
     "a": "Cadet Petty Officer 1st Class",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 4,
     "difficulty": 2,
     "source": {
@@ -309,7 +309,7 @@
     "text": "Cadet Chief Petty Officer is number 3 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 3 from the top (1 is highest)?",
     "a": "Cadet Chief Petty Officer",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 3,
     "difficulty": 2,
     "source": {
@@ -334,7 +334,7 @@
     "text": "Cadet Senior Chief Petty Officer is number 2 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 2 from the top (1 is highest)?",
     "a": "Cadet Senior Chief Petty Officer",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 2,
     "difficulty": 2,
     "source": {
@@ -359,7 +359,7 @@
     "text": "Cadet Master Chief Petty Officer is number 1 from the top of the NJROTC cadet enlisted ranks (1 is highest).",
     "q": "Which NJROTC cadet enlisted rank is number 1 from the top (1 is highest)?",
     "a": "Cadet Master Chief Petty Officer",
-    "group": "rank-enlisted",
+    "group": "rank-njrotc-enlisted",
     "order": 1,
     "difficulty": 2,
     "source": {
@@ -373,5 +373,341 @@
     "verified_on": "2026-11-13",
     "confidence": "high",
     "review_tier": 3
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-seaman-apprentice",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Seaman Apprentice insignia is two silver diagonal stripes, worn as a collar device.",
+    "q": "Which cadet rank's insignia is two silver diagonal stripes?",
+    "a": "Cadet Seaman Apprentice",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-seaman",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Seaman insignia is three silver diagonal stripes, worn as a collar device.",
+    "q": "Which cadet rank's insignia is three silver diagonal stripes?",
+    "a": "Cadet Seaman",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-petty-officer-third-class",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer Third Class insignia is a perched eagle over one chevron, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a perched eagle over one chevron?",
+    "a": "Cadet Petty Officer Third Class",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-petty-officer-second-class",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer Second Class insignia is a perched eagle over two chevrons, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a perched eagle over two chevrons?",
+    "a": "Cadet Petty Officer Second Class",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-petty-officer-first-class",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Petty Officer First Class insignia is a perched eagle over three chevrons, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a perched eagle over three chevrons?",
+    "a": "Cadet Petty Officer First Class",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-chief-petty-officer",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Chief Petty Officer insignia is an eagle perched on a fouled anchor, worn as a collar device.",
+    "q": "Which cadet rank's insignia is an eagle perched on a fouled anchor?",
+    "a": "Cadet Chief Petty Officer",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-senior-chief-petty-officer",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Senior Chief Petty Officer insignia is an eagle and one star perched on a fouled anchor, worn as a collar device.",
+    "q": "Which cadet rank's insignia is an eagle and one star perched on a fouled anchor?",
+    "a": "Cadet Senior Chief Petty Officer",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-master-chief-petty-officer",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Master Chief Petty Officer insignia is an eagle and two stars perched on a fouled anchor, worn as a collar device.",
+    "q": "Which cadet rank's insignia is an eagle and two stars perched on a fouled anchor?",
+    "a": "Cadet Master Chief Petty Officer",
+    "group": "ins-njrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.B, pp. FM-42 to FM-43"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-ensign",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Ensign insignia is a single gold bar, worn as a collar device.",
+    "q": "Which cadet rank's insignia is a single gold bar?",
+    "a": "Cadet Ensign",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-lieutenant-junior-grade",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant (Junior Grade) insignia is two attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is two attached gold bars?",
+    "a": "Cadet Lieutenant (Junior Grade)",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-lieutenant",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant insignia is three attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is three attached gold bars?",
+    "a": "Cadet Lieutenant",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-lieutenant-commander",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant Commander insignia is four attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is four attached gold bars?",
+    "a": "Cadet Lieutenant Commander",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-commander",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Commander insignia is five attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is five attached gold bars?",
+    "a": "Cadet Commander",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "navy.ranks.ins-njrotc-cadet-captain",
+    "branch": [
+      "navy"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Captain insignia is six attached gold bars, worn as a collar device.",
+    "q": "Which cadet rank's insignia is six attached gold bars?",
+    "a": "Cadet Captain",
+    "group": "ins-njrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NJROTC Cadet Field Manual, 11th Edition revised (NAVEDTRA 37116-K)",
+      "publisher": "Naval Service Training Command (NSTC), U.S. Navy",
+      "url": "https://static1.squarespace.com/static/5b54fc8a5ffd2051be834d01/t/61019f5e4994405cfda2ca91/1627496297497/Cadet+Field+Manual+11th+edition+revised.pdf",
+      "locator": "sec. 2-1.C, p. FM-44"
+    },
+    "edition": "August 2018, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
   }
 ]

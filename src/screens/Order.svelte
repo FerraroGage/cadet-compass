@@ -6,40 +6,41 @@
   import Cite from '../lib/Cite.svelte';
   import Ribbon from '../lib/Ribbon.svelte';
   import RankInsignia from '../lib/RankInsignia.svelte';
-  import type { Service } from '../lib/rankArt';
-  import { CADET_RANKS } from '../lib/cadetRanks';
+  import { RANKS as CHARTS, SERVICE_NAMES, STUDY, isCadet, type Service } from '../lib/rankArt';
 
   let { which, set = null }: { which: string; set?: string | null } = $props();
   const all = facts();
   /** Items of these groups, in order: the groups in the order given, then each by its `order`. */
   const ordered = (...groups: string[]) => groups.flatMap((g) => all.filter((f) => f.group === g && f.order && f.confidence !== 'verify').sort((a, b) => a.order! - b.order!));
   const first = (...groups: string[]) => ordered(...groups)[0]?.id ?? '';
-  // Cadet ranks, senior first, in the order the Cadet Handbook lists them (p. 10 to 11).
-  const RANKS = ['Cadet Colonel', 'Cadet Lieutenant Colonel', 'Cadet Major', 'Cadet Captain', 'Cadet First Lieutenant', 'Cadet Second Lieutenant', 'Cadet Sergeant Major', 'Cadet First Sergeant', 'Cadet Gunnery Sergeant', 'Cadet Staff Sergeant', 'Cadet Sergeant', 'Cadet Corporal', 'Cadet Lance Corporal', 'Cadet Private First Class', 'Cadet Private'];
+  const study = STUDY[app.profile?.branch || 'usmc'] ?? STUDY.usmc;
+  /** A rank chart, senior first. Ranks that share a pay grade keep only the first, so every order is certain. */
+  const chart = (s: Service, kind: 'enlisted' | 'officer') => {
+    const seen = new Set<string>();
+    return Object.entries(CHARTS[s][kind]).filter(([, [, , pg]]) => !pg || (!seen.has(pg) && !!seen.add(pg))).map(([n]) => n).reverse();
+  };
+  /** The first insignia or rank fact of a chart, to cite under the game. */
+  const citeFor = (s: Service) => all.find((f) => f.group?.startsWith(`rank-${s}-`) || f.group?.startsWith(`ins-${s}-`))?.id ?? '';
   const GAMES: Record<string, { title: string; task: string; items: string[]; cite: string }> = {
-    ranks: { title: 'Seniority Ladder', task: 'Put these cadet ranks in order, senior at the top.', items: app.profile?.branch === 'usmc' ? RANKS : ordered('rank', 'rank-insignia', 'rank-officer', 'rank-enlisted').map((f) => f.a), cite: app.profile?.branch === 'usmc' ? 'usmc.ranks.bn-cdr' : first('rank', 'rank-insignia', 'rank-officer') },
+    ranks: { title: 'Seniority Ladder', task: 'Put these cadet ranks in order, senior at the top.', items: [...chart(study.cadet, 'officer'), ...chart(study.cadet, 'enlisted')], cite: study.cadet === 'cadet' ? 'usmc.ranks.bn-cdr' : citeFor(study.cadet) },
     ribbons: { title: 'Rack Builder', task: 'Put these ribbons in order of precedence, senior at the top.', items: ordered('ribbon').map((f) => f.a), cite: first('ribbon') },
     chain: { title: 'Chain Builder', task: 'Put these in chain of command order, from the top down.', items: ordered('position', 'chain').map((f) => f.a), cite: first('position', 'chain') },
   };
-  // Rank Study sets: cadet ranks are slices of CADET_RANKS, the others come from the ordered facts of their group.
-  const SETS: Record<string, [string, string[], string]> = {
-    'cadet-enlisted': ['Cadet enlisted ranks', CADET_RANKS.slice(6), ''],
-    'cadet-officer': ['Cadet officer ranks', CADET_RANKS.slice(0, 6), ''],
-    'usmc-enlisted': ['Marine Corps enlisted', ordered('rank-usmc-enlisted').map((f) => f.a), first('rank-usmc-enlisted')],
-    'usmc-officer': ['Marine Corps officers', ordered('rank-usmc-officer').map((f) => f.a), first('rank-usmc-officer')],
-    'navy-enlisted': ['Navy enlisted', ordered('rank-navy-enlisted').map((f) => f.a), first('rank-navy-enlisted')],
-    'navy-officer': ['Navy officers', ordered('rank-navy-officer').map((f) => f.a), first('rank-navy-officer')],
-  };
+  // Rank Study sets, named service-kind: the ordered facts of the group where there are some, else the rank chart.
   // svelte-ignore state_referenced_locally (the screen is rebuilt whenever the address changes)
-  const picked = which === 'ranks' && set ? SETS[set] : undefined;
-  // svelte-ignore state_referenced_locally
-  if (picked) GAMES.ranks = { title: picked[0] + ': put in order', task: 'Put these ranks in order, senior at the top.', items: picked[1], cite: picked[2] || (set!.startsWith('cadet') ? 'usmc.ranks.bn-cdr' : '') };
+  const [setService, setKind] = (set ?? '').split('-') as [Service, 'enlisted' | 'officer'];
+  const picked: [string, string[], string] | undefined = which === 'ranks' && setService in CHARTS && (setKind === 'enlisted' || setKind === 'officer')
+    ? [`${isCadet(setService) ? 'Cadet' : SERVICE_NAMES[setService]} ${setKind === 'officer' ? 'officers' : 'enlisted'}`,
+       ordered(`rank-${set}`).length ? ordered(`rank-${set}`).map((f) => f.a) : chart(setService, setKind),
+       first(`rank-${set}`) || (setService === 'cadet' ? 'usmc.ranks.bn-cdr' : citeFor(setService))]
+    : undefined;
+  if (picked) GAMES.ranks = { title: picked[0] + ': put in order', task: 'Put these ranks in order, senior at the top.', items: picked[1], cite: picked[2] };
   // svelte-ignore state_referenced_locally (the screen is rebuilt whenever the address changes)
   const game = GAMES[which] ?? GAMES.ranks;
   const source = all.find((f) => f.id === game.cite);
-  // Whose insignia to show: the set's service, or cadet ranks in the Marine Corps JROTC game.
+  // Whose insignia to show: the set's service, or the branch's cadet ranks.
   // svelte-ignore state_referenced_locally
-  const service = which === 'ranks' && app.profile?.branch === 'usmc' ? ((picked ? set!.split('-')[0] : 'cadet') as Service) : undefined;
+  const service = which === 'ranks' ? (picked ? setService : study.cadet) : undefined;
   const SIZE = 6;
 
   let rows = $state<string[]>([]);

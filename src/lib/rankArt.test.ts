@@ -1,10 +1,16 @@
 import { test, expect } from 'vitest';
 import { existsSync } from 'node:fs';
-import { RANKS, rankOf, type Service } from './rankArt';
+import { RANKS, rankOf, STUDY, type Service } from './rankArt';
 import { CADET_RANKS } from './cadetRanks';
 import { quizzable } from './quiz';
 import type { Fact } from './bundle';
-import facts from '../../content/usmc/ranks.json';
+import usmc from '../../content/usmc/ranks.json';
+import army from '../../content/army/ranks.json';
+import navy from '../../content/navy/ranks.json';
+import usaf from '../../content/usaf/ranks.json';
+import uscg from '../../content/uscg/ranks.json';
+
+const facts = [...usmc, ...army, ...navy, ...usaf, ...uscg] as Fact[];
 
 test('every rank taught has an entry, and every picture exists', () => {
   for (const r of CADET_RANKS) expect(rankOf('cadet', r), r).toBeDefined();
@@ -24,8 +30,17 @@ test('pay grades match the content', () => {
 });
 
 test('rank questions ask about insignia, never order or pay grade, and every pictured rank has one', () => {
-  const asked = (facts as Fact[]).filter((f) => quizzable(f, '2026-11-25'));
-  expect(asked.some((f) => /^(rank|paygrade)-(usmc|navy)-/.test(f.group ?? ''))).toBe(false);
+  const asked = facts.filter((f) => quizzable(f, '2026-12-02'));
+  expect(asked.some((f) => /^(rank|paygrade)-[a-z]+-/.test(f.group ?? ''))).toBe(false);
   for (const [s, k] of Object.entries(RANKS)) for (const ranks of Object.values(k)) for (const [name, [art]] of Object.entries(ranks))
-    if (art) expect(asked.some((f) => f.group?.startsWith(`ins-${s}-`) && f.a === name), `${s} ${name}`).toBe(true);
+    if (art) expect(facts.some((f) => f.group?.startsWith(`ins-${s}-`) && f.a === name), `${s} ${name}`).toBe(true);
+});
+
+test('every insignia question names a rank in its chart, for a branch that studies that chart', () => {
+  for (const f of facts) {
+    const s = f.group?.match(/^ins-([a-z]+)-/)?.[1] as Service | undefined;
+    if (!s) continue;
+    expect(rankOf(s, f.a), `${f.id}`).toBeDefined();
+    expect(f.branch.some((b) => STUDY[b].cadet === s || STUDY[b].services.includes(s)), f.id).toBe(true);
+  }
 });

@@ -50,7 +50,8 @@
     ['Dexie.js', 'David Fahlander', 'Apache 2.0'],
     ['Supabase client (accounts and sync)', 'Supabase', 'MIT'],
     ['Settings gear icon (Feather)', 'Cole Bemis', 'MIT'],
-    ['Marine Corps, Navy and cadet insignia', 'U.S. Government works and Wikimedia Commons contributors (Aranace and others)', 'Public domain'],
+    ['Service and cadet insignia', 'U.S. Government works and Wikimedia Commons contributors (Aranace, Ipankonin and others)', 'Public domain'],
+    ['Space Force enlisted insignia', 'Areoseph, Wikimedia Commons; resized', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
     ['Cadet enlisted insignia, PFC to Sergeant', 'Cdjp1, Wikimedia Commons; recolored to black', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
     ['Navy officer insignia', 'Officer781, Wikimedia Commons; resized', 'CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)'],
     ['Logo, app icon and avatars', 'Made for this app', 'Original work'],
@@ -85,7 +86,7 @@
 {:else if page === 'legal'}
   <h1>Legal and credits</h1>
   <p>Cadet Compass is an unofficial study aid. It is not affiliated with, sponsored by or endorsed by the Department of Defense (Department of War), any military service or any JROTC program.</p>
-  <p>The developer does not own or claim ownership of any service name, mark or insignia. All such names belong to their owners and appear here only to identify the subject. The Marine Corps emblem (eagle, globe and anchor) appears only in ribbon devices and in the Sergeant Major of the Marine Corps rank insignia, to show how they look. It is a trademark of the U.S. Marine Corps and is used without its endorsement. No other service seal, emblem or logo is used.</p>
+  <p>The developer does not own or claim ownership of any service name, mark or insignia. All such names belong to their owners and appear here only to identify the subject. The Marine Corps emblem (eagle, globe and anchor) appears only in ribbon devices and in the Sergeant Major of the Marine Corps rank insignia, to show how they look. It is a trademark of the U.S. Marine Corps and is used without its endorsement. Other service symbols, such as the Space Force delta and the Coast Guard shield, appear only where they are part of a rank insignia. No service seal or logo is used on its own.</p>
   <p><a href="#/settings/terms">Terms of Service</a> / <a href="#/settings/privacy">Privacy Policy</a></p>
   <h2>Fonts, software and images</h2>
   <table>

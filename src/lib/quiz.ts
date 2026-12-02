@@ -1,5 +1,5 @@
 import type { Fact, Module } from './bundle';
-import { rankOf, type Service } from './rankArt';
+import { isCadet, rankOf, SERVICE_NAMES, type Service } from './rankArt';
 import ribbonSpec from '../data/usmc-ribbons.json';
 
 export const MODULES: { id: Module; name: string }[] = [
@@ -12,7 +12,7 @@ const STALE_DAYS = 30;
 export const isStale = (f: Fact, today: string) => f.review_tier === 1 && (Date.parse(today) - Date.parse(f.verified_on)) / 864e5 > STALE_DAYS;
 /** Unverified facts and stale office holders are shown with a warning but never quizzed. Rank order and pay grade
  *  facts feed the charts and the order game only: rank questions ask which rank an insignia belongs to. */
-export const quizzable = (f: Fact, today: string) => f.confidence !== 'verify' && !!f.a && !isStale(f, today) && !/^(?:rank|paygrade)-(?:usmc|navy)-/.test(f.group ?? '');
+export const quizzable = (f: Fact, today: string) => f.confidence !== 'verify' && !!f.a && !isStale(f, today) && !/^(?:rank|paygrade)-[a-z]+-/.test(f.group ?? '');
 
 export function shuffle<T>(xs: T[], rnd = Math.random): T[] {
   const a = [...xs];
@@ -46,12 +46,12 @@ export function pickWeighted(facts: Fact[], n: number, w: Weights, rnd = Math.ra
 export interface Pic { ask: string; ribbon?: string; rank?: string; service?: Service }
 export interface Question { factId: string; choices: string[]; correct: number; pic?: Pic }
 
-const WHO: Record<string, string> = { cadet: 'cadet rank', usmc: 'Marine Corps rank', navy: 'Navy rank' };
+const who = (s: Service) => (isCadet(s) ? 'cadet rank' : `${SERVICE_NAMES[s]} rank`);
 /** Ribbon questions always show the ribbon; insignia questions show the insignia half the time and describe it otherwise. */
 export function pictureFor(f: Fact, rnd = Math.random): Pic | undefined {
   if (f.module === 'ribbons' && f.group === 'ribbon' && f.a in ribbonSpec.ribbons) return { ask: 'Which ribbon is this?', ribbon: f.a };
-  const s = f.group?.match(/^ins-(cadet|usmc|navy)-/)?.[1] as Service | undefined;
-  if (s && rankOf(s, f.a)?.[0] && rnd() < 0.5) return { ask: `Which ${WHO[s]} is this?`, rank: f.a, service: s };
+  const s = f.group?.match(/^ins-([a-z]+)-/)?.[1] as Service | undefined;
+  if (s && rankOf(s, f.a)?.[0] && rnd() < 0.5) return { ask: `Which ${who(s)} is this?`, rank: f.a, service: s };
 }
 
 /** Wrong choices come from the fact's own list, or from other answers in its group (the things cadets really mix up). */

@@ -9,7 +9,7 @@
     "text": "Cadet Colonel (O-6) is number 1 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "What is the highest AFJROTC cadet grade?",
     "a": "Cadet Colonel",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 1,
     "difficulty": 1,
     "source": {
@@ -34,7 +34,7 @@
     "text": "Cadet Lieutenant Colonel (O-5) is number 2 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Colonel?",
     "a": "Cadet Lieutenant Colonel",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 2,
     "difficulty": 2,
     "source": {
@@ -59,7 +59,7 @@
     "text": "Cadet Major (O-4) is number 3 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Lieutenant Colonel?",
     "a": "Cadet Major",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 3,
     "difficulty": 2,
     "source": {
@@ -84,7 +84,7 @@
     "text": "Cadet Captain (O-3) is number 4 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Major?",
     "a": "Cadet Captain",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 4,
     "difficulty": 2,
     "source": {
@@ -109,7 +109,7 @@
     "text": "Cadet First Lieutenant (O-2) is number 5 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Captain?",
     "a": "Cadet First Lieutenant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 5,
     "difficulty": 2,
     "source": {
@@ -134,7 +134,7 @@
     "text": "Cadet Second Lieutenant (O-1) is number 6 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet First Lieutenant?",
     "a": "Cadet Second Lieutenant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 6,
     "difficulty": 2,
     "source": {
@@ -159,7 +159,7 @@
     "text": "Cadet Chief Master Sergeant (E-9) is number 7 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Second Lieutenant?",
     "a": "Cadet Chief Master Sergeant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 7,
     "difficulty": 2,
     "source": {
@@ -184,7 +184,7 @@
     "text": "Cadet Senior Master Sergeant (E-8) is number 8 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Chief Master Sergeant?",
     "a": "Cadet Senior Master Sergeant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 8,
     "difficulty": 2,
     "source": {
@@ -209,7 +209,7 @@
     "text": "Cadet Master Sergeant (E-7) is number 9 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Senior Master Sergeant?",
     "a": "Cadet Master Sergeant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 9,
     "difficulty": 2,
     "source": {
@@ -234,7 +234,7 @@
     "text": "Cadet Technical Sergeant (E-6) is number 10 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Master Sergeant?",
     "a": "Cadet Technical Sergeant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 10,
     "difficulty": 2,
     "source": {
@@ -259,7 +259,7 @@
     "text": "Cadet Staff Sergeant (E-5) is number 11 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Technical Sergeant?",
     "a": "Cadet Staff Sergeant",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 11,
     "difficulty": 2,
     "source": {
@@ -284,7 +284,7 @@
     "text": "Cadet Senior Airman (E-4) is number 12 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Staff Sergeant?",
     "a": "Cadet Senior Airman",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 12,
     "difficulty": 2,
     "source": {
@@ -309,7 +309,7 @@
     "text": "Cadet Airman First Class (E-3) is number 13 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Senior Airman?",
     "a": "Cadet Airman First Class",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 13,
     "difficulty": 2,
     "source": {
@@ -334,7 +334,7 @@
     "text": "Cadet Airman (E-2) is number 14 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Airman First Class?",
     "a": "Cadet Airman",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 14,
     "difficulty": 2,
     "source": {
@@ -359,7 +359,7 @@
     "text": "Cadet Airman Basic (E-1) is number 15 of 15 in AFJROTC cadet grade order, highest first.",
     "q": "Which cadet grade comes directly below Cadet Airman?",
     "a": "Cadet Airman Basic",
-    "group": "rank",
+    "group": "rank-afjrotc-order",
     "order": 15,
     "difficulty": 1,
     "source": {
@@ -371,6 +371,1306 @@
     "edition": "SY 2025-26",
     "effective_from": null,
     "verified_on": "2026-11-13",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-airman",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Airman insignia is one stripe with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is one stripe with a star in a circle in the middle?",
+    "a": "Airman",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-airman-first-class",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Airman First Class insignia is two stripes with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is two stripes with a star in a circle in the middle?",
+    "a": "Airman First Class",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-senior-airman",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Senior Airman insignia is three stripes with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is three stripes with a star in a circle in the middle?",
+    "a": "Senior Airman",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-staff-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Staff Sergeant insignia is four stripes with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is four stripes with a star in a circle in the middle?",
+    "a": "Staff Sergeant",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-technical-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Technical Sergeant insignia is five stripes with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is five stripes with a star in a circle in the middle?",
+    "a": "Technical Sergeant",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Master Sergeant insignia is five stripes down and one up, with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is five stripes down and one up, with a star in a circle in the middle?",
+    "a": "Master Sergeant",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-senior-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Senior Master Sergeant insignia is five stripes down and two up, with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is five stripes down and two up, with a star in a circle in the middle?",
+    "a": "Senior Master Sergeant",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-chief-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Chief Master Sergeant insignia is five stripes down and three up, with a star in a circle in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is five stripes down and three up, with a star in a circle in the middle?",
+    "a": "Chief Master Sergeant",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-chief-master-sergeant-of-the-air-force",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Chief Master Sergeant of the Air Force insignia is five stripes down and three up, with an eagle and two stars at the top and a star inside a wreath in the middle.",
+    "q": "Which Air Force enlisted rank's insignia is five stripes down and three up, with an eagle and two stars at the top and a star inside a wreath in the middle?",
+    "a": "Chief Master Sergeant of the Air Force",
+    "group": "ins-usaf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-second-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Second Lieutenant insignia is a gold bar.",
+    "q": "Which Air Force officer rank's insignia is a gold bar?",
+    "a": "Second Lieutenant",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-1"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-first-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The First Lieutenant insignia is a silver bar.",
+    "q": "Which Air Force officer rank's insignia is a silver bar?",
+    "a": "First Lieutenant",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-captain",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Captain insignia is two silver bars.",
+    "q": "Which Air Force officer rank's insignia is two silver bars?",
+    "a": "Captain",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-major",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Major insignia is a gold oak leaf.",
+    "q": "Which Air Force officer rank's insignia is a gold oak leaf?",
+    "a": "Major",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-lieutenant-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Lieutenant Colonel insignia is a silver oak leaf.",
+    "q": "Which Air Force officer rank's insignia is a silver oak leaf?",
+    "a": "Lieutenant Colonel",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Colonel insignia is a silver eagle.",
+    "q": "Which Air Force officer rank's insignia is a silver eagle?",
+    "a": "Colonel",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-brigadier-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Brigadier General insignia is one silver star.",
+    "q": "Which Air Force officer rank's insignia is one silver star?",
+    "a": "Brigadier General",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-major-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Major General insignia is two silver stars.",
+    "q": "Which Air Force officer rank's insignia is two silver stars?",
+    "a": "Major General",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-lieutenant-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The Lieutenant General insignia is three silver stars.",
+    "q": "Which Air Force officer rank's insignia is three silver stars?",
+    "a": "Lieutenant General",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-usaf-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Air Force insignia",
+    "text": "The General insignia is four silver stars.",
+    "q": "Which Air Force officer rank's insignia is four silver stars?",
+    "a": "General",
+    "group": "ins-usaf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-10"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-specialist-2",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Specialist 2 insignia is a delta with one bar across it.",
+    "q": "Which Space Force enlisted rank's insignia is a delta with one bar across it?",
+    "a": "Specialist 2",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-specialist-3",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Specialist 3 insignia is a delta with two bars across it.",
+    "q": "Which Space Force enlisted rank's insignia is a delta with two bars across it?",
+    "a": "Specialist 3",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-specialist-4",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Specialist 4 insignia is a delta with three bars across it.",
+    "q": "Which Space Force enlisted rank's insignia is a delta with three bars across it?",
+    "a": "Specialist 4",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Sergeant insignia is a delta and globe over three chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe over three chevrons?",
+    "a": "Sergeant",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-technical-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Technical Sergeant insignia is a delta and globe over four chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe over four chevrons?",
+    "a": "Technical Sergeant",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Master Sergeant insignia is a delta and globe under one arc, over four chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe under one arc, over four chevrons?",
+    "a": "Master Sergeant",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-senior-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Senior Master Sergeant insignia is a delta and globe under two arcs, over four chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe under two arcs, over four chevrons?",
+    "a": "Senior Master Sergeant",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-chief-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Chief Master Sergeant insignia is a delta and globe under three arcs, over four chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe under three arcs, over four chevrons?",
+    "a": "Chief Master Sergeant",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-chief-master-sergeant-of-the-space-force",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Chief Master Sergeant of the Space Force insignia is a delta and globe inside a wreath between two stars, under three arcs, over four chevrons.",
+    "q": "Which Space Force enlisted rank's insignia is a delta and globe inside a wreath between two stars, under three arcs, over four chevrons?",
+    "a": "Chief Master Sergeant of the Space Force",
+    "group": "ins-ussf-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-second-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Second Lieutenant insignia is a gold bar.",
+    "q": "Which Space Force officer rank's insignia is a gold bar?",
+    "a": "Second Lieutenant",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-1"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-first-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The First Lieutenant insignia is a silver bar.",
+    "q": "Which Space Force officer rank's insignia is a silver bar?",
+    "a": "First Lieutenant",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-captain",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Captain insignia is two silver bars.",
+    "q": "Which Space Force officer rank's insignia is two silver bars?",
+    "a": "Captain",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-major",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Major insignia is a gold oak leaf.",
+    "q": "Which Space Force officer rank's insignia is a gold oak leaf?",
+    "a": "Major",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-lieutenant-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Lieutenant Colonel insignia is a silver oak leaf.",
+    "q": "Which Space Force officer rank's insignia is a silver oak leaf?",
+    "a": "Lieutenant Colonel",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Colonel insignia is a silver eagle.",
+    "q": "Which Space Force officer rank's insignia is a silver eagle?",
+    "a": "Colonel",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-brigadier-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Brigadier General insignia is one silver star.",
+    "q": "Which Space Force officer rank's insignia is one silver star?",
+    "a": "Brigadier General",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-major-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Major General insignia is two silver stars.",
+    "q": "Which Space Force officer rank's insignia is two silver stars?",
+    "a": "Major General",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-lieutenant-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The Lieutenant General insignia is three silver stars.",
+    "q": "Which Space Force officer rank's insignia is three silver stars?",
+    "a": "Lieutenant General",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-ussf-general",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Space Force insignia",
+    "text": "The General insignia is four silver stars.",
+    "q": "Which Space Force officer rank's insignia is four silver stars?",
+    "a": "General",
+    "group": "ins-ussf-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-10"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-airman",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Airman insignia is one stripe with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is one stripe with a torch on a shield in the middle?",
+    "a": "Cadet Airman",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-airman-first-class",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Airman First Class insignia is two stripes with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is two stripes with a torch on a shield in the middle?",
+    "a": "Cadet Airman First Class",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-senior-airman",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Senior Airman insignia is three stripes with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is three stripes with a torch on a shield in the middle?",
+    "a": "Cadet Senior Airman",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-staff-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Staff Sergeant insignia is four stripes with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is four stripes with a torch on a shield in the middle?",
+    "a": "Cadet Staff Sergeant",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-technical-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Technical Sergeant insignia is five stripes with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is five stripes with a torch on a shield in the middle?",
+    "a": "Cadet Technical Sergeant",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Master Sergeant insignia is five stripes down and one up, with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is five stripes down and one up, with a torch on a shield in the middle?",
+    "a": "Cadet Master Sergeant",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-senior-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Senior Master Sergeant insignia is five stripes down and two up, with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is five stripes down and two up, with a torch on a shield in the middle?",
+    "a": "Cadet Senior Master Sergeant",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-chief-master-sergeant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Chief Master Sergeant insignia is five stripes down and three up, with a torch on a shield in the middle.",
+    "q": "Which cadet rank's insignia is five stripes down and three up, with a torch on a shield in the middle?",
+    "a": "Cadet Chief Master Sergeant",
+    "group": "ins-afjrotc-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 68, AF Enlisted and AFJROTC Enlisted Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-second-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Second Lieutenant insignia is one narrow silver chevron pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is one narrow silver chevron pointing up on a blue shoulder board?",
+    "a": "Cadet Second Lieutenant",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-first-lieutenant",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet First Lieutenant insignia is two narrow silver chevrons pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is two narrow silver chevrons pointing up on a blue shoulder board?",
+    "a": "Cadet First Lieutenant",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-captain",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Captain insignia is three narrow silver chevrons pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is three narrow silver chevrons pointing up on a blue shoulder board?",
+    "a": "Cadet Captain",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-major",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Major insignia is one wide silver chevron pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is one wide silver chevron pointing up on a blue shoulder board?",
+    "a": "Cadet Major",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-lieutenant-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Lieutenant Colonel insignia is two wide silver chevrons pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is two wide silver chevrons pointing up on a blue shoulder board?",
+    "a": "Cadet Lieutenant Colonel",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "medium",
+    "review_tier": 2
+  },
+  {
+    "id": "usaf.ranks.ins-afjrotc-cadet-colonel",
+    "branch": [
+      "usaf",
+      "ussf"
+    ],
+    "module": "ranks",
+    "topic": "Cadet insignia",
+    "text": "The Cadet Colonel insignia is three wide silver chevrons pointing up on a blue shoulder board.",
+    "q": "Which cadet rank's insignia is three wide silver chevrons pointing up on a blue shoulder board?",
+    "a": "Cadet Colonel",
+    "group": "ins-afjrotc-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "NC-074 AFJROTC Cadet Handbook SY 2025-26",
+      "publisher": "Pine Forest High School AFJROTC (unit handbook)",
+      "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4929/Pff/a4e6f7a5-52cb-4f23-9bbc-0d386dd6eabf/NC-074-Cadet-Handbook-SY-25-26.pdf?disposition=inline",
+      "locator": "p. 69, USAF and AFJROTC Officer Insignia"
+    },
+    "edition": "SY 2025-26, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
     "confidence": "medium",
     "review_tier": 2
   }

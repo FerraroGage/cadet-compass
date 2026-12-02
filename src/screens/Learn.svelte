@@ -5,7 +5,7 @@
   import FactTable from '../lib/FactTable.svelte';
   import RankInsignia from '../lib/RankInsignia.svelte';
   import Icon, { topicIcon } from '../lib/Icon.svelte';
-  import type { Service } from '../lib/rankArt';
+  import { RANKS, SERVICE_NAMES, STUDY, type Service } from '../lib/rankArt';
   import Ribbon from '../lib/Ribbon.svelte';
   import UniformPhotos from '../lib/UniformPhotos.svelte';
 
@@ -15,12 +15,15 @@
   const current = $derived(mods.find((m) => m.id === tab) ?? mods[0]);
   const rows = $derived(current ? all.filter((f) => f.module === current.id) : []);
   // What boards and inspections ask about most comes first; background goes last. The rest keep their place between.
+  // Rank Study doors: the branch's cadet ranks, then each service it studies, shown by a sergeant-level and a captain-level insignia.
+  const study = STUDY[app.profile?.branch || 'usmc'] ?? STUDY.usmc;
+  const sample = (s: Service) => [Object.keys(RANKS[s].enlisted)[4], Object.keys(RANKS[s].officer)[2]];
+  const count = (s: Service) => Object.keys(RANKS[s].enlisted).length + Object.keys(RANKS[s].officer).length;
   const DOORS: [string, string, string, Service, string[]][] = [
-    ['cadet', 'Cadet ranks', 'The 15 ranks in your program', 'cadet', ['Cadet Sergeant', 'Cadet Captain']],
-    ['usmc', 'Marine Corps ranks', 'E-1 to O-10', 'usmc', ['Sergeant', 'Captain']],
-    ['navy', 'Navy ranks', 'E-1 to O-10', 'navy', ['Petty Officer Second Class', 'Lieutenant']],
+    ['cadet', 'Cadet ranks', `The ${count(study.cadet)} ranks in your program`, study.cadet, sample(study.cadet)],
+    ...study.services.map((s): [string, string, string, Service, string[]] => [s, `${SERVICE_NAMES[s]} ranks`, 'E-1 to O-10', s, sample(s)]),
   ];
-  const FIRST = ['Office holders', 'Order of the chain', 'Order of precedence', 'General orders', 'Orders of the Sentry', 'Cadet Creed', 'Leadership traits', 'Leadership principles', '11 Principles of Leadership', 'Core values', 'Army Values', 'Coast Guard core values', 'Guardian values', 'Placement and fit', 'Wearing the uniform', 'Insignia', 'Cadet insignia', 'Marine Corps insignia', 'Navy insignia', 'Drill terms', 'Position of attention', 'Positions', 'Commands', 'Mission of MCJROTC'];
+  const FIRST = ['Office holders', 'Order of the chain', 'Order of precedence', 'General orders', 'Orders of the Sentry', 'Cadet Creed', 'Leadership traits', 'Leadership principles', '11 Principles of Leadership', 'Core values', 'Army Values', 'Coast Guard core values', 'Guardian values', 'Placement and fit', 'Wearing the uniform', 'Insignia', 'Cadet insignia', 'Marine Corps insignia', 'Navy insignia', 'Army insignia', 'Air Force insignia', 'Space Force insignia', 'Coast Guard insignia', 'Drill terms', 'Position of attention', 'Positions', 'Commands', 'Mission of MCJROTC'];
   const LAST = ['Enrollment', 'Eligibility', 'Program', 'Program basis', 'Program sponsorship', 'Purpose of drill', 'History', 'Drill history', 'Navy history', 'Coast Guard history', 'Marine Corps history', 'Glossary', 'Navy enlisted ranks', 'Navy officer ranks', 'Marine Corps enlisted ranks pay grades', 'Marine Corps officer ranks pay grades', 'Navy enlisted ranks pay grades', 'Navy officer ranks pay grades'];
   const ease = (t: string) => { const d = rows.filter((f) => f.topic === t).map((f) => f.difficulty ?? 2); return d.reduce((s, x) => s + x, 0) / d.length / 10; };
   const place = (t: string) => (FIRST.includes(t) ? FIRST.indexOf(t) - 100 : LAST.includes(t) ? LAST.indexOf(t) + 1 : ease(t));
@@ -37,7 +40,7 @@
     {/each}
   </nav>
 
-  {#if current.id === 'ranks' && app.profile?.branch === 'usmc'}
+  {#if current.id === 'ranks'}
     <div class="doors">
       {#each DOORS as [id, name, note, service, ranks]}
         <a href="#/ranks/{id}"><span class="fan">{#each ranks as r}<RankInsignia rank={r} {service} size={48} />{/each}</span><span><b>{name}</b><small>{note}</small></span></a>

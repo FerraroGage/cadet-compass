@@ -5,11 +5,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Colonel shoulder mark shows three lozenges.",
     "q": "Which Army JROTC cadet rank is shown by three lozenges?",
     "a": "Cadet Colonel",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 1,
     "difficulty": 2,
     "source": {
@@ -30,11 +30,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Lieutenant Colonel shoulder mark shows two lozenges.",
     "q": "Which Army JROTC cadet rank is shown by two lozenges?",
     "a": "Cadet Lieutenant Colonel",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 2,
     "difficulty": 2,
     "source": {
@@ -55,11 +55,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Major shoulder mark shows one lozenge.",
     "q": "Which Army JROTC cadet rank is shown by one lozenge?",
     "a": "Cadet Major",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 3,
     "difficulty": 2,
     "source": {
@@ -80,11 +80,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Captain shoulder mark shows three discs.",
     "q": "Which Army JROTC cadet rank is shown by three discs?",
     "a": "Cadet Captain",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 4,
     "difficulty": 2,
     "source": {
@@ -105,11 +105,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet First Lieutenant shoulder mark shows two discs.",
     "q": "Which Army JROTC cadet rank is shown by two discs?",
     "a": "Cadet First Lieutenant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 5,
     "difficulty": 2,
     "source": {
@@ -130,11 +130,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Second Lieutenant shoulder mark shows one disc.",
     "q": "Which Army JROTC cadet rank is shown by one disc?",
     "a": "Cadet Second Lieutenant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-officer",
     "order": 6,
     "difficulty": 2,
     "source": {
@@ -155,11 +155,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Sergeant Major shoulder mark shows three chevrons above three bars with a star within a wreath between the chevrons and bars.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above three bars with a star within a wreath between the chevrons and bars?",
     "a": "Cadet Sergeant Major",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 7,
     "difficulty": 3,
     "source": {
@@ -180,11 +180,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Staff Sergeant Major shoulder mark shows three chevrons above three bars with a star between the chevrons and bars.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above three bars with a star between the chevrons and bars?",
     "a": "Cadet Staff Sergeant Major",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 8,
     "difficulty": 3,
     "source": {
@@ -205,11 +205,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet First Sergeant shoulder mark shows three chevrons above three bars with a diamond between the chevrons and bars.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above three bars with a diamond between the chevrons and bars?",
     "a": "Cadet First Sergeant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 9,
     "difficulty": 3,
     "source": {
@@ -230,11 +230,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Master Sergeant shoulder mark shows three chevrons above three bars.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above three bars?",
     "a": "Cadet Master Sergeant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 10,
     "difficulty": 3,
     "source": {
@@ -255,11 +255,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Sergeant First Class shoulder mark shows three chevrons above two bars.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above two bars?",
     "a": "Cadet Sergeant First Class",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 11,
     "difficulty": 3,
     "source": {
@@ -280,11 +280,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Staff Sergeant shoulder mark shows three chevrons above one bar.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons above one bar?",
     "a": "Cadet Staff Sergeant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 12,
     "difficulty": 3,
     "source": {
@@ -305,11 +305,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Sergeant shoulder mark shows three chevrons.",
     "q": "Which Army JROTC cadet rank is shown by three chevrons?",
     "a": "Cadet Sergeant",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 13,
     "difficulty": 3,
     "source": {
@@ -330,11 +330,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Corporal shoulder mark shows two chevrons.",
     "q": "Which Army JROTC cadet rank is shown by two chevrons?",
     "a": "Cadet Corporal",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 14,
     "difficulty": 3,
     "source": {
@@ -355,11 +355,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Private First Class shoulder mark shows one chevron above one bar.",
     "q": "Which Army JROTC cadet rank is shown by one chevron above one bar?",
     "a": "Cadet Private First Class",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 15,
     "difficulty": 3,
     "source": {
@@ -380,11 +380,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Private shoulder mark shows one chevron.",
     "q": "Which Army JROTC cadet rank is shown by one chevron?",
     "a": "Cadet Private",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 16,
     "difficulty": 3,
     "source": {
@@ -405,11 +405,11 @@
       "army"
     ],
     "module": "ranks",
-    "topic": "Cadet rank insignia",
+    "topic": "Cadet insignia",
     "text": "The Cadet Basic wears no insignia of rank.",
     "q": "Which Army JROTC cadet rank wears no insignia of rank?",
     "a": "Cadet Basic",
-    "group": "rank-insignia",
+    "group": "ins-ajrotc-enlisted",
     "order": 17,
     "difficulty": 1,
     "source": {
@@ -533,6 +533,534 @@
     "edition": "12 August 2022 (listed as under review)",
     "effective_from": "2022-08-12",
     "verified_on": "2026-11-13",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-private-pv2",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Private (PV2) insignia is one chevron.",
+    "q": "Which Army enlisted rank's insignia is one chevron?",
+    "a": "Private (PV2)",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-private-first-class",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Private First Class insignia is one chevron over one rocker.",
+    "q": "Which Army enlisted rank's insignia is one chevron over one rocker?",
+    "a": "Private First Class",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-specialist",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Specialist insignia is an eagle on a rounded shield.",
+    "q": "Which Army enlisted rank's insignia is an eagle on a rounded shield?",
+    "a": "Specialist",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-corporal",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Corporal insignia is two chevrons.",
+    "q": "Which Army enlisted rank's insignia is two chevrons?",
+    "a": "Corporal",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-sergeant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Sergeant insignia is three chevrons.",
+    "q": "Which Army enlisted rank's insignia is three chevrons?",
+    "a": "Sergeant",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-staff-sergeant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Staff Sergeant insignia is three chevrons over one rocker.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over one rocker?",
+    "a": "Staff Sergeant",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-sergeant-first-class",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Sergeant First Class insignia is three chevrons over two rockers.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over two rockers?",
+    "a": "Sergeant First Class",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-master-sergeant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Master Sergeant insignia is three chevrons over three rockers.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over three rockers?",
+    "a": "Master Sergeant",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-first-sergeant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The First Sergeant insignia is three chevrons over three rockers with a diamond in the middle.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over three rockers with a diamond in the middle?",
+    "a": "First Sergeant",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-sergeant-major",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Sergeant Major insignia is three chevrons over three rockers with a star in the middle.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over three rockers with a star in the middle?",
+    "a": "Sergeant Major",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-command-sergeant-major",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Command Sergeant Major insignia is three chevrons over three rockers with a star inside a wreath in the middle.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over three rockers with a star inside a wreath in the middle?",
+    "a": "Command Sergeant Major",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-sergeant-major-of-the-army",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Sergeant Major of the Army insignia is three chevrons over three rockers with an eagle between two stars in the middle.",
+    "q": "Which Army enlisted rank's insignia is three chevrons over three rockers with an eagle between two stars in the middle?",
+    "a": "Sergeant Major of the Army",
+    "group": "ins-army-enlisted",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Enlisted Insignia table, E-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-second-lieutenant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Second Lieutenant insignia is a gold bar.",
+    "q": "Which Army officer rank's insignia is a gold bar?",
+    "a": "Second Lieutenant",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-1"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-first-lieutenant",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The First Lieutenant insignia is a silver bar.",
+    "q": "Which Army officer rank's insignia is a silver bar?",
+    "a": "First Lieutenant",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-2"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-captain",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Captain insignia is two silver bars.",
+    "q": "Which Army officer rank's insignia is two silver bars?",
+    "a": "Captain",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-3"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-major",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Major insignia is a gold oak leaf.",
+    "q": "Which Army officer rank's insignia is a gold oak leaf?",
+    "a": "Major",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-4"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-lieutenant-colonel",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Lieutenant Colonel insignia is a silver oak leaf.",
+    "q": "Which Army officer rank's insignia is a silver oak leaf?",
+    "a": "Lieutenant Colonel",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-5"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-colonel",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Colonel insignia is a silver eagle.",
+    "q": "Which Army officer rank's insignia is a silver eagle?",
+    "a": "Colonel",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-6"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-brigadier-general",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Brigadier General insignia is one silver star.",
+    "q": "Which Army officer rank's insignia is one silver star?",
+    "a": "Brigadier General",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-7"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-major-general",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Major General insignia is two silver stars.",
+    "q": "Which Army officer rank's insignia is two silver stars?",
+    "a": "Major General",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-8"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-lieutenant-general",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The Lieutenant General insignia is three silver stars.",
+    "q": "Which Army officer rank's insignia is three silver stars?",
+    "a": "Lieutenant General",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-9"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
+    "confidence": "high",
+    "review_tier": 3
+  },
+  {
+    "id": "army.ranks.ins-army-general",
+    "branch": [
+      "army"
+    ],
+    "module": "ranks",
+    "topic": "Army insignia",
+    "text": "The General insignia is four silver stars.",
+    "q": "Which Army officer rank's insignia is four silver stars?",
+    "a": "General",
+    "group": "ins-army-officer",
+    "difficulty": 2,
+    "source": {
+      "title": "U.S. Military Rank Insignia",
+      "publisher": "U.S. Department of War (formerly Department of Defense)",
+      "url": "https://www.war.gov/Resources/Insignia/",
+      "locator": "Officer Insignia table, O-10"
+    },
+    "edition": "Web page, read 2 Dec 2026",
+    "effective_from": null,
+    "verified_on": "2026-12-02",
     "confidence": "high",
     "review_tier": 3
   }

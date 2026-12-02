@@ -110,6 +110,8 @@ begin
 end $$;
 drop trigger if exists profiles_clean_name on public.profiles;
 create trigger profiles_clean_name before insert or update of display_name on public.profiles for each row execute function public.clean_name();
+-- Trigger functions run only as triggers; no app role needs to call them.
+revoke all on function public.clean_name(), public.handle_new_user() from public, anon, authenticated;
 
 -- ---- XP ----------------------------------------------------------------------
 -- The app sends what happened (a kind, a day, a quiz score). It never sends points.

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Ribbon rack builder: choose ribbons, add devices, see the built rack and where it sits.
   import { tick } from 'svelte';
+  import Info from '../lib/Info.svelte';
   import { app, save, facts } from '../lib/store.svelte';
   import { data, fmt, layoutRack } from '../lib/uniform';
   import Units from '../lib/Units.svelte';
@@ -110,7 +111,7 @@
       {#each gaps as [label, v]}{#if v !== null}<tr><td>{label}</td><td>{fmt(v, app.units)}</td></tr>{/if}{/each}
     </tbody>
   </table>
-  <p class="cite">Source: {data.sources[R.src]?.title ?? R.src}, {R.loc}.</p>
+  <div class="cite"><Info>Source: {data.sources[R.src]?.title ?? R.src}, {R.loc}.</Info></div>
   {#if chosen.some((f) => rd(f.a))}<p class="cite">Devices: {data.sources[R.devices[0].src]?.title}. Only a unit page supports this, so check with your SMI.</p>{/if}
   <div class="row"><button class="btn primary" onclick={() => window.print()}>Print</button></div>
 </div>

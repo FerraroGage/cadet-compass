@@ -6,6 +6,7 @@
   // Rank Study: a rank chart by service and pay grade, junior first, with the ways to study it on top.
   // Each branch studies its own cadet ranks and the services in STUDY.
   import { RANKS, SERVICE_NAMES, STUDY, type Service } from '../lib/rankArt';
+  import Info from '../lib/Info.svelte';
   import { app, facts } from '../lib/store.svelte';
   import RankInsignia from '../lib/RankInsignia.svelte';
   import Icon from '../lib/Icon.svelte';
@@ -82,8 +83,7 @@
   {:else}Junior ranks first. Ranks in the same box share a pay grade.{/if}
   Your instructor's guidance comes first.
 </p>
-{#if source && art !== 'cadet'}<p class="cite">Ranks{view === 'cadet' ? '' : ' and pay grades'}: <a href={source.source.url} target="_blank" rel="noopener noreferrer">{source.source.title}</a>. Pictures: <a href="#/settings/legal">credits</a>.</p>
-{:else}<p class="cite">Pictures: <a href="#/settings/legal">credits</a>.</p>{/if}
+<div class="cite"><Info>{#if source && art !== 'cadet'}Ranks{view === 'cadet' ? '' : ' and pay grades'}: <a href={source.source.url} target="_blank" rel="noopener noreferrer">{source.source.title}</a>. {/if}Pictures: <a href="#/settings/legal">credits</a>.</Info></div>
 
 <style>
   .tabs { gap: 6px; }

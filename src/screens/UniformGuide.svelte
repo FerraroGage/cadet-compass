@@ -1,6 +1,7 @@
 <script lang="ts">
   // Placement guide: where each item goes on the uniform, with the measures and the page they came from.
   import { app, save } from '../lib/store.svelte';
+  import Info from '../lib/Info.svelte';
   import { term } from '../lib/terms';
   import { data, fmt } from '../lib/uniform';
   import Diagram from '../lib/Diagram.svelte';
@@ -51,9 +52,9 @@
         {/if}
         {#if item.notes.length}<ul>{#each item.notes as n}<li>{n}</li>{/each}</ul>{/if}
       </div>
-      <p class="cite">
+      <div class="cite"><Info>
         {#each cites(item.measures) as c, i}{i ? '; ' : 'Source: '}{data.sources[c.src]?.title ?? c.src}, {c.loc}{/each}{item.measures.length ? '.' : ''}
-      </p>
+      </Info></div>
     </details>
   {/each}
 {/if}

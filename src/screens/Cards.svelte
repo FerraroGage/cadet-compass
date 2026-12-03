@@ -23,7 +23,6 @@
   let queue = $state(first);
   let total = $state(first.length);
   let shown = $state(false);
-  let src = $state(false);
   const fact = $derived(byId.get(queue[0]));
   const left = $derived(mine.filter((f) => !app.progress[f.id]).length);
   const nextDue = $derived(Object.entries(app.progress).filter(([id, c]) => byId.has(id) && c.due > t).map(([, c]) => c.due).sort()[0]);
@@ -33,7 +32,6 @@
     await grade(id, g);
     queue = g === 0 ? [...queue.slice(1), id] : queue.slice(1);
     shown = false;
-    src = false;
     await tick();
     if (!queue.length) await award('lesson');
   }
@@ -43,7 +41,6 @@
     queue = queue.slice(1);
     total--;
     shown = false;
-    src = false;
     if (!queue.length && total) await award('lesson');
   }
   function more() { queue = build(); total = queue.length; }
@@ -75,10 +72,7 @@
       <div class="a" aria-live="polite">
         {#if !textHasAnswer || !fact.text}<strong>{term(fact.a)}</strong>{/if}
         {#if fact.text}<p>{term(fact.text)}</p>{/if}
-        <button class="info" type="button" aria-label="Source" aria-expanded={src} onclick={() => (src = !src)}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 11v6" stroke-linecap="round" /><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" /></svg>
-        </button>
-        {#if src}<Cite {fact} />{/if}
+        <Cite {fact} />
       </div>
     {/if}
   </article>
@@ -108,8 +102,6 @@
 
 <style>
   .tap { cursor: pointer; }
-  .info { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; padding: 0; color: inherit; opacity: 0.7; cursor: pointer; }
-  .info:hover, .info[aria-expanded='true'] { opacity: 1; }
   kbd { display: none; font: inherit; font-size: 0.75em; opacity: 0.55; margin-left: 6px; }
   @media (min-width: 800px) { kbd { display: inline; } }
 </style>

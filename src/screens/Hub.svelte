@@ -4,8 +4,8 @@
   import { configured } from '../lib/backend';
   import { MODULES, quizzable, modulePriority, summarize } from '../lib/quiz';
   import Icon from '../lib/Icon.svelte';
-  import RankInsignia from '../lib/RankInsignia.svelte';
-  import { levelRank, rankOf } from '../lib/rankArt';
+  import LevelBadge from '../lib/LevelBadge.svelte';
+  import { badgeOf, badgeText } from '../lib/levelBadge';
 
   const t = today();
   const p = app.profile!;
@@ -19,9 +19,7 @@
   // Same sitting Cards.svelte opens: every due card, then new cards up to the daily minutes on the profile.
   const fresh = $derived(Math.min(cards.filter((f) => !app.progress[f.id]).length, p.minutes));
   const sitting = $derived(due + fresh);
-  const rank = $derived(levelRank(p.branch, lv.level));
-  const nextRank = $derived(levelRank(p.branch, lv.level + 1).name);
-  const hasArt = $derived(!!rankOf(rank.service, rank.name));
+  const metal = $derived(badgeOf(lv.level).metal);
   const hour = new Date().getHours();
   const hello = hour < 12 ? 'Morning' : hour < 18 ? 'Afternoon' : 'Evening';
   const named = !!p.name && p.name !== 'Cadet';
@@ -72,9 +70,9 @@
     <a class="btn primary" href="#/cards">{due ? 'Study now' : 'Learn new cards'}</a>
   </div>
 
-  <a class="rankcard" href="#/profile" aria-label="Study rank: {rank.name}. {lv.into} of {lv.span} XP to {nextRank}.">
-    <span class="pic">{#if hasArt}<RankInsignia rank={rank.name} service={rank.service} size={44} label="" />{:else}<span class="num">{lv.level}</span>{/if}</span>
-    <span class="txt"><small>Study rank, earned with XP</small><b>{rank.name}</b><small>{lv.into} / {lv.span} XP to {nextRank}</small></span>
+  <a class="rankcard" href="#/profile" aria-label="Level {lv.level}, {badgeText(lv.level)}. {lv.into} of {lv.span} XP to level {lv.level + 1}.">
+    <span class="pic"><LevelBadge level={lv.level} /></span>
+    <span class="txt"><b>Level {lv.level}{metal ? ` / ${metal}` : ''}</b><small>{lv.into} / {lv.span} XP to level {lv.level + 1}</small></span>
     <span class="meter"><i style="width: {(lv.into / lv.span) * 100}%"></i></span>
   </a>
 
@@ -126,7 +124,6 @@
   }
   .rankcard { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 16px; border: var(--rule); border-radius: var(--r); background: var(--sheet); color: var(--ink); text-decoration: none; }
   .rankcard .pic { display: grid; place-items: center; width: 48px; height: 48px; }
-  .rankcard .num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--fill); font-weight: 700; }
   .rankcard .txt small { display: block; color: var(--ink-2); font-size: 0.8125rem; }
   .rankcard .txt b { display: block; font-weight: 700; }
   .rankcard .meter { grid-column: 1 / -1; }

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { app, facts, save, level, today } from '../lib/store.svelte';
   import { UNLOCK } from '../lib/xp';
-  import { levelRank } from '../lib/rankArt';
   import { MODULES, quizzable } from '../lib/quiz';
 
   import Icon from '../lib/Icon.svelte';
@@ -23,7 +22,6 @@
   }
 
   const lvl = level().level;
-  const branch = app.profile!.branch;
   /** The level an event needs, or 0 when it is open. */
   const need = (href: string) => { const min = UNLOCK[href.split('/')[2]] ?? 0; return min > lvl ? min : 0; };
   // [link, name, what it is, icon path on a 24 grid]
@@ -31,7 +29,7 @@
     ['#/train/speed', 'Speed Round', 'Ten questions against the clock. Faster answers and streaks score more.', 'M13 2 4 14h7l-1 8 9-12h-7z'],
     ['#/train/match', 'Match Up', 'Six questions, six answers. Tap the pairs as fast as you can.', 'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z'],
     ['#/train/order/ranks', 'Seniority Ladder', 'Put cadet ranks in order, senior first.', 'M6 20h12M8 16h8M10 12h4M12 4v4'],
-    ...(app.profile?.branch === 'usmc' ? [['#/ranks', 'Rank study', 'Cadet, Marine Corps and Navy ranks.', 'M6 20h12M8 16h8M10 12h4M12 4v4']] : []),
+    ['#/ranks', 'Rank study', 'Your cadet ranks and the services you study.', 'M6 20h12M8 16h8M10 12h4M12 4v4'],
     ['#/train/order/ribbons', 'Rack Builder', 'Put ribbons in order of precedence.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z'],
     ['#/train/order/chain', 'Chain Builder', 'Rebuild the chain of command from the top down.', 'M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0M9 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 10v4'],
   ];
@@ -46,7 +44,7 @@
 
 {#if !custom}
   <h1>Play</h1>
-  <p class="label">Study rank: {levelRank(branch, lvl).name}. More games open as you earn XP. Every game earns XP.</p>
+  <p class="label">Level {lvl}. More games open as you level up. Every game earns XP.</p>
   <h2>Games</h2>
   <div class="games">
     {#each GAMES as [href, name, note, icon]}
@@ -55,13 +53,13 @@
       {/if}
     {/each}
   </div>
-  {#if later.length}<p class="help">{later.map(([n, g]) => `More at ${levelRank(branch, n).name}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
+  {#if later.length}<p class="help">{later.map(([n, g]) => `More at level ${n}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
   <h2>Tests</h2>
   <ol class="plan">
     {#each TESTS as [href, name, note, icon]}
       <li>
         {#if need(href)}
-          <div class="lock"><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span><span class="xp">{levelRank(branch, need(href)).name}</span></div>
+          <div class="lock"><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span><span class="xp">Level {need(href)}</span></div>
         {:else}
           <a {href}><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span></a>
         {/if}

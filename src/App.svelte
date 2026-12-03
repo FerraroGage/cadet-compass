@@ -20,8 +20,8 @@
   import Classes from './screens/Classes.svelte';
   import Login from './screens/Login.svelte';
   import ProfileMenu from './lib/ProfileMenu.svelte';
-  import RankInsignia from './lib/RankInsignia.svelte';
-  import { levelRank } from './lib/rankArt';
+  import LevelBadge from './lib/LevelBadge.svelte';
+  import { badgeText } from './lib/levelBadge';
   import Learn from './screens/Learn.svelte';
   import Speed from './screens/Speed.svelte';
   import Match from './screens/Match.svelte';
@@ -182,12 +182,11 @@
 </div>
 
 {#if app.levelUp && !app.toasts.length}
-  {@const r = levelRank(app.profile?.branch ?? '', app.levelUp)}
   <div class="levelup" role="alertdialog" aria-modal="true" aria-labelledby="lvl-title">
     <div class="burst"><b>{app.levelUp}</b></div>
-    <RankInsignia rank={r.name} service={r.service} size={96} />
-    <h1 id="lvl-title">Promoted to {r.name}</h1>
-    <p>You have reached level {app.levelUp}. Keep your bearing.</p>
+    <LevelBadge level={app.levelUp} size={96} />
+    <h1 id="lvl-title">Level {app.levelUp}</h1>
+    <p>New badge: {badgeText(app.levelUp)}. Keep your bearing.</p>
     <!-- svelte-ignore a11y_autofocus -->
     <button class="btn gold" autofocus onclick={() => (app.levelUp = 0)}>Continue</button>
   </div>

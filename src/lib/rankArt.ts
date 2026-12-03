@@ -135,11 +135,3 @@ export function factRanks(f: Fact): { service: Service; name: string }[] {
   const name = f.group?.startsWith('paygrade-') ? f.q.match(/(?:a|an) (.+)\?$/)?.[1] : f.a;
   return service && name ? name.split(' or ').filter((n) => rankOf(service, n)?.[0]).map((n) => ({ service, name: n })) : [];
 }
-
-/** The cadet rank an app level stands for, junior first through the branch's cadet chart: XP promotes you from the
- *  lowest cadet rank up. Past the top rank you stay there. This is an app rank, not the cadet's rank in their unit. */
-export function levelRank(branch: string, level: number): { name: string; service: Service } {
-  const service = (STUDY[branch] ?? STUDY.usmc).cadet;
-  const all = [...Object.keys(RANKS[service].enlisted), ...Object.keys(RANKS[service].officer)];
-  return { name: all[Math.max(1, Math.min(level, all.length)) - 1], service };
-}

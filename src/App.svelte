@@ -19,7 +19,6 @@
   import EditProfile from './screens/EditProfile.svelte';
   import Classes from './screens/Classes.svelte';
   import Login from './screens/Login.svelte';
-  import AgeCheck from './screens/AgeCheck.svelte';
   import ProfileMenu from './lib/ProfileMenu.svelte';
   import Learn from './screens/Learn.svelte';
   import Speed from './screens/Speed.svelte';
@@ -87,9 +86,7 @@
   $effect.pre(() => { if (navAt >= 0) { if (navAt !== navWas) navDir = navAt > navWas ? 'fwd' : 'back'; navWas = navAt; } });
 </script>
 
-{#if usable && app.needAge}
-  <AgeCheck />
-{:else if usable && section === 'login'}
+{#if usable && section === 'login'}
   <Login {params} />
 {:else if usable && !inApp && !readingLegal}
   <Onboarding />

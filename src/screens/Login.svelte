@@ -1,6 +1,7 @@
 <script lang="ts">
   // The sign-in page: its own screen, like most apps, reachable before setup too. `next` is where to go afterward.
-  import { app } from '../lib/store.svelte';
+  import { app, save, today } from '../lib/store.svelte';
+  import { TERMS } from '../legal/terms';
   import { configured } from '../lib/backend';
   import Account from './Account.svelte';
 
@@ -10,12 +11,15 @@
   // Only paths inside the app, so a link cannot send someone elsewhere after signing in.
   // svelte-ignore state_referenced_locally
   const next = /^\/[a-z/]*$/.test(params.get('next') ?? '') ? '#' + params.get('next') : '#/profile';
-  // Someone who has not finished setup agrees to the Terms here; everyone else already has.
-  let agreed = $state(!!app.terms);
+  // Someone who has not agreed yet ticks the 13+ and Terms box here, before Google or email; everyone else already has.
+  const needBox = !app.terms;
+  let agreed = $state(!needBox);
+  // Saved as soon as it is ticked: Google sign-in leaves the page and comes back.
+  $effect(() => { if (agreed && !app.terms) void save('terms', { version: TERMS[0].version, acceptedOn: today() }); });
   const leave = () => (location.hash = app.onboarded ? next : '#/');
 
   // Signed in: back to where they came from, or on to setup for a new account.
-  $effect(() => { if (app.user && !app.needAge) location.hash = app.onboarded ? next : '#/'; });
+  $effect(() => { if (app.user) location.hash = app.onboarded ? next : '#/'; });
 </script>
 
 <div class="page">
@@ -26,7 +30,7 @@
     <h1>{mode === 'up' ? 'Create your account' : 'Sign in'}</h1>
     <p class="label">{mode === 'up' ? 'Free. Keeps your progress if you change phones, and lets you join a class.' : 'Welcome back. Your progress picks up where you left it.'}</p>
 
-      {#if mode === 'up' && !app.terms && configured}
+      {#if needBox && configured}
         <label class="opt">
           <input type="checkbox" bind:checked={agreed} />
           <span>I am 13 or older and I agree to the <a href="#/settings/terms">Terms of Service</a> and <a href="#/settings/privacy">Privacy Policy</a>.</span>

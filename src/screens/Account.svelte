@@ -54,7 +54,7 @@
         <input type="password" bind:value={password} required minlength={up ? 8 : 1} maxlength="72" autocomplete={up ? 'new-password' : 'current-password'} />
       </label>
       {#if msg}<p class="err" role="alert">{msg}</p>{/if}
-      {#if !agreed}<p class="help">Tick the box above first.</p>{/if}
+      {#if !agreed}<p class="help">{up ? 'Tick the box above first.' : 'Tick the box above to continue with Google. Email sign-in works without it.'}</p>{/if}
       <button class="btn primary wide" type="submit" disabled={busy || (up && !agreed)}>{#if busy}<span class="spin" aria-hidden="true"></span>{/if}{up ? 'Create account' : 'Sign in'}</button>
     </form>
 

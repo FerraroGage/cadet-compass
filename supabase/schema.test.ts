@@ -43,7 +43,7 @@ beforeAll(async () => {
     await db.query(`insert into auth.users (id, email) values ($1, $2)`, [id, `cadet${i}@example.com`]);
     await db.query(`update public.profiles set display_name = $2 where id = $1`, [id, `Cadet ${i}`]);
   }
-});
+}, 60_000); // loading Postgres and 90 accounts can pass the 10 s default when other test files run alongside
 
 const TABLES = ['classes', 'class_members', 'class_links', 'class_attempts'];
 

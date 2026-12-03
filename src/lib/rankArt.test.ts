@@ -44,3 +44,12 @@ test('every insignia question names a rank in its chart, for a branch that studi
     expect(f.branch.some((b) => STUDY[b].cadet === s || STUDY[b].services.includes(s)), f.id).toBe(true);
   }
 });
+
+test('app levels map onto cadet ranks, junior first, and stop at the top', async () => {
+  const { levelRank } = await import('./rankArt');
+  expect(levelRank('usmc', 1).name).toBe('Cadet Private');
+  expect(levelRank('usmc', 2).name).toBe('Cadet Private First Class');
+  expect(levelRank('usmc', 999).name).toBe('Cadet Colonel');
+  expect(levelRank('army', 1)).toEqual({ name: 'Cadet Basic', service: 'ajrotc' });
+  expect(levelRank('', 1).service).toBe('cadet');
+});

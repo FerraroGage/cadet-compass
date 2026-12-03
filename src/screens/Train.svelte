@@ -1,6 +1,7 @@
 <script lang="ts">
   import { app, facts, save, level, today } from '../lib/store.svelte';
   import { UNLOCK } from '../lib/xp';
+  import { levelRank } from '../lib/rankArt';
   import { MODULES, quizzable } from '../lib/quiz';
 
   import Icon from '../lib/Icon.svelte';
@@ -22,6 +23,7 @@
   }
 
   const lvl = level().level;
+  const branch = app.profile!.branch;
   /** The level an event needs, or 0 when it is open. */
   const need = (href: string) => { const min = UNLOCK[href.split('/')[2]] ?? 0; return min > lvl ? min : 0; };
   // [link, name, what it is, icon path on a 24 grid]
@@ -33,6 +35,8 @@
     ['#/train/order/ribbons', 'Rack Builder', 'Put ribbons in order of precedence.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z'],
     ['#/train/order/chain', 'Chain Builder', 'Rebuild the chain of command from the top down.', 'M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0M9 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 10v4'],
   ];
+  // Locked games, grouped by the level that opens them. (Not Object.groupBy: older school Chromebooks lack it.)
+  const later = [...new Set(GAMES.map(([h]) => need(h)).filter(Boolean))].sort((a, b) => a - b).map((n) => [n, GAMES.filter(([h]) => need(h) === n)] as const);
   const TESTS = [
     ['#/test', 'Placement test', 'Adaptive test that finds your strengths and gaps.', 'target'],
     ['#/train/custom', 'Custom quiz', 'Pick module, question type, count, difficulty and timer.', 'sliders'],
@@ -42,23 +46,22 @@
 
 {#if !custom}
   <h1>Play</h1>
-  <p class="label">Level {lvl}. More events open as you level up. Every game earns XP.</p>
+  <p class="label">Study rank: {levelRank(branch, lvl).name}. More games open as you earn XP. Every game earns XP.</p>
   <h2>Games</h2>
   <div class="games">
     {#each GAMES as [href, name, note, icon]}
-      {#if need(href)}
-        <div class="gcard lock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg><strong>{name}</strong><small>Opens at level {need(href)}</small></div>
-      {:else}
+      {#if !need(href)}
         <a class="gcard" {href}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg><strong>{name}</strong><small>{note}</small>{#if app.scores[href.split('/')[2]]}<span class="best">Best {href.includes('match') ? app.scores.match + 's' : app.scores[href.split('/')[2]].toLocaleString()}</span>{/if}</a>
       {/if}
     {/each}
   </div>
+  {#if later.length}<p class="help">{later.map(([n, g]) => `More at ${levelRank(branch, n).name}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
   <h2>Tests</h2>
   <ol class="plan">
     {#each TESTS as [href, name, note, icon]}
       <li>
         {#if need(href)}
-          <div class="lock"><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span><span class="xp">Level {need(href)}</span></div>
+          <div class="lock"><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span><span class="xp">{levelRank(branch, need(href)).name}</span></div>
         {:else}
           <a {href}><span class="n"><Icon name={icon} size={20} /></span><span><strong>{name}</strong><small>{note}</small></span></a>
         {/if}

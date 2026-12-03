@@ -4,10 +4,14 @@
   import { badges } from '../lib/xp';
   import { configured, signOut, unsynced } from '../lib/backend';
   import Avatar from '../lib/Avatar.svelte';
+  import RankInsignia from '../lib/RankInsignia.svelte';
+  import { levelRank, rankOf } from '../lib/rankArt';
 
   const p = app.profile!;
   const t = today();
   const lv = $derived(level());
+  const cur = $derived(levelRank(p.branch, lv.level));
+  const next = $derived(levelRank(p.branch, lv.level + 1).name);
   // A module is done when every card in it has been learned at least once.
   const mods = MODULES.map((m) => facts().filter((f) => f.module === m.id && quizzable(f, t))).filter((fs) => fs.length);
   const modulesDone = $derived(mods.filter((fs) => fs.every((f) => (app.progress[f.id]?.reps ?? 0) > 0)).length);
@@ -37,9 +41,10 @@
   <div><b>{app.best}</b>best streak</div>
 </div>
 
-<div class="lvl" role="img" aria-label="Level {lv.level}. {lv.into} of {lv.span} XP to the next level.">
-  <span class="badge">{lv.level}</span>
-  <span>Level {lv.level} <span class="num">{lv.into} / {lv.span} XP</span></span>
+<div class="lvl" role="img" aria-label="Study rank: Cadet {cur.name}. {lv.into} of {lv.span} XP{next === cur.name ? '. Top rank reached' : ' to ' + next}.">
+  {#if rankOf(cur.service, cur.name)?.[0]}<RankInsignia rank={cur.name} service={cur.service} size={44} />{:else}<span class="badge">{lv.level}</span>{/if}
+  <span>Cadet {cur.name} <span class="num">{lv.into} / {lv.span} XP{next === cur.name ? ', top rank reached' : ' to ' + next}</span></span>
+  <small class="label" style="grid-column: 2; margin: 0">Study rank</small>
   <span class="meter"><i style="width: {(lv.into / lv.span) * 100}%"></i></span>
 </div>
 

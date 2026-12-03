@@ -118,7 +118,7 @@
   {#if ok}<p class="notice" role="status">{ok}</p>{/if}
 
   {#if loading}
-    <div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div>
+    <div class="lbskel" aria-hidden="true"></div><div class="lbskel" aria-hidden="true"></div>
   {:else}
     {#if classes.length > 1}
       <nav class="tabs" aria-label="Your classes">
@@ -128,7 +128,7 @@
 
     {#if cls}
       <h2 class="menuhead">{cls.name} <span class="label">{cls.members} {cls.members === 1 ? 'member' : 'members'}</span></h2>
-      <ol class="board" aria-label="XP this week">
+      <ol class="lb" aria-label="XP this week">
         {#each board as r, i (r.member)}
           <li class:me={r.me}>
             <span class="pos">{i + 1}</span>
@@ -143,7 +143,7 @@
 
       {#if linked.length > 1}
         <h2 class="menuhead">Linked classes</h2>
-        <ol class="board" aria-label="Linked classes, XP this week">
+        <ol class="lb" aria-label="Linked classes, XP this week">
           {#each linked as l, i (l.class_id)}
             <li class:me={l.mine}>
               <span class="pos">{i + 1}</span>
@@ -157,7 +157,7 @@
 
       {#if cls.owner && cls.join_code}
         <h2 class="menuhead">Run the class</h2>
-        <div class="card">
+        <div class="runbox">
           <p class="label" style="margin: 0">Join code</p>
           <p class="code">{spaced(cls.join_code)}</p>
           <div class="row">
@@ -201,18 +201,18 @@
 {/if}
 
 <style>
-  .board { list-style: none; margin: 0; padding: 0; border: var(--rule); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
-  .board li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; min-height: 56px; }
-  .board li + li { border-top: 1px solid var(--line); }
-  .board li.me { background: var(--gold-tint); }
+  .lb { list-style: none; margin: 0; padding: 0; border: var(--rule); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
+  .lb li { display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 14px; min-height: 56px; }
+  .lb li + li { border-top: 1px solid var(--line); }
+  .lb li.me { background: var(--gold-tint); }
   .pos { width: 1.5em; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .nm { flex: 1; min-width: 0; }
   .nm b { display: block; font-weight: 600; overflow-wrap: anywhere; }
   .nm small { color: var(--ink-2); font-size: 0.8125rem; }
   .pts { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .code { margin: 4px 0 8px; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
-  .card { border: var(--rule); border-radius: var(--r); background: var(--sheet); padding: 14px; }
+  .runbox { border: var(--rule); border-radius: var(--r); background: var(--sheet); padding: 14px; }
   form.row input { flex: 1; min-width: 0; min-height: 44px; }
-  .skel { height: 56px; margin-top: 8px; border-radius: var(--r); background: var(--fill); animation: pulse 1.2s ease-in-out infinite; }
+  .lbskel { height: 56px; margin-top: 8px; border-radius: var(--r); background: var(--fill); animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.5; } }
 </style>

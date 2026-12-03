@@ -14,11 +14,22 @@
 </script>
 
 <script lang="ts">
-  let { id = 0, size = 64 }: { id?: number; size?: number } = $props();
+  import type { Look } from './store.svelte';
+  let { id = 0, size = 64, look }: { id?: number; size?: number; look?: Look } = $props();
   const a = $derived(AVATARS[id] ?? AVATARS[0]);
+  // Stored values are checked before use: only plain hex colors and the app's own JPEG photos.
+  const hex = (c?: string) => (c && /^#[0-9a-f]{6}$/i.test(c) ? c : undefined);
+  const photo = $derived(look?.photo?.startsWith('data:image/jpeg;base64,') ? look.photo : undefined);
+  const clip = 'av' + Math.random().toString(36).slice(2, 9);
 </script>
 
 <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style="flex: none">
-  <circle cx="24" cy="24" r="24" fill={a[1]} />
-  <path d={a[3]} fill={a[2]} fill-rule="evenodd" transform="translate(9 9) scale(1.25)" />
+  {#if photo}
+    <defs><clipPath id={clip}><circle cx="24" cy="24" r="24" /></clipPath></defs>
+    <image href={photo} x="0" y="0" width="48" height="48" preserveAspectRatio="xMidYMid slice" clip-path="url(#{clip})" />
+  {:else}
+    <circle cx="24" cy="24" r="24" fill={hex(look?.bg) ?? a[1]} />
+    <path d={a[3]} fill={hex(look?.fg) ?? a[2]} fill-rule="evenodd" transform="translate(9 9) scale(1.25)" />
+  {/if}
+  {#if hex(look?.ring)}<circle cx="24" cy="24" r="22.5" fill="none" stroke={hex(look?.ring)} stroke-width="3" />{/if}
 </svg>

@@ -27,7 +27,7 @@
 </script>
 
 <div class="who">
-  <Avatar id={p.avatar} size={76} />
+  <Avatar id={p.avatar} size={76} look={p.look} />
   <div>
     <h1>{p.name}</h1>
     <p class="label" style="margin: 4px 0 0">{[branchName(p.branch) && branchName(p.branch) + ' JROTC', p.level, p.rank !== 'Not sure' && p.rank, p.region].filter(Boolean).join(' / ')}</p>

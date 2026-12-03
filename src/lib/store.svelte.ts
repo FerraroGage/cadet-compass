@@ -21,7 +21,10 @@ export interface Profile {
   branch: Branch | ''; region: string; unit: string; level: string; goals: string[]; experience: 0 | 1 | 2 | 3; minutes: number;
   rank: string; billet: string; eventType: string; eventDate: string;
   name: string; avatar: number; joined: string;
+  look?: Look;
 }
+/** Avatar styling. Kept on this device only: the account and classmates get just the avatar number. */
+export interface Look { bg?: string; fg?: string; ring?: string; photo?: string }
 /** Empty answers: onboarding fills them in one screen at a time. */
 export const BLANK: Profile = { branch: '', region: '', unit: '', level: '', goals: [], experience: 0, minutes: 0, rank: 'Not sure', billet: 'None', eventType: '', eventDate: '', name: 'Cadet', avatar: 0, joined: '' };
 export interface Acceptance { version: string; acceptedOn: string }

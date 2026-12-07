@@ -21,7 +21,7 @@
 <svelte:window onpointerdown={away} onkeydown={key} onhashchange={close} />
 
 <div class="pm" bind:this={root}>
-  <button class="who" aria-haspopup="menu" aria-expanded={open} aria-label={app.user ? 'Account menu' : 'Guest profile menu'} onclick={() => { open = !open; confirming = false; }}>
+  <button class="pmwho" aria-haspopup="menu" aria-expanded={open} aria-label={app.user ? 'Account menu' : 'Guest profile menu'} onclick={() => { open = !open; confirming = false; }}>
     <Avatar id={app.profile?.avatar ?? 0} size={34} look={app.profile?.look} />
     
   </button>
@@ -54,8 +54,8 @@
 
 <style>
   .pm { position: relative; display: flex; align-items: center; }
-  .who { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-  .who:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .pmwho { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .pmwho:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .menu-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; width: 260px; padding: 6px; border: var(--rule); border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); animation: rise 0.18s var(--ease) both; }
   .head { padding: 10px 12px 8px; }
   .head b { display: block; font-weight: 700; }

@@ -657,7 +657,8 @@ td .btn .icon { margin-right: var(--u); }
   /* Menus and reading pages use the width; quizzes and games stay a comfortable column. */
   body:has(nav.bar) .sheet { max-width: 52rem; padding-inline: 40px; padding-bottom: 48px; }
   body:has(nav.bar) .sheet.wide { max-width: 76rem; }
-  nav.bar { top: 0; right: auto; width: 232px; border-top: 0; border-right: var(--rule); padding: 76px 12px 12px; }
+  /* Starts below the header band (64px plus its 7px stripe) with the same gap as the page. */
+  nav.bar { top: 0; right: auto; width: 232px; border-top: 0; border-right: var(--rule); padding: calc(88px + var(--top-inset, 0px)) 12px 12px; }
   nav.bar div { grid-auto-flow: row; grid-auto-columns: auto; gap: 4px; max-width: none; }
   nav.bar a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: 0.9375rem; }
   nav.bar a[aria-current='page'] { background: color-mix(in srgb, var(--branch) 16%, transparent); }

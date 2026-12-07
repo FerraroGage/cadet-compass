@@ -12,7 +12,9 @@ const STALE_DAYS = 30;
 export const isStale = (f: Fact, today: string) => f.review_tier === 1 && (Date.parse(today) - Date.parse(f.verified_on)) / 864e5 > STALE_DAYS;
 /** Unverified facts and stale office holders are shown with a warning but never quizzed. Rank order and pay grade
  *  facts feed the charts and the order game only: rank questions ask which rank an insignia belongs to. */
-export const quizzable = (f: Fact, today: string) => f.confidence !== 'verify' && !!f.a && !isStale(f, today) && !/^(?:rank|paygrade)-[a-z]+-/.test(f.group ?? '');
+/** "What comes directly after X" questions (chain, precedence, rank order, creed lines) are left to the order games. */
+export const sequenceQ = (q: string) => /\b(?:directly (?:after|before|below|above|junior|senior)|comes (?:after|before)|listed (?:directly )?(?:after|before))\b/i.test(q);
+export const quizzable = (f: Fact, today: string) => f.confidence !== 'verify' && !!f.a && !isStale(f, today) && !/^(?:rank|paygrade)-[a-z]+-/.test(f.group ?? '') && !sequenceQ(f.q);
 
 export function shuffle<T>(xs: T[], rnd = Math.random): T[] {
   const a = [...xs];

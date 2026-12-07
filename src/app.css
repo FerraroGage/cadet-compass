@@ -648,3 +648,37 @@ td .btn .icon { margin-right: var(--u); }
 .askpic { display: flex; justify-content: center; margin-bottom: calc(var(--u) * 1.5); }
 .askpic svg { max-width: 100%; height: auto; }
 .recap-row .askpic { display: none; }
+
+/* Wide screens: the bottom bar becomes a side rail and the page uses the room. */
+@media (min-width: 1000px) {
+  body:has(nav.bar) { padding-left: 232px; }
+  body:has(nav.bar) .band { margin-left: -232px; z-index: 3; }
+  .band > div { max-width: none; padding-inline: 24px; }
+  /* Menus and reading pages use the width; quizzes and games stay a comfortable column. */
+  body:has(nav.bar) .sheet { max-width: 52rem; padding-inline: 40px; padding-bottom: 48px; }
+  body:has(nav.bar) .sheet.wide { max-width: 76rem; }
+  nav.bar { top: 0; right: auto; width: 232px; border-top: 0; border-right: var(--rule); padding: 76px 12px 12px; }
+  nav.bar div { grid-auto-flow: row; grid-auto-columns: auto; gap: 4px; max-width: none; }
+  nav.bar a { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 48px; padding: 0 14px; border-radius: 12px; font-size: 0.9375rem; }
+  nav.bar a[aria-current='page'] { background: color-mix(in srgb, var(--branch) 16%, transparent); }
+  nav.bar a[aria-current='page'] svg { transform: none; }
+  nav.bar .pill { display: none; }
+  body:has(nav.bar) .verdictbar { left: 232px; }
+}
+
+/* Small labels that tell Home's cards apart at a glance. */
+.flag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font: 700 0.75rem/1.4 var(--body); letter-spacing: 0.04em; text-transform: uppercase; background: var(--branch); color: #fff; }
+.flag.gold { background: var(--gold); color: #1a1a1a; }
+.flag.plain { background: var(--fill); color: var(--ink); }
+
+/* Tablets and up: wider pages, answer choices side by side, bigger game tiles. */
+@media (min-width: 700px) {
+  .sheet { max-width: 48rem; padding-inline: 28px; }
+  .sheet.wide { max-width: 60rem; }
+  .picks:not(.two) { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .games, .actions { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: calc(var(--u) * 1.5); }
+}
+@media (min-width: 1500px) {
+  body:has(nav.bar) .sheet { max-width: 58rem; }
+  body:has(nav.bar) .sheet.wide { max-width: 92rem; }
+}

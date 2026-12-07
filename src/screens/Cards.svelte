@@ -1,15 +1,21 @@
 <script lang="ts">
   import { term } from '../lib/terms';
-  import { app, facts, effectiveWeights, grade, tick, award, today, fmtDate, setHidden } from '../lib/store.svelte';
+  import { app, facts, branchName, effectiveWeights, grade, tick, award, today, fmtDate, setHidden } from '../lib/store.svelte';
   import { MODULES, quizzable, pickWeighted, modulePriority, summarize } from '../lib/quiz';
   import type { Grade } from '../lib/srs';
   import Cite from '../lib/Cite.svelte';
   import Skip from '../lib/Skip.svelte';
+  import { stepFacts } from '../lib/path';
 
   let { module }: { module?: string } = $props();
   const t = today();
   const scope = MODULES.find((m) => m.id === module);
-  const mine = facts().filter((f) => quizzable(f, t) && (!scope || f.module === scope.id));
+  // From the Home guide: ?set= one rank set, ?max= the hardest difficulty for the cadet's year.
+  const qs = new URLSearchParams(location.hash.split('?')[1] ?? '');
+  const set = qs.get('set'), max = Number(qs.get('max')) || 3;
+  const base = facts().filter((f) => quizzable(f, t) && (!scope || f.module === scope.id) && (f.difficulty ?? 2) <= max);
+  const mine = set ? stepFacts(set, base) : base;
+  const setName = set ? (set === 'cadet' ? 'Cadet rank' : branchName(set) + ' rank') : '';
   const byId = new Map(mine.map((f) => [f.id, f]));
 
   // A sitting: everything due, then new cards. New cards per sitting equals the daily minutes on the profile.
@@ -59,7 +65,7 @@
 
 <svelte:window onkeydown={keys} />
 
-<h1>{scope ? scope.name + ' cards' : 'Cards'}</h1>
+<h1>{setName ? setName + ' cards' : scope ? scope.name + ' cards' : 'Cards'}</h1>
 {#if total}<div class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax={total} aria-valuenow={total - queue.length}><i style="width: {((total - queue.length) / total) * 100}%"></i></div>{/if}
 
 {#if fact}
@@ -89,12 +95,12 @@
   <div class="block">
     <div class="head"><span class="n">0</span><span class="t">{total ? 'Lesson complete' : 'Nothing due'}</span></div>
     <div class="in">
-      <p>You have finished today's cards{scope ? ' for ' + scope.name : ''}.</p>
+      <p>You have finished today's cards{setName ? ' for ' + setName.toLowerCase() + 's' : scope ? ' for ' + scope.name : ''}.</p>
       {#if nextDue}<p>Next review: {fmtDate(nextDue)}.</p>{/if}
       <p><span class="num">{left}</span> cards not started yet.</p>
       <div class="row">
         {#if left}<button class="btn primary" onclick={more}>Add {Math.min(left, app.profile!.minutes)} new cards</button>{/if}
-        <a class="btn" href="#/learn{scope ? '/' + scope.id : ''}">Back to Learn</a>
+        {#if set || qs.has('max')}<a class="btn" href="#/hub">Back to Home</a>{:else}<a class="btn" href="#/learn{scope ? '/' + scope.id : ''}">Back to Learn</a>{/if}
       </div>
     </div>
   </div>

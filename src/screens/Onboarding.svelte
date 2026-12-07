@@ -13,7 +13,8 @@
 
   const STEPS = ['splash', 'branch', 'region', 'level', 'goal', 'exp', 'time', 'theme', 'test', 'build', 'results', 'remind', 'account'] as const;
   type Step = (typeof STEPS)[number];
-  const OPTIONAL: Step[] = ['region', 'goal', 'remind'];
+  // Only the program and the 13+ agreement are required; everything else can be skipped and changed later.
+  const OPTIONAL: Step[] = ['region', 'level', 'goal', 'exp', 'time', 'theme', 'remind'];
   const EXP: [1 | 2 | 3, string, string][] = [[1, 'Brand new', 'I am just starting out'], [2, 'I know the basics', 'I can answer some questions'], [3, 'Squared away', 'I want the harder material']];
   const TEST_LENGTH = 10;
 
@@ -40,6 +41,7 @@
     document.querySelector<HTMLElement>('.ob h1')?.focus({ preventScroll: true }); // screen readers announce the new question
   }
   const next = () => show(STEPS[index + 1], 1);
+  const skip = () => { if (step === 'time' && !p.minutes) p.minutes = 10; return next(); };
   // Back from the results goes to the last question the cadet can change, not back into the test.
   const back = (e: MouseEvent) => {
     if (p.branch) flush(e, 'out');
@@ -210,7 +212,7 @@
 
         {:else if step === 'time'}
           <h1 tabindex="-1">How long can you study each day?</h1>
-          <p class="help">This sets your daily goal. You can change it later.</p>
+          <p class="help">This sets your daily goal. Skip it and the goal is 10 minutes. You can change it later.</p>
           <div class="picks two" role="radiogroup" aria-label="Daily study time">
             {#each [5, 10, 15, 20] as m}
               <button class="pick" role="radio" aria-checked={p.minutes === m} onclick={() => (p.minutes = m)}><span>{m} min<small>{m} items a day</small></span></button>
@@ -322,7 +324,7 @@
           <button class="btn primary wide" disabled={!agreed} onclick={finish}>{app.user ? 'Finish' : configured ? 'Continue as a guest' : 'Finish'}</button>
         {:else}
           <button class="btn primary wide" disabled={!ok} onclick={next}>Continue</button>
-          {#if OPTIONAL.includes(step)}<button class="btn link wide" onclick={next}>Skip</button>{/if}
+          {#if OPTIONAL.includes(step)}<button class="btn link wide" onclick={skip}>Skip</button>{/if}
         {/if}
       </div>
     </div>

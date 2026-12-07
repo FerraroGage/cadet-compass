@@ -5,6 +5,8 @@
   import { TERMS } from '../legal/terms';
   import { PRIVACY } from '../legal/privacy';
   import Doc from './Doc.svelte';
+  import { installed, platform } from '../lib/apk';
+  import InstallGuide from '../lib/InstallGuide.svelte';
 
   let { page }: { page: string } = $props();
   const b = app.bundle!;
@@ -160,6 +162,14 @@
     </select>
   </label>
 
+  {#if !installed()}
+    <h2>Install the app</h2>
+    <p>On Android, Cadet Compass is an app you download. On iPhone and iPad, you add this website to your home screen. Either way it opens from its own icon.</p>
+    <details class="fold" open={platform() === 'android'}><summary>Android phone or tablet</summary><div class="foldin"><InstallGuide os="android" /></div></details>
+    <details class="fold" open={platform() === 'ios'}><summary>iPhone or iPad</summary><div class="foldin"><InstallGuide os="ios" /></div></details>
+    {#if app.apkSkip}<button class="btn" style="margin-top: 8px" onclick={() => save('apkSkip', false)}>Show the install offer again</button>{/if}
+  {/if}
+
   <h2>Your answers</h2>
   <p>Change your branch, region, goals or daily time, or go through setup again from the start. Your progress and XP are kept.</p>
   <div class="row" style="margin-top: 8px">
@@ -179,3 +189,7 @@
 {#if page}
   <div class="row"><a class="btn" href={app.onboarded ? '#/settings' : '#/'}>Back</a></div>
 {/if}
+
+<style>
+  .foldin { padding: 0 16px 16px; }
+</style>

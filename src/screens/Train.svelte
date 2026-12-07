@@ -33,8 +33,17 @@
     ['#/train/order/ribbons', 'Rack Builder', 'Put ribbons in order of precedence.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z'],
     ['#/train/order/chain', 'Chain Builder', 'Rebuild the chain of command from the top down.', 'M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0M9 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 10v4'],
   ];
+  // Order games need a checked, ordered list for this program; leave out the ones it does not have.
+  const listed = (...groups: string[]) => facts().filter((f) => groups.includes(f.group ?? '') && f.order && f.confidence !== 'verify').length >= 4;
+  const HAS: Record<string, boolean> = { '#/train/order/ribbons': listed('ribbon'), '#/train/order/chain': listed('position', 'chain') };
+  const games = GAMES.filter(([h]) => HAS[h] ?? true);
   // Locked games, grouped by the level that opens them. (Not Object.groupBy: older school Chromebooks lack it.)
-  const later = [...new Set(GAMES.map(([h]) => need(h)).filter(Boolean))].sort((a, b) => a - b).map((n) => [n, GAMES.filter(([h]) => need(h) === n)] as const);
+  const later = [...new Set(games.map(([h]) => need(h)).filter(Boolean))].sort((a, b) => a - b).map((n) => [n, games.filter(([h]) => need(h) === n)] as const);
+  // Field Games: built from whatever your branch studies, so they work for every program.
+  const FIELD = [
+    ['#/train/radio', 'Radio Check', 'The question comes in through static, word by word. Buzz in early for more points.', 'M4 10a12 12 0 0 1 16 0M7 13a7 7 0 0 1 10 0M12 17h.01', (b: number) => b.toLocaleString()],
+    ['#/train/gig', 'Inspection', 'Five statements, one wrong detail. Find the one that is wrong.', 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11', (b: number) => b + ' found'],
+  ] as const;
   const TESTS = [
     ['#/test', 'Placement test', 'Adaptive test that finds your strengths and gaps.', 'target'],
     ['#/train/custom', 'Custom quiz', 'Pick module, question type, count, difficulty and timer.', 'sliders'],
@@ -47,13 +56,20 @@
   <p class="label">Level {lvl}. More games open as you level up. Every game earns XP.</p>
   <h2>Games</h2>
   <div class="games">
-    {#each GAMES as [href, name, note, icon]}
+    {#each games as [href, name, note, icon]}
       {#if !need(href)}
         <a class="gcard" {href}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg><strong>{name}</strong><small>{note}</small>{#if app.scores[href.split('/')[2]]}<span class="best">Best {href.includes('match') ? app.scores.match + 's' : app.scores[href.split('/')[2]].toLocaleString()}</span>{/if}</a>
       {/if}
     {/each}
   </div>
   {#if later.length}<p class="help">{later.map(([n, g]) => `More at level ${n}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
+  <h2>Field Games</h2>
+  <div class="games">
+    {#each FIELD as [href, name, note, icon, fmt]}
+      {@const best = app.scores[href.split('/')[2]]}
+      <a class="gcard" {href}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg><strong>{name}</strong><small>{note}</small>{#if best}<span class="best">Best {fmt(best)}</span>{/if}</a>
+    {/each}
+  </div>
   <h2>Tests</h2>
   <ol class="plan">
     {#each TESTS as [href, name, note, icon]}

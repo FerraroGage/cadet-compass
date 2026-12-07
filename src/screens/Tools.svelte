@@ -1,7 +1,16 @@
 <script lang="ts">
   // Tools: things a cadet uses, not studies. Uniform tools are Marine Corps only (their data is).
-  import { app } from '../lib/store.svelte';
+  import { app, facts } from '../lib/store.svelte';
   const usmc = $derived(app.profile?.branch === 'usmc');
+  // Other programs get what their own content supports: the ribbon order and uniform items they have.
+  const mine = facts();
+  const ribbons = mine.filter((f) => f.group === 'ribbon' && f.order && f.confidence !== 'verify').length >= 4;
+  const uniform = mine.some((f) => f.module === 'uniform');
+  const OTHER: [string, string, string, string][] = [
+    ...(ribbons ? [['#/train/order/ribbons', 'Ribbon order', 'Practice putting your ribbons in order of precedence.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z'] as [string, string, string, string]] : []),
+    ...(ribbons ? [['#/learn/ribbons', 'Ribbon chart', 'Every ribbon in order, with what it is for.', 'M12 3v18M5 8h14M7 14h10'] as [string, string, string, string]] : []),
+    ...(uniform ? [['#/learn/uniform', 'Uniform items', 'What your program says about wearing the uniform.', 'M9 11l3 3 8-8M4 5h3M4 12h3M4 19h3M10 19h10'] as [string, string, string, string]] : []),
+  ];
   // [link, name, what it does, icon path on a 24 grid, Marine Corps only]
   const TOOLS: [string, string, string, string, boolean][] = [
     ['#/tools/rack', 'Ribbon rack builder', 'Pick your ribbons and devices. It sorts them and lays out the rack.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z', true],
@@ -25,5 +34,13 @@
     </ul>
   {/if}
 {/each}
+{#if !usmc && OTHER.length}
+  <h2 class="menuhead">Uniform</h2>
+  <ul class="menu">
+    {#each OTHER as [href, name, note, icon]}
+      <li><a {href}><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg></span><span><b>{name}</b><small>{note}</small></span></a></li>
+    {/each}
+  </ul>
+{/if}
 {#if app.dev}<a class="btn" style="margin-top: 16px" href="#/dev">Dev tools</a>{/if}
-{#if !usmc}<p class="help" style="margin-top: 16px">The uniform tools cover Marine Corps JROTC so far. Your branch's are not published yet.</p>{/if}
+{#if !usmc}<p class="help" style="margin-top: 16px">The rack builder, placement guide, checklist and sizing calculator need measurements published only for Marine Corps JROTC so far, so they are not shown for your program.</p>{/if}

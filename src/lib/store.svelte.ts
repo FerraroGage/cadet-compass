@@ -50,6 +50,7 @@ interface Saved {
   serverXp: number | null; dirty: string[];      // account sync: the server's total, cards not yet uploaded
   remind: boolean; ageBlocked: boolean;
   nudgeAt: string; // when the guest sign-up reminder was last put off
+  apkSkip: boolean; // the website stopped offering the Android app
   scores: Record<string, number>; // best score per game, on this device
   theme: 'light' | 'dark' | 'system';
   hidden: string[]; // fact ids the cadet marked "not in my program"; never quizzed
@@ -60,7 +61,7 @@ interface Saved {
   checks: Record<string, string[]>; // inspection checklist lines ticked, by uniform id
   dev: boolean; weightsOverride: Weights | null; // developer mode, and this device's own question weights
 }
-const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, ageBlocked: false, nudgeAt: '', scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
+const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
 
 export const app = $state({
   ready: false, error: '', notice: '',

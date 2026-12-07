@@ -6,6 +6,8 @@
   import Icon from '../lib/Icon.svelte';
   import LevelBadge from '../lib/LevelBadge.svelte';
   import { badgeOf, badgeText } from '../lib/levelBadge';
+  import QuickCheck from '../lib/QuickCheck.svelte';
+  import { capOf, studyPath, nextStep } from '../lib/path';
 
   const t = today();
   const p = app.profile!;
@@ -31,6 +33,12 @@
   const order = modulePriority(p.goals, app.placement?.done ? summarize(app.placement.answers) : null);
   const focus = MODULES.find((m) => m.id === order.find((id) => cards.some((f) => f.module === id && !app.progress[f.id])))
     ?? MODULES.find((m) => m.id === order[0])!;
+  // The guide: cadet ranks, then the program's service, then its sister service, then the rest, capped at the cadet's year.
+  const cap = capOf(p);
+  const steps = $derived(studyPath(p.branch, cards, cap, app.progress, order));
+  const step = $derived(nextStep(steps));
+  const after = $derived(step ? steps.slice(steps.indexOf(step) + 1, steps.indexOf(step) + 3).map((s) => s.name) : []);
+  const capText = `${cap.max === 3 ? 'Standard and hard' : cap.min === 2 ? 'Standard' : 'Basic and standard'} items for ${p.level || 'your level'}`;
   const quiz = $derived(`#/train/quiz?module=${focus.id}&n=${lv.level >= 4 ? 15 : 10}${lv.level >= 5 ? '&timer=20' : ''}`);
   const plan = $derived([
     !app.placement?.done && ['#/test', 'Take the placement test', 'Finds your strengths and gaps', '+50 XP', 'target'],
@@ -58,7 +66,25 @@
 {#if !cards.length}
   <p class="notice"><strong>Study content for {branchName(p.branch)} JROTC is not published yet.</strong> Nothing here is invented, so each branch is added only once it has been checked against that program's own publications. You can switch program in <a href="#/profile/edit">your profile</a>.</p>
 {:else}
+  <div class="duo">
+  <QuickCheck {cap} focus={step?.facts ?? []} />
+
+  {#if step}
+    <a class="nextstep" href={step.href}>
+      <span class="top"><span class="flag gold">Next step</span><span class="num">Step {steps.indexOf(step) + 1} of {steps.length}</span></span>
+      <b>{step.name}</b>
+      <small>{step.learned} of {step.facts.length} learned. {capText}.</small>
+      <span class="meter"><i style="width: {(step.learned / step.facts.length) * 100}%"></i></span>
+      {#if after.length}<small>Then {after.join(', then ')}.</small>{/if}
+      <span class="btn primary">{step.learned ? 'Keep going' : 'Start'}</span>
+    </a>
+  {:else}
+    <p class="notice"><strong>Study path done.</strong> Every step at your level is learned. Your cards keep it fresh.</p>
+  {/if}
+  </div>
+
   <div class="today">
+    <span class="flag plain todayflag">Today</span>
     <div class="ringwrap" role="img" aria-label="Daily goal: {done} of {goal} items done today">
       <svg class="ring" width="88" height="88" viewBox="0 0 88 88"><circle class="t" cx="44" cy="44" r={R} /><circle class="v" cx="44" cy="44" r={R} stroke-dasharray={C} stroke-dashoffset={C * (1 - done / goal)} /></svg>
       <b>{done}/{goal}</b>
@@ -122,11 +148,24 @@
     .home { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; }
     .tools { display: block; }
   }
+  /* Big screens: the quick check and the next step sit side by side. */
+  @media (min-width: 1200px) {
+    .home { grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .duo > :global(*) { margin-top: 16px; }
+  }
   .rankcard { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 8px 12px; margin-top: 16px; padding: 12px 16px; border: var(--rule); border-radius: var(--r); background: var(--sheet); color: var(--ink); text-decoration: none; }
   .rankcard .pic { display: grid; place-items: center; width: 48px; height: 48px; }
   .rankcard .txt small { display: block; color: var(--ink-2); font-size: 0.8125rem; }
   .rankcard .txt b { display: block; font-weight: 700; }
   .rankcard .meter { grid-column: 1 / -1; }
+  .nextstep { display: grid; gap: 6px; margin-top: 16px; padding: 16px; border: var(--rule); border-left: 6px solid var(--gold); border-radius: var(--r); background: var(--gold-tint); color: var(--ink); text-decoration: none; }
+  .nextstep .top { display: flex; justify-content: space-between; align-items: center; }
+  .nextstep b { font-size: 1.25rem; }
+  .nextstep small { color: var(--ink-2); font-size: 0.875rem; }
+  .nextstep .btn { justify-self: start; margin-top: 6px; }
+  .today { position: relative; margin-top: 16px; }
+  .todayflag { position: absolute; top: -11px; left: 14px; }
   .today { background: var(--sheet); color: var(--ink); border: var(--rule); }
   .today .ring .t { stroke: var(--line); }
   .today .ring .v { stroke: var(--accent); }

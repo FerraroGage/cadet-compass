@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { review } from './srs';
-import { buildQuestion, newPlacement, nextFact, record, summarize, gaps, quizzable, modulePriority, weightOf, pickWeighted, pictureFor } from './quiz';
+import { sequenceQ, buildQuestion, newPlacement, nextFact, record, summarize, gaps, quizzable, modulePriority, weightOf, pickWeighted, pictureFor } from './quiz';
 import type { Fact } from './bundle';
 
 const fact = (id: string, over: Partial<Fact> = {}): Fact => ({
@@ -122,5 +122,16 @@ describe('picture questions', () => {
     expect(pictureFor({ module: 'ranks', group: 'ins-usmc-enlisted', a: 'Sergeant' } as Fact, () => 0)).toMatchObject({ rank: 'Sergeant', service: 'usmc' });
     expect(pictureFor({ module: 'ranks', group: 'ins-usmc-enlisted', a: 'Sergeant' } as Fact, () => 0.9)).toBeUndefined();
     expect(pictureFor({ module: 'knowledge', a: 'x' } as Fact)).toBeUndefined();
+  });
+});
+
+describe('sequence questions', () => {
+  it('are never quizzed', () => {
+    expect(sequenceQ('Which ribbon comes directly after the MCRA in precedence?')).toBe(true);
+    expect(sequenceQ('In the handbook chain of command, who is listed directly after the Secretary of Defense?')).toBe(true);
+    expect(sequenceQ('Who is directly junior to the Cadet Company Commander?')).toBe(true);
+    expect(sequenceQ('In the Creed, what line comes after: "I am loyal and patriotic."?')).toBe(true);
+    expect(sequenceQ('Which rank is shown by three chevrons above two bars?')).toBe(false);
+    expect(quizzable(fact('x', { q: 'Which cadet grade comes directly below Cadet Major?' }), '2026-11-12')).toBe(false);
   });
 });

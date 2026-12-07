@@ -20,6 +20,7 @@
   import Classes from './screens/Classes.svelte';
   import Login from './screens/Login.svelte';
   import ProfileMenu from './lib/ProfileMenu.svelte';
+  import ApkPrompt from './lib/ApkPrompt.svelte';
   import LevelBadge from './lib/LevelBadge.svelte';
   import { badgeText } from './lib/levelBadge';
   import Learn from './screens/Learn.svelte';
@@ -31,6 +32,8 @@
   import Sizing from './screens/Sizing.svelte';
   import DrillCommands from './screens/DrillCommands.svelte';
   import Tools from './screens/Tools.svelte';
+  import Radio from './screens/Radio.svelte';
+  import GigLine from './screens/GigLine.svelte';
   import Dev from './screens/Dev.svelte';
 
   // The XP number counts up to its new value instead of jumping.
@@ -107,7 +110,7 @@
     </div>
   </header>
 
-  <main class="sheet">
+  <main class="sheet" class:wide={['hub', 'learn', 'tools', 'profile', 'settings', 'guide', 'ranks'].includes(section) || (section === 'train' && !parts[1])}>
     {#if !app.ready}
       <!-- Placeholder shapes in the layout of Home, shown only until the study content is ready. -->
       <div class="skel" aria-hidden="true">
@@ -148,6 +151,8 @@
           {:else if parts[1] === 'match'}<Match {params} />
           {:else if parts[1] === 'order'}<Order which={parts[2]} set={params.get('set')} />
           {:else if parts[1] === 'board'}<Board />
+          {:else if parts[1] === 'radio'}<Radio />
+          {:else if parts[1] === 'gig'}<GigLine />
           {:else}<Train custom={parts[1] === 'custom'} />{/if}
         {:else if section === 'profile'}
           {#if parts[1] === 'edit'}<EditProfile />{:else if parts[1] === 'classes'}<Classes />{:else}<Profile />{/if}
@@ -160,6 +165,7 @@
     {/if}
   </main>
 
+  {#if inApp && section === 'hub' && !app.levelUp}<ApkPrompt />{/if}
   {#if inApp}
     <nav class="bar" aria-label="Main">
       <div>

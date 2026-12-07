@@ -7,6 +7,9 @@
   const SECTIONS = ['Halts and steps', 'Flanks and to the rear', 'Column movements', 'Obliques', 'Eyes right and left', 'Color guard'];
   const all = facts().filter((f) => f.group === 'drill-foot');
   const rule = all.find((f) => f.id === 'usmc.drill.cmd-rule-right');
+  // Programs without the foot-by-foot command set still get their own drill items, grouped by topic.
+  const drill = facts().filter((f) => f.module === 'drill' && f.confidence !== 'verify');
+  const topics = [...new Set(drill.map((f) => f.topic))];
   const quiz = (topic?: string) => `#/train/quiz?module=drill&group=drill-foot${topic ? '&topic=' + encodeURIComponent(topic) : ''}&n=10`;
 </script>
 
@@ -28,8 +31,20 @@
       <p style="margin: 8px 0 0"><a class="chip" href={quiz(head)}>Quiz {head.toLowerCase()}</a></p>
     {/if}
   {/each}
+{:else if drill.length}
+  <a class="btn primary" style="margin-top: 12px" href="#/train/quiz?module=drill&n=10">Quiz drill</a>
+  {#each topics as head}
+    <h2 class="menuhead">{head}</h2>
+    {#each drill.filter((f) => f.topic === head) as f (f.id)}
+      <details class="fold cmd">
+        <summary><span><b>{f.q}</b></span><span class="chip label">{f.a}</span></summary>
+        <p>{f.text}</p>
+        <Cite fact={f} />
+      </details>
+    {/each}
+  {/each}
 {:else}
-  <p class="help">The drill commands are in the Marine Corps content set. Your branch's are not published yet.</p>
+  <p class="help">Drill items for your program are not published yet.</p>
 {/if}
 
 <style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { app, facts, fmtDate } from '../lib/store.svelte';
+  import { app, facts, fmtDate, branchName } from '../lib/store.svelte';
   import { MODULES } from '../lib/quiz';
   import FactTable from '../lib/FactTable.svelte';
 
@@ -11,7 +11,7 @@
 </script>
 
 <h1>Study Guide, based on official publications</h1>
-<p class="label">Marine Corps JROTC / content version {b.version}, {fmtDate(b.date)}</p>
+<p class="label">{branchName(app.profile?.branch || 'usmc')} JROTC / content version {b.version}, {fmtDate(b.date)}</p>
 <p>Not an official publication. Your instructor, your unit's orders and the current official publications outrank this guide. Every table names the publication and page it came from and the date it was last checked.</p>
 <div class="row" style="margin-top: 0">
   <button class="btn primary" onclick={() => print()}>Print or save as PDF</button>

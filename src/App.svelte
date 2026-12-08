@@ -52,10 +52,11 @@
   });
   boot().then(initBackend);
 
-  // The loading screen lives in index.html so it shows before this script loads. Keep it up long enough to read.
+  // The loading screen lives in index.html so it shows before this script loads. It fades as soon as the app is ready,
+  // with a short floor so a fast load does not just flash it.
   $effect(() => {
     if (!app.ready) return;
-    const id = setTimeout(() => document.getElementById('splash')?.classList.add('out'), Math.max(0, 1500 - performance.now()));
+    const id = setTimeout(() => document.getElementById('splash')?.classList.add('out'), Math.max(0, 400 - performance.now()));
     return () => clearTimeout(id);
   });
   // The accent color follows the cadet's branch.
@@ -84,7 +85,11 @@
     ['profile', 'Profile', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
-  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section);
+  // Settings opens from the profile menu, so it lights up Profile.
+  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
+  // Any other address is a wrong or old link: say so instead of quietly showing Home.
+  const SECTIONS = ['hub', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
+  const known = $derived(SECTIONS.includes(section) || (section === 'dev' && app.dev));
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
   let navDir = $state('fwd'), navWas = 0;
@@ -158,8 +163,14 @@
           {#if parts[1] === 'edit'}<EditProfile />{:else if parts[1] === 'classes'}<Classes />{:else}<Profile />{/if}
         {:else if section === 'settings'}
           <Settings page={parts[1] ?? ''} />
-        {:else}
+        {:else if known}
           <Hub />
+        {:else}
+          <div class="lost">
+            <h1>Page not found</h1>
+            <p>That link doesn't go anywhere in Cadet Compass. It may be old or mistyped.</p>
+            <a class="btn primary" href="#/hub">Go to Home</a>
+          </div>
         {/if}
       {/key}
     {/if}

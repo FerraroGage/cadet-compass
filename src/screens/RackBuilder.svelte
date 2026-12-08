@@ -139,6 +139,9 @@
 {/each}
 
 <style>
+  /* The rack box holds its heading and drawing directly, so it needs its own inner spacing. */
+  .rackpage { padding: calc(var(--u) * 1.75) calc(var(--u) * 2) calc(var(--u) * 2); }
+  .rackpage > h2:first-child { margin-top: 0; }
   /* The device menu sits on its own line under the name, so long names never squeeze. */
   /* A fixed grid: ribbon, name, switch on the first row; the device menu, when shown, on a second row.
      The switch never moves when a ribbon is turned on. */

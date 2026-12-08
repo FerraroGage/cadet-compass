@@ -21,6 +21,8 @@
   import Login from './screens/Login.svelte';
   import ProfileMenu from './lib/ProfileMenu.svelte';
   import ApkPrompt from './lib/ApkPrompt.svelte';
+  import UpdatePrompt from './lib/UpdatePrompt.svelte';
+  import { inApk } from './lib/apk';
   import LevelBadge from './lib/LevelBadge.svelte';
   import { badgeText } from './lib/levelBadge';
   import Learn from './screens/Learn.svelte';
@@ -176,7 +178,7 @@
     {/if}
   </main>
 
-  {#if inApp && section === 'hub' && !app.levelUp}<ApkPrompt />{/if}
+  {#if inApp && section === 'hub' && !app.levelUp}{#if inApk()}<UpdatePrompt />{:else}<ApkPrompt />{/if}{/if}
   {#if inApp}
     <nav class="bar" aria-label="Main">
       <div>

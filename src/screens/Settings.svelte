@@ -5,8 +5,10 @@
   import { TERMS } from '../legal/terms';
   import { PRIVACY } from '../legal/privacy';
   import Doc from './Doc.svelte';
-  import { installed, platform } from '../lib/apk';
+  import { installed, platform, inApk } from '../lib/apk';
   import InstallGuide from '../lib/InstallGuide.svelte';
+  import Update from '../lib/Update.svelte';
+  import { checkForUpdate, installedVersion, type Release } from '../lib/update';
 
   let { page }: { page: string } = $props();
   const b = app.bundle!;
@@ -23,6 +25,14 @@
     taps = 0;
     devMsg = app.dev ? 'Dev mode off' : 'Dev mode on';
     save('dev', !app.dev);
+  }
+  // Android app only: ask GitHub for a newer release when the cadet taps Check.
+  let update = $state<Release | null>(null), checking = $state(false), checked = $state('');
+  async function check() {
+    checking = true; checked = '';
+    try { update = await checkForUpdate(); if (!update) checked = 'You have the latest version.'; }
+    catch { checked = 'Could not reach GitHub. Check your connection and try again.'; }
+    checking = false;
   }
   let failed = $state('');
   async function wipe() {
@@ -161,6 +171,16 @@
       <option value="in">Inches</option><option value="cm">Centimeters</option>
     </select>
   </label>
+
+  {#if inApk()}
+    <h2>App updates</h2>
+    {#await installedVersion() then v}<p class="help">You have version {v}.</p>{/await}
+    {#if update}<Update release={update} />
+    {:else}
+      {#if checked}<p role="status">{checked}</p>{/if}
+      <button class="btn" disabled={checking} onclick={check}>{checking ? 'Checking…' : 'Check for updates'}</button>
+    {/if}
+  {/if}
 
   {#if !installed()}
     <h2>Install the app</h2>

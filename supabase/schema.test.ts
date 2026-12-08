@@ -166,3 +166,34 @@ describe('classes', () => {
     expect((await as<{ members: number }>(1, `select * from public.my_classes()`))[0].members).toBe(before);
   });
 });
+
+describe('XP backdating', () => {
+  const day = async (back: number) => (await db.query<{ d: string }>(`select (current_date - $1::int)::text as d`, [back])).rows[0].d;
+  const award = async (who: number, back: number) =>
+    (await as<{ award_xp: number }>(who, `select public.award_xp(gen_random_uuid(), 'lesson', $1::date)`, [await day(back)]))[0].award_xp;
+
+  test('a new account can merge older guest progress from days over a week back', async () => {
+    let total = 0;
+    for (let back = 8; back <= 60; back++) for (let i = 0; i < 5; i++) total += await award(85, back);
+    expect(total).toBe(2650); // 53 days x 5 lessons x 10 XP, under the limit
+    expect(await award(85, 8)).toBe(0); // that day is already at its cap
+  });
+
+  test('the merge stops at 3,000 XP from older days', async () => {
+    const quiz = async (back: number) =>
+      (await as<{ award_xp: number }>(87, `select public.award_xp(gen_random_uuid(), 'quiz', $1::date, 1)`, [await day(back)]))[0].award_xp;
+    let total = 0;
+    for (let back = 8; back <= 60; back++) for (let i = 0; i < 5; i++) total += await quiz(back); // 30 XP each, 7,950 at the daily caps
+    expect(total).toBe(3000);
+    expect(await quiz(0)).toBe(30); // today still pays
+  });
+
+  test('after the first hour, only the last week can be backdated', async () => {
+    await db.exec(`reset role`);
+    await db.query(`update public.profiles set created_at = now() - interval '2 hours' where id = $1`, [user(88)]);
+    expect(await award(88, 8)).toBe(0);
+    expect(await award(88, 30)).toBe(0);
+    expect(await award(88, 7)).toBe(10); // studied offline this week
+    expect(await award(88, 0)).toBe(10);
+  });
+});

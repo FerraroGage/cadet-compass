@@ -150,6 +150,15 @@ begin
 
   -- No future days, and nothing older than 60 days (guest progress merged at sign-up can be that old).
   if p_day > current_date + 1 or p_day < current_date - 60 then pts := 0; end if;
+  -- Days more than a week back pay only in the sign-up merge: the first hour of a new account, and at most
+  -- 3,000 XP in all. A week covers a cadet who studied offline; without this a tampered app could fill all
+  -- 60 days at the daily caps (about 20,000 XP) on a fresh account in one go.
+  if pts > 0 and p_day < current_date - 7 then
+    if (select p.created_at from public.profiles p where p.id = uid) < now() - interval '1 hour'
+       or (select coalesce(sum(e.pts), 0) from public.xp_events e where e.user_id = uid and e.day < current_date - 7) + pts > 3000 then
+      pts := 0;
+    end if;
+  end if;
 
   if p_kind = 'placement' then
     if exists (select 1 from public.xp_events e where e.user_id = uid and e.kind = 'placement' and e.pts > 0) then pts := 0; end if;

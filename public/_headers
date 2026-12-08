@@ -1,0 +1,9 @@
+# Response headers for Cloudflare Pages (cadet-compass.pages.dev). GitHub Pages cannot set headers and ignores this file.
+# The page's own Content-Security-Policy is in index.html; frame-ancestors only works as a header, so it is set here.
+/*
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

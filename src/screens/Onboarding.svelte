@@ -11,11 +11,10 @@
   import { configured } from '../lib/backend';
   import Skip from '../lib/Skip.svelte';
 
-  const STEPS = ['splash', 'branch', 'region', 'level', 'goal', 'exp', 'time', 'theme', 'test', 'build', 'results', 'remind', 'account'] as const;
+  const STEPS = ['splash', 'branch', 'region', 'level', 'goal', 'time', 'theme', 'test', 'build', 'results', 'account'] as const;
   type Step = (typeof STEPS)[number];
   // Only the program and the 13+ agreement are required; everything else can be skipped and changed later.
-  const OPTIONAL: Step[] = ['region', 'level', 'goal', 'exp', 'time', 'theme', 'remind'];
-  const EXP: [1 | 2 | 3, string, string][] = [[1, 'Brand new', 'I am just starting out'], [2, 'I know the basics', 'I can answer some questions'], [3, 'Squared away', 'I want the harder material']];
+  const OPTIONAL: Step[] = ['region', 'level', 'goal', 'time', 'theme'];
   const TEST_LENGTH = 10;
 
   let step = $state<Step>(STEPS.includes(app.step as Step) ? (app.step as Step) : 'splash');
@@ -41,6 +40,11 @@
     document.querySelector<HTMLElement>('.ob h1')?.focus({ preventScroll: true }); // screen readers announce the new question
   }
   const next = () => show(STEPS[index + 1], 1);
+  // The 13+ agreement comes first, on the welcome screen, before any answer is saved.
+  async function start() {
+    if (!app.terms) await save('terms', { version: TERMS[0].version, acceptedOn: t });
+    await next();
+  }
   const skip = () => { if (step === 'time' && !p.minutes) p.minutes = 10; return next(); };
   // Back from the results goes to the last question the cadet can change, not back into the test.
   const back = (e: MouseEvent) => {
@@ -50,7 +54,7 @@
 
   const ok = $derived(
     step === 'branch' ? !!p.branch : step === 'level' ? !!p.level : 
-    step === 'exp' ? p.experience > 0 : step === 'time' ? p.minutes > 0 : true,
+    step === 'time' ? p.minutes > 0 : true,
   );
   // The flush: a soft circle of branch color grows from the tap ('in') or shrinks back into it ('out').
   let wash = $state<{ x: number; y: number; name: string; dir: 'in' | 'out'; key: number } | null>(null);
@@ -120,17 +124,10 @@
   const results = $derived(app.placement?.done ? summarize(app.placement.answers).filter((r) => r.asked) : null);
   const path = $derived(modulePriority(p.goals, app.placement?.done ? summarize(app.placement.answers) : null).slice(0, 4).map((m) => MODULES.find((x) => x.id === m)!.name));
 
-  async function remind(want: boolean) {
-    let on = false;
-    if (want && 'Notification' in window) on = (await Notification.requestPermission()) === 'granted';
-    await save('remind', on);
-    await next();
-  }
-
   async function finish() {
     p.joined ||= t;
     await save('profile', p);
-    await save('terms', { version: TERMS[0].version, acceptedOn: t });
+    if (!app.terms) await save('terms', { version: TERMS[0].version, acceptedOn: t });
     await save('onboarded', true);
     await save('step', '');
     await hooks.profile();
@@ -160,6 +157,10 @@
             <p>Find your way through JROTC.</p>
             <span class="help">Ranks, ribbons, chain of command, uniform, drill and general knowledge. An unofficial study aid.</span>
           </div>
+          <label class="opt" style="margin-top: 24px">
+            <input type="checkbox" bind:checked={agreed} />
+            <span>I am 13 or older and I agree to the <a href="#/settings/terms">Terms of Service</a> and <a href="#/settings/privacy">Privacy Policy</a>. <small>Cadet Compass is an unofficial study aid, not endorsed by any military service.</small></span>
+          </label>
 
         {:else if step === 'branch'}
           <h1 tabindex="-1">Which JROTC program are you in?</h1>
@@ -190,14 +191,6 @@
           <div class="picks" role="group" aria-label="Study goals">
             {#each GOALS as g}
               <button class="pick" role="checkbox" aria-checked={p.goals.includes(g.id)} onclick={() => toggleGoal(g.id)}><span>{g.name}</span></button>
-            {/each}
-          </div>
-
-        {:else if step === 'exp'}
-          <h1 tabindex="-1">How much do you know already?</h1>
-          <div class="picks" role="radiogroup" aria-label="Experience">
-            {#each EXP as [n, name, note]}
-              <button class="pick" role="radio" aria-checked={p.experience === n} onclick={() => (p.experience = n)}><span>{name}<small>{note}</small></span></button>
             {/each}
           </div>
 
@@ -275,11 +268,6 @@
           </ol>
           <p class="help" style="margin-top: 16px">{p.minutes} items a day. Cards you miss come back until they stick.</p>
 
-        {:else if step === 'remind'}
-          <h1 tabindex="-1">Want a nudge to study?</h1>
-          <p>A {p.minutes}-minute habit works best when it happens every day. Turn on reminders and the app can prompt you when it is time.</p>
-          <p class="help">Optional. You can change this in your device settings at any time.</p>
-
         {:else if step === 'account'}
           <h1 tabindex="-1">Save your progress</h1>
           {#if app.user}
@@ -287,10 +275,6 @@
           {:else}
             <p>Make a free account to keep your progress on any phone and join your class, or use a guest profile that stays on this device. You can make an account later and nothing is lost.</p>
           {/if}
-          <label class="opt" style="margin-top: 8px">
-            <input type="checkbox" bind:checked={agreed} />
-            <span>I am 13 or older and I agree to the <a href="#/settings/terms">Terms of Service</a> and <a href="#/settings/privacy">Privacy Policy</a>. <small>Cadet Compass is an unofficial study aid, not endorsed by any military service.</small></span>
-          </label>
           {#if configured && !app.user}
             <div class="row"><a class="btn wide" href="#/login?mode=up">Create account</a><a class="btn wide" href="#/login?mode=in">Sign in</a></div>
           {/if}
@@ -306,9 +290,9 @@
           {#if configured}
             <a class="btn primary wide" href="#/login?mode=up">Create a free account</a>
             <a class="btn wide" href="#/login?mode=in">Sign in</a>
-            <button class="btn link wide" onclick={next}>Continue as a guest</button>
+            <button class="btn link wide" disabled={!agreed} onclick={start}>Continue as a guest</button>
           {:else}
-            <button class="btn primary wide" onclick={next}>Get started</button>
+            <button class="btn primary wide" disabled={!agreed} onclick={start}>Get started</button>
           {/if}
         {:else if step === 'test' && pool.length >= TEST_LENGTH}
           {#if cur}
@@ -317,11 +301,8 @@
             <button class="btn primary wide" onclick={startTest}>{app.placement?.done ? 'Take it again' : 'Start the test'}</button>
           {/if}
           <button class="btn link wide" onclick={skipTest}>Skip the test</button>
-        {:else if step === 'remind'}
-          <button class="btn primary wide" onclick={() => remind(true)}>Turn on reminders</button>
-          <button class="btn link wide" onclick={() => remind(false)}>Not now</button>
         {:else if step === 'account'}
-          <button class="btn primary wide" disabled={!agreed} onclick={finish}>{app.user ? 'Finish' : configured ? 'Continue as a guest' : 'Finish'}</button>
+          <button class="btn primary wide" onclick={finish}>{app.user ? 'Finish' : configured ? 'Continue as a guest' : 'Finish'}</button>
         {:else}
           <button class="btn primary wide" disabled={!ok} onclick={next}>Continue</button>
           {#if OPTIONAL.includes(step)}<button class="btn link wide" onclick={skip}>Skip</button>{/if}

@@ -71,7 +71,7 @@ a { color: var(--navy); text-underline-offset: 3px; }
 .band > div { max-width: 40rem; margin: 0 auto; padding: var(--u) calc(var(--u) * 2); display: flex; align-items: center; gap: var(--u); }
 .band .brand { display: flex; margin-right: auto; }
 .band .brand img { height: 36px; width: auto; } /* no display here: the light/dark logo rules decide which one shows */
-.chip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; flex: none; }
 .chip svg { flex: none; }
 .notice { border-radius: var(--r); background: var(--gold-tint); border: 2px solid var(--gold); padding: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 2); }
 
@@ -683,3 +683,7 @@ td .btn .icon { margin-right: var(--u); }
   body:has(nav.bar) .sheet { max-width: 58rem; }
   body:has(nav.bar) .sheet.wide { max-width: 92rem; }
 }
+
+/* Shown for an address that matches no screen. */
+.lost { text-align: center; padding: calc(var(--u) * 6) 0; }
+.lost .btn { margin-top: calc(var(--u) * 2); }

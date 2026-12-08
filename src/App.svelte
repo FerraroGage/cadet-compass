@@ -9,6 +9,7 @@
   import Cards from './screens/Cards.svelte';
   import Placement from './screens/Placement.svelte';
   import Settings from './screens/Settings.svelte';
+  import ContentUpdate from './lib/ContentUpdate.svelte';
   import Train from './screens/Train.svelte';
   import Quiz from './screens/Quiz.svelte';
   import Guide from './screens/Guide.svelte';
@@ -132,6 +133,7 @@
       <Settings page={parts[1]} />
     {:else}
       {#if app.notice}<p class="notice" role="status">{app.notice}</p>{/if}
+      {#if section === 'hub'}<ContentUpdate />{/if}
       {#key hash}
         {#if section === 'learn'}
           <Learn tab={parts[1]} />

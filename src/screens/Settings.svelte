@@ -172,10 +172,10 @@
     {:else}
       {#if checked}<p role="status">{checked}</p>{/if}
       <button class="btn" disabled={checking} onclick={check}>{checking ? 'Checking…' : 'Check for updates'}</button>
-    {:else}
+    {/if}
+  {:else}
     <h2>Study reminders</h2>
     <p class="help">Reminders are in the Android app.</p>
-  {/if}
   {/if}
 
   <h2>Hidden questions</h2>

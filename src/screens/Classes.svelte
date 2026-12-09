@@ -106,10 +106,6 @@
     if (!cls) return;
     await run(api.makeInstructorCode(cls.class_id), (d) => { madeTeach = d ?? ''; });
   }
-  async function dropTeacher(t: api.InstructorRow) {
-    if (!cls || !confirm(`Remove ${t.name} as an instructor? They stop seeing the class report.`)) return;
-    await run(api.removeInstructor(cls.class_id, t.instructor), open);
-  }
   async function copy(text: string) {
     try { await navigator.clipboard.writeText(text); ok = 'Code copied.'; } catch { ok = ''; }
   }
@@ -157,9 +153,7 @@
         <h2 class="menuhead">Instructors</h2>
         <ul class="lb">
           {#each teachers as t (t.instructor)}
-            <li><span class="nm"><b>{t.name}</b><small>Sees study totals, not answers</small></span>
-              {#if cls.owner}<button class="btn" onclick={() => dropTeacher(t)} disabled={busy} aria-label="Remove {t.name} as an instructor">Remove</button>{/if}
-            </li>
+            <li><span class="nm"><b>{t.name}</b><small>Sees each member's progress and missed cards</small></span></li>
           {/each}
         </ul>
       {/if}
@@ -204,7 +198,7 @@
             <p class="label" style="margin-top: 16px">Add an instructor</p>
             {#if madeTeach}
               <p class="code">{spaced(madeTeach)}</p>
-              <p class="help">Give this only to your instructor. It works once, within a day. They'll see each member's study totals, not their answers.</p>
+              <p class="help">Give this only to your instructor. It works once, within a day. They'll see each member's progress, quiz averages and the cards they miss most. Only the instructor can remove themselves.</p>
             {:else}
               <button class="btn" onclick={makeTeach} disabled={busy}>Make an instructor code</button>
             {/if}
@@ -228,7 +222,7 @@
       <input aria-label="Class name" bind:value={name} placeholder="Class name" minlength="2" maxlength="30" required />
       <button class="btn" type="submit" disabled={busy}>Make class</button>
     </form>
-    <p class="help">Classmates see only your display name, avatar and XP this week. If your class has an instructor, they also see your study totals, not your answers. You can leave at any time, and deleting your account removes you from every class.</p>
+    <p class="help">Classmates see only your display name, avatar and XP this week. If your class has an instructor, they also see your progress, quiz averages and the cards you miss most. You can leave at any time, and deleting your account removes you from every class.</p>
     <p><a href="#/teach">I'm an instructor</a></p>
   {/if}
 {/if}

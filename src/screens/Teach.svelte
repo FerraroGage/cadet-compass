@@ -1,6 +1,6 @@
 <script lang="ts">
-  // For instructors: enter the code a class gave you, then see each member's study totals.
-  // The server sends totals only (supabase/instructors.sql): no emails, regions, answers or scores.
+  // For instructors: enter the code a class gave you, then see how each member is doing and what they miss.
+  // The server sends study data only (supabase/instructors.sql): no emails or regions.
   import { app, fmtDate } from '../lib/store.svelte';
   import * as api from '../lib/backend';
   import { MODULES } from '../lib/quiz';
@@ -16,12 +16,49 @@
   let ok = $state('');
   let code = $state('');
   let busy = $state(false);
-  let sort = $state<'name' | 'points' | 'days_active' | 'learned' | 'due'>('name');
+  let sort = $state<'name' | 'points' | 'days_active' | 'learned' | 'due' | 'quiz' | 'misses'>('name');
 
   const cls = $derived(classes.find((c) => c.class_id === current));
-  const sorted = $derived([...rows].sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : (b[sort] as number) - (a[sort] as number))));
+  const misses = (r: api.ReportRow) => Object.values(r.modules).reduce((s, m) => s + m.misses, 0);
+  const key = (r: api.ReportRow): number =>
+    sort === 'quiz' ? (r.quiz_week ?? -1) : sort === 'misses' ? misses(r) : sort === 'name' ? 0 : r[sort];
+  // Quiz average sorts low first, so the cadets who need help are at the top.
+  const sorted = $derived([...rows].sort((a, b) => (sort === 'name' ? a.name.localeCompare(b.name) : sort === 'quiz' ? key(a) - key(b) : key(b) - key(a))));
   const modName = (id: string | null) => MODULES.find((m) => m.id === id)?.name ?? '';
   const avg = (k: 'points' | 'days_active' | 'learned') => (rows.length ? Math.round(rows.reduce((s, r) => s + r[k], 0) / rows.length) : 0);
+  const pct = (n: number | null) => (n === null ? '' : `${Math.round(Number(n) * 100)}%`);
+  // Facts from every program, since a cadet can study another program's cards.
+  const byId = $derived(new Map((app.bundle?.facts ?? []).map((f) => [f.id, f])));
+  const cardText = (id: string) => byId.get(id)?.text ?? id.split('.').slice(2).join('.').replace(/-/g, ' ');
+  const trend = (r: api.ReportRow) => {
+    if (r.quiz_week === null || r.quiz_last_week === null) return '';
+    const d = Math.round((Number(r.quiz_week) - Number(r.quiz_last_week)) * 100);
+    return d > 0 ? `up ${d} from last week` : d < 0 ? `down ${-d} from last week` : 'same as last week';
+  };
+  const quizzed = $derived(rows.filter((r) => r.quiz_week !== null));
+  const classQuiz = $derived(quizzed.length ? quizzed.reduce((s, r) => s + Number(r.quiz_week), 0) / quizzed.length : null);
+  // Subjects and cards the whole class misses most: misses summed across members, and how many cadets missed each card.
+  const hardSubjects = $derived(
+    MODULES.map((m) => ({ ...m, misses: rows.reduce((s, r) => s + (r.modules[m.id]?.misses ?? 0), 0) }))
+      .filter((m) => m.misses > 0).sort((a, b) => b.misses - a.misses).slice(0, 3));
+  const hardCards = $derived.by(() => {
+    const t = new Map<string, { id: string; misses: number; cadets: number }>();
+    for (const r of rows) for (const c of r.missed) {
+      const e = t.get(c.id) ?? { id: c.id, misses: 0, cadets: 0 };
+      e.misses += c.misses; e.cadets += 1; t.set(c.id, e);
+    }
+    return [...t.values()].sort((a, b) => b.cadets - a.cadets || b.misses - a.misses).slice(0, 5);
+  });
+  // What to tell a cadet to work on next, from their own numbers.
+  function advice(r: api.ReportRow): string[] {
+    const out: string[] = [];
+    if (r.weakest) out.push(`Review ${modName(r.weakest)}: it has the most misses.`);
+    if (r.due > 0) out.push(`Clear ${r.due} ${r.due === 1 ? 'card that is' : 'cards that are'} due for review.`);
+    if (r.days_active < 3) out.push('Study more days a week. Short daily sessions stick better.');
+    if (r.quiz_week !== null && Number(r.quiz_week) < 0.7) out.push('Quiz average is under 70%. Go over the missed cards, then quiz again.');
+    if (r.quizzes_week === 0) out.push('No quizzes this week.');
+    return out;
+  }
 
   async function load(pick?: string | null) {
     const r = await api.instructorClasses();
@@ -85,10 +122,22 @@
 
     {#if cls}
       <h2>{cls.name} <span class="label">{cls.members} {cls.members === 1 ? 'cadet' : 'cadets'}</span></h2>
-      <p class="help">Average: {avg('points')} XP this week, {avg('days_active')} of the last 7 days studied, {avg('learned')} cards learned.</p>
+      <p class="help">Average: {avg('points')} XP this week, {avg('days_active')} of the last 7 days studied, {avg('learned')} cards learned{classQuiz !== null ? `, ${pct(classQuiz)} on quizzes` : ''}.</p>
+      {#if hardSubjects.length || hardCards.length}
+        <section class="sum" aria-label="What the class struggles with">
+          {#if hardSubjects.length}
+            <p class="label">Hardest subjects</p>
+            <ul class="mods">{#each hardSubjects as m}<li><span>{m.name}</span><b>{m.misses} misses</b></li>{/each}</ul>
+          {/if}
+          {#if hardCards.length}
+            <p class="label">Cards the class misses most</p>
+            <ul class="cards">{#each hardCards as c (c.id)}<li><span>{cardText(c.id)}</span><small>{c.cadets} {c.cadets === 1 ? 'cadet' : 'cadets'}, {c.misses} misses</small></li>{/each}</ul>
+          {/if}
+        </section>
+      {/if}
       <label class="field sortby"><span class="label">Sort by</span>
         <select bind:value={sort}>
-          <option value="name">Name</option><option value="points">XP this week</option><option value="days_active">Days studied</option><option value="learned">Cards learned</option><option value="due">Cards due</option>
+          <option value="name">Name</option><option value="points">XP this week</option><option value="days_active">Days studied</option><option value="learned">Cards learned</option><option value="due">Cards due</option><option value="quiz">Lowest quiz average</option><option value="misses">Most misses</option>
         </select>
       </label>
       <ul class="rep">
@@ -102,10 +151,24 @@
               <div><dt>Cards learned</dt><dd>{r.learned}</dd></div>
               <div><dt>Cards due</dt><dd>{r.due}</dd></div>
               <div><dt>Most misses</dt><dd>{modName(r.weakest) || 'None'}</dd></div>
+              <div><dt>Quiz average</dt><dd>{r.quiz_week === null ? 'No quizzes' : pct(r.quiz_week)}</dd>{#if trend(r)}<small class="trend">{trend(r)}</small>{/if}</div>
+              <div><dt>Quizzes this week</dt><dd>{r.quizzes_week}</dd></div>
             </dl>
+            {#if advice(r).length}
+              <p class="label work">To work on</p>
+              <ul class="advice">{#each advice(r) as a}<li>{a}</li>{/each}</ul>
+            {/if}
+            {#if r.missed.length}
+              <details class="fold"><summary>Cards missed most ({r.missed.length})</summary>
+                <ul class="cards">{#each r.missed as c (c.id)}<li><span>{cardText(c.id)}</span><small>{c.misses} {c.misses === 1 ? 'miss' : 'misses'}</small></li>{/each}</ul>
+              </details>
+            {/if}
             {#if Object.keys(r.modules).length}
-              <details class="fold"><summary>Cards learned by subject</summary>
-                <ul class="mods">{#each MODULES.filter((m) => m.id in r.modules) as m}<li><span>{m.name}</span><b>{r.modules[m.id]}</b></li>{/each}</ul>
+              <details class="fold"><summary>By subject</summary>
+                <table class="subj">
+                  <thead><tr><th scope="col">Subject</th><th scope="col">Learned</th><th scope="col">Misses</th></tr></thead>
+                  <tbody>{#each MODULES.filter((m) => m.id in r.modules) as m}<tr><th scope="row">{m.name}</th><td>{r.modules[m.id].learned}</td><td>{r.modules[m.id].misses}</td></tr>{/each}</tbody>
+                </table>
               </details>
             {/if}
           </li>
@@ -138,5 +201,18 @@
   .rep .fold { margin-top: 10px; }
   .mods { list-style: none; margin: 0; padding: 0 16px 12px; }
   .mods li { display: flex; justify-content: space-between; margin: 4px 0; }
+  .sum { margin-top: 12px; padding: 12px 14px; border: var(--rule); border-radius: var(--r); background: var(--sheet); }
+  .sum .mods { padding: 0 0 8px; }
+  .cards { list-style: none; margin: 0; padding: 0 16px 12px; }
+  .sum .cards { padding: 0; }
+  .cards li { display: grid; gap: 2px; margin: 8px 0; }
+  .cards small, .trend { color: var(--ink-2); font-size: 0.8125rem; }
+  .trend { display: block; }
+  .work { margin-top: 12px; }
+  .advice { margin: 4px 0 0; padding-left: 20px; }
+  .advice li { margin: 2px 0; }
+  .subj { width: calc(100% - 32px); margin: 0 16px 12px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .subj th, .subj td { text-align: left; padding: 4px 0; }
+  .subj td, .subj thead th + th { text-align: right; }
   form.row input { flex: 1; min-width: 0; min-height: 44px; }
 </style>

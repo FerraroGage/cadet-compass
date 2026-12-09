@@ -165,11 +165,13 @@ export const linkClass = (id: string, code: string) => call<string | null>('link
 export const unlinkClass = (id: string, other: string) => call('unlink_class', { p_class: id, p_other: other });
 
 // ---- Instructors (supabase/instructors.sql) ---------------------------------------
-// An instructor sees study totals per member, never answers, emails or regions. On a database where
+// An instructor sees each member's progress, missed cards and quiz averages, never emails or regions. On a database where
 // instructors.sql has not been run these calls fail, and the app shows no instructor features.
 
 export interface TaughtRow { class_id: string; name: string; members: number }
-export interface ReportRow { member: string; name: string; avatar: number; points: number; days_active: number; last_day: string | null; learned: number; due: number; modules: Record<string, number>; weakest: string | null }
+export interface ReportRow { member: string; name: string; avatar: number; points: number; days_active: number; last_day: string | null; learned: number; due: number;
+  modules: Record<string, { learned: number; misses: number }>; weakest: string | null; missed: { id: string; misses: number }[];
+  quiz_week: number | null; quizzes_week: number; quiz_last_week: number | null }
 export interface InstructorRow { instructor: string; name: string; me: boolean }
 
 export const instructorClasses = () => call<TaughtRow[]>('instructor_classes');

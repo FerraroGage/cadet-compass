@@ -5,11 +5,11 @@
 --   1. The cadet who runs a class adds an instructor with a one-time code that works for a day.
 --      The app cannot check that someone is really an instructor, so the class owner vouches for them.
 --   2. Instructors are not members: they are not on the leaderboard and earn nothing from the class.
---   3. An instructor sees study totals for each member: weekly XP, days studied, cards learned and due,
---      cards learned per module, and the module with the most misses. Never an email, an account id,
---      a region, a level, an answer, a quiz score or which cards were missed.
---   4. Every member can see the instructors' display names. The owner can remove an instructor, and an
---      instructor can leave.
+--   3. An instructor sees, for each member: weekly XP, days studied, cards learned and due, cards learned
+--      and missed per module, the module with the most misses, the 10 cards missed most, and quiz averages
+--      for this week and last. Never an email, an account id, a region, a level or a typed answer.
+--   4. Every member can see the instructors' display names. Only the instructor can remove themselves:
+--      cadets, the class owner included, cannot. Deleting the class removes its instructors.
 --   5. No app role can read or write class_instructors directly. Everything goes through the functions below.
 --   6. Limits: 3 instructors a class, 10 classes per instructor. Wrong codes count toward the same
 --      10-an-hour limit as join and link codes.
@@ -117,10 +117,12 @@ begin
     order by i.added_at;
 end $$;
 
--- One row per member: study totals only. Instructors of the class only.
+-- One row per member. Instructors of the class only. The return type changed, so drop the old one first.
+drop function if exists public.class_report(uuid);
 create or replace function public.class_report(p_class uuid)
 returns table (member uuid, name text, avatar smallint, points integer, days_active integer, last_day date,
-               learned integer, due integer, modules jsonb, weakest text)
+               learned integer, due integer, modules jsonb, weakest text, missed jsonb,
+               quiz_week numeric, quizzes_week integer, quiz_last_week numeric)
 language plpgsql security definer stable set search_path = '' as $$
 declare uid uuid := auth.uid();
 begin
@@ -128,7 +130,7 @@ begin
   if not public.is_instructor(uid, p_class) then raise exception 'Only an instructor of that class can see its report.'; end if;
   return query
     with cards as (
-      select g.user_id, split_part(g.fact_id, '.', 2) as module,
+      select g.user_id, g.fact_id, split_part(g.fact_id, '.', 2) as module,
              coalesce(public.safe_int(g.card->>'reps'), 0) as reps,
              coalesce(public.safe_int(g.card->>'lapses'), 0) as lapses,
              public.safe_date(g.card->>'due') as due
@@ -139,14 +141,25 @@ begin
     per_module as (
       select c.user_id, c.module, count(*) filter (where c.reps > 0)::integer as learned, sum(c.lapses)::integer as misses
       from cards c group by c.user_id, c.module
+    ),
+    quizzes as (
+      select e.user_id, e.day, e.score from public.xp_events e
+      join public.class_members m on m.user_id = e.user_id and m.class_id = p_class
+      where e.kind = 'quiz' and e.score between 0 and 1 and e.day > current_date - 14
     )
     select m.id, p.display_name, p.avatar, public.week_points(m.user_id),
            (select count(distinct e.day)::integer from public.xp_events e where e.user_id = m.user_id and e.day > current_date - 7),
            (select max(e.day) from public.xp_events e where e.user_id = m.user_id),
            (select count(*)::integer from cards c where c.user_id = m.user_id and c.reps > 0),
            (select count(*)::integer from cards c where c.user_id = m.user_id and c.due <= current_date),
-           coalesce((select jsonb_object_agg(pm.module, pm.learned) from per_module pm where pm.user_id = m.user_id), '{}'::jsonb),
-           (select pm.module from per_module pm where pm.user_id = m.user_id and pm.misses > 0 order by pm.misses desc, pm.module limit 1)
+           coalesce((select jsonb_object_agg(pm.module, jsonb_build_object('learned', pm.learned, 'misses', pm.misses)) from per_module pm where pm.user_id = m.user_id), '{}'::jsonb),
+           (select pm.module from per_module pm where pm.user_id = m.user_id and pm.misses > 0 order by pm.misses desc, pm.module limit 1),
+           coalesce((select jsonb_agg(jsonb_build_object('id', t.fact_id, 'misses', t.lapses) order by t.lapses desc, t.fact_id)
+                     from (select c.fact_id, c.lapses from cards c where c.user_id = m.user_id and c.lapses > 0
+                           order by c.lapses desc, c.fact_id limit 10) t), '[]'::jsonb),
+           (select round(avg(q.score), 2) from quizzes q where q.user_id = m.user_id and q.day > current_date - 7),
+           (select count(*)::integer from quizzes q where q.user_id = m.user_id and q.day > current_date - 7),
+           (select round(avg(q.score), 2) from quizzes q where q.user_id = m.user_id and q.day <= current_date - 7)
     from public.class_members m join public.profiles p on p.id = m.user_id
     where m.class_id = p_class
     order by 2;
@@ -166,15 +179,15 @@ begin
     order by i.added_at;
 end $$;
 
--- The owner removes an instructor, or an instructor leaves.
+-- An instructor leaves. Cadets cannot remove an instructor, not even the class owner.
 create or replace function public.remove_instructor(p_class uuid, p_instructor uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 declare uid uuid := auth.uid();
 begin
   if uid is null then raise exception 'Sign in first.'; end if;
   delete from public.class_instructors i
-   where i.id = p_instructor and i.class_id = p_class and (i.user_id = uid or public.is_owner(uid, p_class));
-  if not found then raise exception 'Only the person who runs the class, or the instructor, can do that.'; end if;
+   where i.id = p_instructor and i.class_id = p_class and i.user_id = uid;
+  if not found then raise exception 'Only the instructor can do that.'; end if;
 end $$;
 
 revoke all on function public.make_instructor_code(uuid), public.become_instructor(text), public.instructor_classes(),

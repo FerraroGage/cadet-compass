@@ -13,7 +13,7 @@ The app can't check that someone really is an instructor. So the cadet who runs 
 1. The class owner taps **Add an instructor**, and the app shows a one-time instructor code. It works once, within a day, the same way link codes do.
 2. The instructor makes a free account and enters the code. They're now an instructor of that class.
 3. An instructor isn't a member. They don't appear on the leaderboard and earn nothing.
-4. Every member can see who the instructors are, by display name. The owner can remove an instructor, and an instructor can leave.
+4. Every member can see who the instructors are, by display name. Only the instructor can remove themselves; cadets, the owner included, cannot (owner decision, 9 Dec 2026).
 
 Limits: 3 instructors a class. One person can be an instructor of up to 10 classes. Wrong codes count toward the existing limit of 10 an hour.
 
@@ -49,7 +49,7 @@ The new file runs after `schema.sql`, and running it twice is safe.
   - `instructor_classes()`: the classes the caller teaches.
   - `class_report(class)`: instructors of that class only. Returns the rows described above.
   - `list_instructors(class)`: members and instructors. Returns instructors' display names only.
-  - `remove_instructor(class, instructor)`: the owner, or the instructor removing themselves.
+  - `remove_instructor(class, instructor)`: the instructor removing themselves only.
   - `my_classes()` is unchanged. Instructors get their classes from `instructor_classes()`.
 - **Deleting an account** removes its instructor rows through `on delete cascade`, and deleting a class removes them too.
 - **Grants:** execute only to `authenticated`, revoked from `public` and `anon`.
@@ -80,9 +80,9 @@ These rules must hold:
 ## App
 
 - **Classes:**
-  - The owner gets "Add an instructor", which shows the code, and a list of instructors with Remove.
+  - The owner gets "Add an instructor", which shows the code, and a list of instructors (no Remove button).
   - Members see "Instructors: [names]".
-  - The join screen gets one line: "Your instructor can see your study totals, not your answers."
+  - The join screen gets one line: "Your instructor can see your progress, quiz averages and the cards you miss most."
 - **New screen `#/teach`:** classes taught, then the report table with sorting. It's reached from Classes as "I'm an instructor: enter a code".
 - `backend.ts` gets wrappers for the new functions, in the same style as the class calls.
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Speed Round: ten questions against the clock. Points for a right answer, more the faster it comes,
   // plus a streak bonus. Wrong answers go back into today's cards.
+  import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, effectiveWeights, save, grade, tick, award, today, setHidden } from '../lib/store.svelte';
   import Ask from '../lib/Ask.svelte';
@@ -99,7 +100,7 @@
       <p>{right} of {set.length} right{score > best ? (best ? ', a new best' : '') : `. Your best is ${best.toLocaleString()}`}.</p>
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
-        <button class="btn primary" onclick={() => location.reload()}>Play again</button>
+        <button class="btn primary" onclick={replay}>Play again</button>
         <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>

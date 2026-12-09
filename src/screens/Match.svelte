@@ -1,5 +1,6 @@
 <script lang="ts">
   // Match Up: six questions and their six answers, shuffled on a board. Tap a question, then its answer.
+  import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, effectiveWeights, save, tick, award, today } from '../lib/store.svelte';
   import { quizzable, shuffle, pickWeighted, MODULES } from '../lib/quiz';
@@ -66,7 +67,7 @@
       <p>{misses} {misses === 1 ? 'miss' : 'misses'}{best && secs >= best ? `. Your best is ${best}s` : best ? ', a new best' : ''}.</p>
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
-        <button class="btn primary" onclick={() => location.reload()}>Play again</button>
+        <button class="btn primary" onclick={replay}>Play again</button>
         <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>

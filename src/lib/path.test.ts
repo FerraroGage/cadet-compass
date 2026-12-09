@@ -10,7 +10,7 @@ test('the year sets the hardest item, never above it', () => {
   expect(capOf({ level: 'LE-II' })).toEqual({ min: 2, max: 2 });
   expect(capOf({ level: 'LE-IV' })).toEqual({ min: 2, max: 3 });
   expect(capOf({ level: 'Year 3' })).toEqual({ min: 2, max: 3 });
-  expect(capOf({ level: '', experience: 1 })).toEqual({ min: 1, max: 2 });
+  expect(capOf({ level: '' })).toEqual({ min: 1, max: 2 });
 });
 
 test('cadet ranks, then the service, then the sister service, then the rest', () => {

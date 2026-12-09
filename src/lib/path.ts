@@ -14,9 +14,9 @@ const SERVICE_NAME: Record<string, string> = { usmc: 'Marine Corps', navy: 'Navy
 export interface Cap { min: 1 | 2 | 3; max: 1 | 2 | 3 }
 /** Difficulty 1 is basic, 2 is what every cadet should know, 3 is hard. New cadets and year one get basic and standard,
  *  basics first; year two starts at standard; years three and four add the hard items. Nothing harder than the year. */
-export function capOf(p: { level?: string; experience?: number }): Cap {
+export function capOf(p: { level?: string }): Cap {
   const m = (p.level ?? '').match(/(?:-(IV|III|II|I)|(\d))$/);
-  const year = m ? (m[2] ? +m[2] : ['I', 'II', 'III', 'IV'].indexOf(m[1]) + 1) : p.level === 'New cadet' ? 0 : p.experience || 1; // no year given: go by what they said they know
+  const year = m ? (m[2] ? +m[2] : ['I', 'II', 'III', 'IV'].indexOf(m[1]) + 1) : p.level === 'New cadet' ? 0 : 1; // no year given: treat as year one
   return year >= 3 ? { min: 2, max: 3 } : year === 2 ? { min: 2, max: 2 } : { min: 1, max: 2 };
 }
 export const fits = (f: Fact, c: Cap) => (f.difficulty ?? 2) <= c.max;

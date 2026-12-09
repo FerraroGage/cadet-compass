@@ -245,11 +245,6 @@ nav.bar a[aria-current='page'] svg { transform: translateY(-2px) scale(1.12); }
 .feedback { margin-top: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) calc(var(--u) * 2); border-radius: var(--r); animation: rise 0.25s var(--ease) backwards; }
 .feedback.good { background: var(--good-tint); }
 .feedback.bad { background: var(--red-tint); }
-.build { list-style: none; padding: 0; margin: calc(var(--u) * 4) 0 0; display: grid; gap: calc(var(--u) * 2); font-weight: 500; }
-.build li { display: flex; align-items: center; gap: calc(var(--u) * 1.5); margin: 0; color: var(--ink-2); transition: color 0.3s; }
-.build li.on { color: var(--ink); }
-.build li::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--edge); }
-.build li.on::before { border-color: var(--navy); background: var(--navy) var(--tick) center / 16px no-repeat; animation: pop 0.3s var(--ease); }
 .bars { display: grid; gap: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 2); }
 .bars div { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--u); font-size: 0.875rem; font-weight: 600; }
 .bars .meter { grid-column: 1 / -1; display: block; }

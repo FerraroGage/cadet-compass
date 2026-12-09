@@ -127,10 +127,10 @@
   </fieldset>
 
   <fieldset class="block">
-    <legend><span class="n">5</span><span class="t">Daily goal</span></legend>
+    <legend><span class="n">5</span><span class="t">Cards a day</span></legend>
     <div class="in cols">
       {#each [5, 10, 15, 20] as m}
-        <label class="opt"><input type="radio" name="minutes" value={m} bind:group={f.minutes} /><span>{m} minutes <small>{m} items a day</small></span></label>
+        <label class="opt"><input type="radio" name="minutes" value={m} bind:group={f.minutes} /><span>{m} cards</span></label>
       {/each}
     </div>
   </fieldset>

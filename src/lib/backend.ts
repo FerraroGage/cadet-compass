@@ -67,7 +67,7 @@ async function signedIn() {
 
     if (remote?.branch && !app.onboarded) {
       // A returning cadet on a fresh device: take the account's profile and skip setup.
-      await save('profile', { ...BLANK, name: remote.display_name, avatar: remote.avatar, branch: remote.branch as Branch, region: remote.region ?? '', level: remote.level ?? '', minutes: 10, experience: 2, joined: String(remote.created_at).slice(0, 10) });
+      await save('profile', { ...BLANK, name: remote.display_name, avatar: remote.avatar, branch: remote.branch as Branch, region: remote.region ?? '', level: remote.level ?? '', minutes: 10, joined: String(remote.created_at).slice(0, 10) });
       await save('terms', app.terms ?? { version: 'account', acceptedOn: today() });
       await save('onboarded', true);
     } else if (app.onboarded) {

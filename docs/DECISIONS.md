@@ -44,6 +44,7 @@ Why the app is built the way it is. Each entry is still in force. If a decision 
 - **Signing out clears the device,** so a shared school device doesn't hand one cadet's progress to the next. Synced data stays in the account.
 - **Region is a state picked by hand.** There's no location lookup. It's set in Edit profile, not during setup.
 - **Classes show only display names, avatars and XP this week.** Codes for linking classes work once, within a day.
+- **Instructors see a detailed report (owner's call, 9 Dec 2026):** each cadet's progress, misses per subject, the 10 cards they miss most and quiz averages for this week and last. Only the instructor can remove themselves; cadets, the class owner included, can't.
 - **"Report a mistake" is a plain email link** with the fact and version filled in. There's no backend for it.
 
 ## Android app

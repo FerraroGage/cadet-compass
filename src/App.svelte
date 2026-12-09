@@ -6,6 +6,7 @@
   import { refreshReminders } from './lib/remind';
   import { initBackend } from './lib/backend';
   import Onboarding from './screens/Onboarding.svelte';
+  import Session from './screens/Session.svelte';
   import Hub from './screens/Hub.svelte';
   import Cards from './screens/Cards.svelte';
   import Placement from './screens/Placement.svelte';
@@ -91,9 +92,9 @@
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
   // Settings opens from the profile menu, so it lights up Profile.
-  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
+  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
   // Any other address is a wrong or old link: say so instead of quietly showing Home.
-  const SECTIONS = ['hub', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
+  const SECTIONS = ['hub', 'session', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
   const known = $derived(SECTIONS.includes(section) || (section === 'dev' && app.dev));
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
@@ -154,6 +155,8 @@
           <RankStudy tab={parts[1]} />
         {:else if section === 'dev' && app.dev}
           <Dev />
+        {:else if section === 'session'}
+          <Session />
         {:else if section === 'guide'}
           <Guide />
         {:else if section === 'train'}

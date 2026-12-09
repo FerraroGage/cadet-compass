@@ -5,7 +5,7 @@
   import type { Grade } from '../lib/srs';
   import Cite from '../lib/Cite.svelte';
   import Skip from '../lib/Skip.svelte';
-  import { stepFacts } from '../lib/path';
+  import { stepFacts, withEvent, daysTo, focusModule } from '../lib/path';
 
   let { module }: { module?: string } = $props();
   const t = today();
@@ -18,9 +18,11 @@
   const setName = set ? (set === 'cadet' ? 'Cadet rank' : branchName(set) + ' rank') : '';
   const byId = new Map(mine.map((f) => [f.id, f]));
 
-  // A sitting: everything due, then new cards. New cards per sitting equals the daily minutes on the profile.
+  const session = qs.get('session') === '1';
+  const order = withEvent(modulePriority(app.profile!.goals, app.placement?.done ? summarize(app.placement.answers) : null), app.profile!.eventType, daysTo(app.profile!.eventDate, t));
+  const focus = MODULES.find((m) => m.id === focusModule(order, base, app.progress))!;
+  // A sitting: everything due, then new cards. New cards per sitting equals the daily goal on the profile.
   function build() {
-    const order = modulePriority(app.profile!.goals, app.placement?.done ? summarize(app.placement.answers) : null);
     const due = mine.filter((f) => app.progress[f.id] && app.progress[f.id].due <= t);
     const fresh = pickWeighted(mine.filter((f) => !app.progress[f.id]), 1e9, effectiveWeights()).sort((a, b) => order.indexOf(a.module) - order.indexOf(b.module)).slice(0, app.profile!.minutes);
     return [...due, ...fresh].map((f) => f.id);
@@ -65,7 +67,7 @@
 
 <svelte:window onkeydown={keys} />
 
-<h1>{setName ? setName + ' cards' : scope ? scope.name + ' cards' : 'Cards'}</h1>
+<h1>{session ? "Today's session" : setName ? setName + ' cards' : scope ? scope.name + ' cards' : 'Cards'}</h1>
 {#if total}<div class="meter" role="progressbar" aria-label="Cards done" aria-valuemin="0" aria-valuemax={total} aria-valuenow={total - queue.length}><i style="width: {((total - queue.length) / total) * 100}%"></i></div>{/if}
 
 {#if fact}
@@ -93,20 +95,24 @@
   {/if}
 {:else}
   <div class="block">
-    <div class="head"><span class="n">0</span><span class="t">{total ? 'Lesson complete' : 'Nothing due'}</span></div>
+    <h2 class="donehead">{session ? (total ? 'Cards done' : 'No cards waiting') : total ? 'Lesson complete' : 'Nothing due'}</h2>
     <div class="in">
       <p>You have finished today's cards{setName ? ' for ' + setName.toLowerCase() + 's' : scope ? ' for ' + scope.name : ''}.</p>
       {#if nextDue}<p>Next review: {fmtDate(nextDue)}.</p>{/if}
       <p><span class="num">{left}</span> cards not started yet.</p>
+      {#if session}
+        <div class="row"><a class="btn primary" href="#/train/quiz?module={focus.id}&n=5&session=1">Last part: 5 {focus.name} questions</a></div>
+      {/if}
       <div class="row">
-        {#if left}<button class="btn primary" onclick={more}>Add {Math.min(left, app.profile!.minutes)} new cards</button>{/if}
-        {#if set || qs.has('max')}<a class="btn" href="#/hub">Back to Home</a>{:else}<a class="btn" href="#/learn{scope ? '/' + scope.id : ''}">Back to Learn</a>{/if}
+        {#if left && !session}<button class="btn primary" onclick={more}>Add {Math.min(left, app.profile!.minutes)} new cards</button>{/if}
+        {#if set || session || qs.has('max')}<a class="btn" href="#/hub">Back to Home</a>{:else}<a class="btn" href="#/learn{scope ? '/' + scope.id : ''}">Back to Learn</a>{/if}
       </div>
     </div>
   </div>
 {/if}
 
 <style>
+  .donehead { margin: 0; padding: 14px 16px 0; font-size: 1.125rem; }
   .tap { cursor: pointer; }
   kbd { display: none; font: inherit; font-size: 0.75em; opacity: 0.55; margin-left: 6px; }
   @media (min-width: 800px) { kbd { display: inline; } }

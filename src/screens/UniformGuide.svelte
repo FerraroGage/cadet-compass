@@ -15,7 +15,7 @@
 </script>
 
 <h1>Placement guide</h1>
-<p class="help">Where each item goes, in plain measures. Your Senior Marine Instructor and your unit's orders come first.</p>
+<p class="help">Your Senior Marine Instructor and your unit's orders come first.</p>
 <Units />
 <div class="units" role="group" aria-label="Uniform version">
   {#each ['male', 'female'] as const as c}

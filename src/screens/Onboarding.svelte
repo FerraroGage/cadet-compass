@@ -176,7 +176,7 @@
 
         {:else if step === 'goal'}
           <h1 tabindex="-1">What are you studying for?</h1>
-          <p class="help">Optional. Pick any that apply and your plan puts them first, or skip this.</p>
+          <p class="help">Pick any that apply. Your plan puts them first.</p>
           <div class="picks" role="group" aria-label="Study goals">
             {#each GOALS as g}
               <button class="pick" role="checkbox" aria-checked={p.goals.includes(g.id)} onclick={() => toggleGoal(g.id)}><span>{g.name}</span></button>

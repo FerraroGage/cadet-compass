@@ -58,7 +58,7 @@
         <input type="text" bind:value={f.name} maxlength="20" autocomplete="off" aria-invalid={!!problem} aria-describedby="name-help" />
         <span class="help" id="name-help" class:err={!!problem} role={problem ? 'alert' : undefined}>{problem || 'A nickname is fine. Do not use your full name.'}</span>
       </label>
-      <div class="preview"><Avatar id={f.avatar} size={80} look={f.look} /><span class="help">Your avatar</span></div>
+      <div class="preview"><Avatar id={f.avatar} size={80} look={f.look} /></div>
       <div class="avatars" role="radiogroup" aria-label="Avatar symbol">
         {#each AVATARS as [name], i}
           <button type="button" role="radio" aria-checked={f.avatar === i} aria-label={name} onclick={() => (f.avatar = i)}><Avatar id={i} size={48} look={{ bg: f.look?.bg, fg: f.look?.fg }} /></button>

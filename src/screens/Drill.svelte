@@ -41,7 +41,6 @@
 
   {#if tab === 'cadence'}
     {#if steps.length}
-      <p class="help">Step lengths and cadence from your program's drill manual.</p>
       <FactTable rows={steps} />
     {:else}
       <p class="help">Your program's sourced drill content has no step or cadence items yet.</p>
@@ -79,7 +78,6 @@
     {/if}
 
   {:else if tab === 'card'}
-    <p class="help">A pocket card of your program's commands and step lengths.</p>
     <div class="row"><button class="btn" onclick={() => print()}>Print</button></div>
     <section class="dcard">
       {#if all.length}

@@ -3,6 +3,12 @@
 export interface AppVersion { version: string; date: string; changes: string[] }
 
 export const VERSIONS: AppVersion[] = [
+  { version: '0.13.0', date: '2026-12-09', changes: [
+    'Instructor view: a class can add up to 3 instructors with a one-time code from Classes.',
+    'Instructors see each cadet\'s progress, misses by subject, the cards they miss most, quiz averages and what to work on.',
+    'Only an instructor can remove themselves from a class.',
+    'New Privacy Policy and Terms that cover instructors.',
+  ] },
   { version: '0.12.0', date: '2026-12-09', changes: [
     'Home has one Start today\'s session button: a short warm-up, your cards, then a short quiz.',
     'Search ranks, ribbons, terms and commands from Learn or the magnifier at the top.',

@@ -1,6 +1,6 @@
 <script lang="ts">
   // One quiz runner for every quiz. Settings arrive in the address:
-  //   module, topic, n (count), diff (1..3), pool (all | due | missed), type (mc | recall), timer (seconds per question),
+  //   module, topic, n (count), diff (1..3), max (hardest difficulty), pool (all | due | missed), type (mc | recall), timer (seconds per question),
   //   session=1 when it is the last part of today's session
   // Answered questions can be stepped back through. A question marked "not in my program", before answering
   // or after getting it wrong, leaves the quiz and its score entirely.
@@ -25,6 +25,7 @@
     (!p('topic') || f.topic === p('topic')) &&
     (!p('group') || f.group === p('group')) &&
     (!p('diff') || (f.difficulty ?? 2) === Number(p('diff'))) &&
+    (!p('max') || (f.difficulty ?? 2) <= Number(p('max'))) &&
     (p('pool') !== 'due' || (app.progress[f.id] && app.progress[f.id].due <= t)) &&
     (p('pool') !== 'missed' || (app.progress[f.id]?.lapses ?? 0) > 0 || placementMisses.has(f.id)) &&
     (recall || buildQuestion(f, all)),

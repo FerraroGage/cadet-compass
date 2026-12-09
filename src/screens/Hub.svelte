@@ -51,7 +51,7 @@
     </div>
     <div>
       <h2 id="today-h">{done >= goal ? 'Daily goal met' : `${goal - done} to go today`}</h2>
-      <p>Warm-up, {due + fresh ? `${due + fresh} ${due + fresh === 1 ? 'card' : 'cards'}` : 'your cards'}, then 5 {focus.name} questions.{streak() ? ` ${streak()}-day streak.` : ''}</p>
+      <p>Warm-up, {due + fresh ? `${due + fresh} ${due + fresh === 1 ? 'card' : 'cards'}` : 'your cards'}, then a short {focus.name} quiz.{streak() ? ` ${streak()}-day streak.` : ''}</p>
     </div>
     <a class="btn primary wide" href="#/session">Start today's session</a>
   </section>

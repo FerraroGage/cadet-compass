@@ -5,7 +5,7 @@
   import type { Grade } from '../lib/srs';
   import Cite from '../lib/Cite.svelte';
   import Skip from '../lib/Skip.svelte';
-  import { stepFacts, withEvent, daysTo, focusModule } from '../lib/path';
+  import { stepFacts, withEvent, daysTo, focusModule, capOf } from '../lib/path';
 
   let { module }: { module?: string } = $props();
   const t = today();
@@ -101,7 +101,7 @@
       {#if nextDue}<p>Next review: {fmtDate(nextDue)}.</p>{/if}
       <p><span class="num">{left}</span> cards not started yet.</p>
       {#if session}
-        <div class="row"><a class="btn primary" href="#/train/quiz?module={focus.id}&n=5&session=1">Last part: 5 {focus.name} questions</a></div>
+        <div class="row"><a class="btn primary" href="#/train/quiz?module={focus.id}&n=5&max={capOf(app.profile!).max}&session=1">Last part: 5 {focus.name} questions</a></div>
       {/if}
       <div class="row">
         {#if left && !session}<button class="btn primary" onclick={more}>Add {Math.min(left, app.profile!.minutes)} new cards</button>{/if}

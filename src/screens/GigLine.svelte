@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Inspection: an inspection of five statements. Four are right; one has a wrong detail. Find the gig.
+  // Inspection: a row of statements, all right but one with a wrong detail. Find the gig.
   import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, save, grade, tick, award, today } from '../lib/store.svelte';

@@ -70,6 +70,5 @@ export function badges(s: { ledger: XpEvent[]; streak: number; best: number; lev
   ];
 }
 
-/** Games that open up as the cadet levels up. */
-// Games only. Study tools (custom quiz, mock board) are always open.
+/** Games that open up as the cadet levels up. Study tools (custom quiz, mock board) are always open. */
 export const UNLOCK: Record<string, number> = { order: 2 };

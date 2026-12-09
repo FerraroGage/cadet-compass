@@ -19,7 +19,7 @@
   }
 
   const lvl = level().level;
-  /** The level an event needs, or 0 when it is open. */
+  /** The level a game needs, or 0 when it is open. */
   const need = (href: string) => { const min = UNLOCK[href.split('/')[2]] ?? 0; return min > lvl ? min : 0; };
   // [link, name, what it is, icon path on a 24 grid]
   const GAMES = [

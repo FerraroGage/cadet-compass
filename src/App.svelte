@@ -66,7 +66,6 @@
     const id = setTimeout(() => document.getElementById('splash')?.classList.add('out'), Math.max(0, 400 - performance.now()));
     return () => clearTimeout(id);
   });
-  // The accent color follows the cadet's branch.
   $effect(() => { document.documentElement.dataset.branch = app.profile?.branch || ''; });
   $effect(() => { document.documentElement.dataset.theme = app.theme; });
   // One +XP toast at a time; each stays for its animation, then the next one shows.

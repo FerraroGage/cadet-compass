@@ -167,7 +167,7 @@ export async function award(kind: Kind, d: { score?: number; n?: number } = {}):
   return pts;
 }
 
-/** Counts items studied today toward the daily goal: one item for each minute of the cadet's daily time. */
+/** Counts one card toward today's goal. */
 export async function tick(n = 1) {
   const day = today(), goal = app.profile?.minutes || 10, was = app.days[day] ?? 0;
   await save('days', { ...app.days, [day]: was + n });

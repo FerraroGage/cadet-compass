@@ -10,9 +10,9 @@ export const radioPoints = (heard: number, total: number) => 200 + Math.round(80
 /** Facts whose statement contains the answer, so a wrong answer can be swapped in. */
 export const giggable = (f: Fact) => !!f.text && !!f.distractors?.length && f.text.toLowerCase().includes(f.a.toLowerCase());
 
-/** Inspection: five true statements, one with its answer swapped for a wrong one. */
-export function gigLine(pool: Fact[], rnd = Math.random) {
-  const picks = shuffle(pool.filter(giggable), rnd).slice(0, 5);
+/** Inspection: `size` statements (five, or four for a small program), one with its answer swapped for a wrong one. */
+export function gigLine(pool: Fact[], rnd = Math.random, size = 5) {
+  const picks = shuffle(pool.filter(giggable), rnd).slice(0, size);
   if (picks.length < 4) return null;
   const gig = Math.floor(rnd() * picks.length);
   const f = picks[gig];

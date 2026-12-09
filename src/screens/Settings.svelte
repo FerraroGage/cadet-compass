@@ -8,6 +8,7 @@
   import { installed, platform, inApk } from '../lib/apk';
   import InstallGuide from '../lib/InstallGuide.svelte';
   import Update from '../lib/Update.svelte';
+  import { allowReminders, refreshReminders } from '../lib/remind';
   import { checkForUpdate, installedVersion, type Release } from '../lib/update';
 
   let { page }: { page: string } = $props();
@@ -33,6 +34,13 @@
     try { update = await checkForUpdate(); if (!update) checked = 'You have the latest version.'; }
     catch { checked = 'Could not reach GitHub. Check your connection and try again.'; }
     checking = false;
+  }
+  let remindMsg = $state('');
+  async function setRemind(on: boolean) {
+    remindMsg = '';
+    if (on && !(await allowReminders())) { remindMsg = 'Android said no. Allow notifications for Cadet Compass in your phone settings, then try again.'; on = false; }
+    await save('remind', on);
+    await refreshReminders();
   }
   let failed = $state('');
   async function wipe() {
@@ -173,6 +181,14 @@
   </label>
 
   {#if inApk()}
+    <h2>Study reminders</h2>
+    <p class="help">A notification at the time you pick, on days you have not met your goal, and 3 days and 1 day before your event. Set on this phone; nothing is sent anywhere.</p>
+    <label class="opt"><input type="checkbox" checked={app.remind} onchange={(e) => setRemind((e.currentTarget as HTMLInputElement).checked)} /><span>Remind me to study</span></label>
+    {#if app.remind}
+      <label class="field"><span class="label">Time</span><input type="time" value={app.remindAt} onchange={async (e) => { await save('remindAt', (e.currentTarget as HTMLInputElement).value || '18:00'); await refreshReminders(); }} /></label>
+    {/if}
+    {#if remindMsg}<p role="status">{remindMsg}</p>{/if}
+
     <h2>App updates</h2>
     {#await installedVersion() then v}<p class="help">You have version {v}.</p>{/await}
     {#if update}<Update release={update} />

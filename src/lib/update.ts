@@ -9,7 +9,6 @@ export const REPO = 'FerraroGage/cadet-compass';
 const LATEST = `https://api.github.com/repos/${REPO}/releases/latest`;
 const DOWNLOADS = `https://github.com/${REPO}/releases/download/`.toLowerCase();
 const CHECKED = 'cc-update-checked';
-const SKIPPED = 'cc-update-skipped';
 
 interface Native {
   info(): Promise<{ versionName: string; versionCode: number; canInstall: boolean }>;
@@ -39,7 +38,7 @@ export function pickUpdate(rel: GhRelease, current: string): Release | null {
   return apk ? { version: got.join('.'), url: apk.browser_download_url!, size: apk.size ?? 0, current: have.join('.') } : null;
 }
 
-/** Asks GitHub for the latest release. With `daily`, at most once a day and not for a version the cadet put off. */
+/** Asks GitHub for the latest release. With `daily`, at most once a day. */
 export async function checkForUpdate(daily = false): Promise<Release | null> {
   if (!inApk()) return null;
   const today = new Date().toISOString().slice(0, 10);
@@ -48,9 +47,6 @@ export async function checkForUpdate(daily = false): Promise<Release | null> {
   const res = await fetch(LATEST, { headers: { Accept: 'application/vnd.github+json' } });
   if (!res.ok) throw new Error(`GitHub answered ${res.status}.`);
   localStorage.setItem(CHECKED, today);
-  const found = pickUpdate(await res.json(), versionName);
-  if (daily && found && localStorage.getItem(SKIPPED) === found.version) return null;
-  return found;
+  return pickUpdate(await res.json(), versionName);
 }
-export const skipVersion = (v: string) => localStorage.setItem(SKIPPED, v);
 export const installedVersion = async () => (inApk() ? (await native.info()).versionName : null);

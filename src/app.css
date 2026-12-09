@@ -302,7 +302,8 @@ nav.bar a[aria-current='page'] svg { transform: translateY(-2px) scale(1.12); }
 /* ---- Branch color, smooth. A registered property lets the whole app fade from one branch's color to the next. ---- */
 @property --branch { syntax: '<color>'; inherits: true; initial-value: #16324f; }
 @property --branch-2 { syntax: '<color>'; inherits: true; initial-value: #e8b923; }
-.ob { background: color-mix(in srgb, var(--branch) 7%, var(--paper)); }
+/* The whole page takes the tint, so wide screens do not show a colored strip down the middle. */
+body:has(.ob) { background: color-mix(in srgb, var(--branch) 7%, var(--paper)); }
 
 /* Top bar: a band of the branch's main color with a thin line of its second color under it. */
 .band { border-bottom: 4px solid var(--branch); }
@@ -687,3 +688,14 @@ td .btn .icon { margin-right: var(--u); }
 /* Shown for an address that matches no screen. */
 .lost { text-align: center; padding: calc(var(--u) * 6) 0; }
 .lost .btn { margin-top: calc(var(--u) * 2); }
+
+/* Setup on tablets and computers: a wider column, bigger type, and the buttons sized to match. */
+@media (min-width: 700px) {
+  .ob { max-width: 46rem; padding-inline: 32px; }
+  .ob h1 { font-size: 2.125rem; margin-top: 6vh; }
+  .ob-foot div { max-width: 46rem; padding-inline: 16px; }
+}
+
+/* Program badge on the setup picker: each one carries its own service colors through data-branch. */
+.bmark { flex: none; display: grid; place-items: center; width: 52px; height: 40px; border-radius: 10px; border-bottom: 4px solid var(--branch-2); background: var(--branch); color: #fff; font: 800 0.75rem/1 var(--body); font-style: normal; letter-spacing: 0.06em; box-shadow: inset 0 0 0 1px #ffffff30; }
+.picks[aria-label='Program'] .pick[aria-checked='true'] .bmark { box-shadow: 0 0 0 2px #fff; }

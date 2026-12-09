@@ -2,7 +2,8 @@
   import { tick } from 'svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { app, boot, xpTotal, streak } from './lib/store.svelte';
+  import { app, boot, xpTotal, streak, hooks } from './lib/store.svelte';
+  import { refreshReminders } from './lib/remind';
   import { initBackend } from './lib/backend';
   import Onboarding from './screens/Onboarding.svelte';
   import Hub from './screens/Hub.svelte';
@@ -53,7 +54,8 @@
     addEventListener('hashchange', onHash);
     return () => removeEventListener('hashchange', onHash);
   });
-  boot().then(initBackend);
+  // Reminders are rebuilt on every launch and whenever the daily goal is met.
+  boot().then(initBackend).then(() => { hooks.remind = refreshReminders; return refreshReminders(); });
 
   // The loading screen lives in index.html so it shows before this script loads. It fades as soon as the app is ready,
   // with a short floor so a fast load does not just flash it.

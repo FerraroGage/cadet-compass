@@ -48,7 +48,7 @@ interface Saved {
   onboarded: boolean; step: string;              // where onboarding stands
   ledger: XpEvent[]; days: Record<string, number>; best: number; // XP events, items studied per day, longest streak
   serverXp: number | null; dirty: string[];      // account sync: the server's total, cards not yet uploaded
-  remind: boolean; ageBlocked: boolean;
+  remind: boolean; remindAt: string; ageBlocked: boolean; // study reminders in the Android app, and their time
   nudgeAt: string; // when the guest sign-up reminder was last put off
   apkSkip: boolean; // the website stopped offering the Android app
   scores: Record<string, number>; // best score per game, on this device
@@ -61,7 +61,7 @@ interface Saved {
   checks: Record<string, string[]>; // inspection checklist lines ticked, by uniform id
   dev: boolean; weightsOverride: Weights | null; // developer mode, and this device's own question weights
 }
-const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
+const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, remindAt: '18:00', ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
 
 export const app = $state({
   ready: false, error: '', notice: '',
@@ -74,7 +74,7 @@ export const app = $state({
 });
 
 /** Set by backend.ts. No-ops while the app has no account service or the cadet is a guest. */
-export const hooks = { sync: async () => {}, profile: async () => {} };
+export const hooks = { sync: async () => {}, profile: async () => {}, remind: async () => {} };
 
 export async function save<K extends keyof Saved>(k: K, v: Saved[K]) {
   app[k] = v as never;
@@ -171,7 +171,7 @@ export async function award(kind: Kind, d: { score?: number; n?: number } = {}):
 export async function tick(n = 1) {
   const day = today(), goal = app.profile?.minutes || 10, was = app.days[day] ?? 0;
   await save('days', { ...app.days, [day]: was + n });
-  if (was < goal && was + n >= goal) await award('goal');
+  if (was < goal && was + n >= goal) { await award('goal'); void hooks.remind(); } // today's reminder is no longer needed
 }
 
 /** Removes the profile, progress, test results and stored content from this device. */

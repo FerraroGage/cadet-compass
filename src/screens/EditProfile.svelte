@@ -43,6 +43,7 @@
     if (problem) return;
     await save('profile', { ...f, name: f.name.trim(), unit: f.unit.trim() });
     await hooks.profile();
+    void hooks.remind(); // the event date or daily time may have changed
     location.hash = '#/profile';
   }
 </script>

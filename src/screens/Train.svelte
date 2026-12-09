@@ -42,7 +42,7 @@
   // Field Games: built from whatever your branch studies, so they work for every program.
   const FIELD = [
     ['#/train/radio', 'Radio Check', 'The question comes in through static, word by word. Buzz in early for more points.', 'M4 10a12 12 0 0 1 16 0M7 13a7 7 0 0 1 10 0M12 17h.01', (b: number) => b.toLocaleString()],
-    ['#/train/gig', 'Inspection', 'Five statements, one wrong detail. Find the one that is wrong.', 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11', (b: number) => b + ' found'],
+    ['#/train/gig', 'Inspection', 'A row of statements with one wrong detail. Find the one that is wrong.', 'M9 11l3 3 8-8M20 12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h11', (b: number) => b + ' found'],
   ] as const;
   const TESTS = [
     ['#/test', 'Placement test', 'Adaptive test that finds your strengths and gaps.', 'target'],

@@ -2,7 +2,7 @@
   // Installs an update found on GitHub. Android needs "Install unknown apps" allowed once for Cadet Compass,
   // then shows its own Install screen for each update.
   import { native, type Release } from './update';
-  let { release, onlater }: { release: Release; onlater?: () => void } = $props();
+  let { release, onlater, auto = false }: { release: Release; onlater?: () => void; auto?: boolean } = $props();
   let phase = $state<'ready' | 'allow' | 'busy' | 'failed'>('ready');
   let problem = $state('');
   const mb = $derived(release.size ? ` (${Math.max(1, Math.round(release.size / 1e6))} MB)` : '');
@@ -15,6 +15,8 @@
     try { await native.install({ url: release.url }); phase = 'ready'; }
     catch (e) { problem = (e as Error).message; phase = 'failed'; }
   }
+  // Found on its own: download straight away once Android allows it, then Android shows Install.
+  $effect(() => { if (auto) native.info().then(({ canInstall }) => { if (canInstall) void go(); }).catch(() => {}); });
 </script>
 
 <p>Version {release.version} is out. You have {release.current}.</p>
@@ -27,5 +29,5 @@
     <button class="btn primary" disabled={phase === 'busy'} onclick={go}>{phase === 'busy' ? 'Downloading…' : `Update${mb}`}</button>
     {#if onlater}<button class="btn" disabled={phase === 'busy'} onclick={onlater}>Later</button>{/if}
   </div>
-  <p class="help">Your progress stays. Android will ask you to tap Install.</p>
+  <p class="help">You stay signed in and your progress stays. Android asks you to tap Install; it cannot update an app on its own.</p>
 {/if}

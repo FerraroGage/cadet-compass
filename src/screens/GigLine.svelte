@@ -10,8 +10,9 @@
   // Each round uses statements no earlier round used.
   let left = facts().filter((f) => quizzable(f, t) && giggable(f));
   const rounds: NonNullable<ReturnType<typeof gigLine>>[] = [];
+  const size = left.length >= 15 ? 5 : 4; // a small program still gets three rounds
   for (let i = 0; i < ROUNDS; i++) {
-    const r = gigLine(left);
+    const r = gigLine(left, Math.random, size);
     if (!r) break;
     rounds.push(r);
     left = left.filter((f) => !r.lines.includes(f.text) && f.id !== r.fact.id);

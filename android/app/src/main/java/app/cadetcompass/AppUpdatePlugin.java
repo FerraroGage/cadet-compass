@@ -23,7 +23,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.Arrays;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.Locale;
 
 /**
@@ -141,26 +142,33 @@ public class AppUpdatePlugin extends Plugin {
     private void check(File apk) throws Exception {
         PackageManager pm = getContext().getPackageManager();
         String name = getContext().getPackageName();
-        int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
+        // Both flags: on Android 9 a downloaded file asked only for GET_SIGNING_CERTIFICATES can come back with no signer.
+        int flags = PackageManager.GET_SIGNATURES | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES : 0);
         PackageInfo got = pm.getPackageArchiveInfo(apk.getPath(), flags);
         PackageInfo mine = pm.getPackageInfo(name, flags);
         if (got == null || !name.equals(got.packageName)) throw new Exception("The download is not Cadet Compass.");
         if (code(got) <= code(mine)) throw new Exception("You already have this version or a newer one.");
-        if (!Arrays.equals(fingerprint(got), fingerprint(mine))) throw new Exception("The download is not signed by Cadet Compass, so it was not installed.");
+        Set<String> theirs = signers(got), ours = signers(mine);
+        // A file whose signer this phone cannot read is left to the installer, which refuses a different key on its own.
+        if (!theirs.isEmpty() && !ours.isEmpty() && !theirs.equals(ours)) throw new Exception("The download is not signed by Cadet Compass, so it was not installed.");
     }
 
+    /** SHA-256 of each signing certificate, as hex. Empty when the phone does not report them. */
     @SuppressWarnings("deprecation")
-    private static byte[] fingerprint(PackageInfo p) throws Exception {
-        Signature[] sigs;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            if (p.signingInfo == null) return new byte[0];
+    static Set<String> signers(PackageInfo p) throws Exception {
+        Signature[] sigs = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && p.signingInfo != null) {
             sigs = p.signingInfo.getApkContentsSigners();
-        } else {
-            sigs = p.signatures;
         }
-        if (sigs == null || sigs.length == 0) return new byte[0];
+        if (sigs == null || sigs.length == 0) sigs = p.signatures;
+        Set<String> out = new TreeSet<>();
+        if (sigs == null) return out;
         MessageDigest sha = MessageDigest.getInstance("SHA-256");
-        for (Signature s : sigs) sha.update(sha.digest(s.toByteArray()));
-        return sha.digest();
+        for (Signature s : sigs) {
+            StringBuilder hex = new StringBuilder();
+            for (byte x : sha.digest(s.toByteArray())) hex.append(String.format(Locale.ROOT, "%02x", x));
+            out.add(hex.toString());
+        }
+        return out;
     }
 }

@@ -1,16 +1,17 @@
 <script lang="ts">
-  // Inside the Android app, once a day: if GitHub has a newer release, offer it. "Later" skips that version.
-  import { checkForUpdate, skipVersion, type Release } from './update';
+  // Inside the Android app, once a day: if GitHub has a newer release, download it and open Android's installer.
+  // "Later" hides it until tomorrow's check.
+  import { checkForUpdate, type Release } from './update';
   import Update from './Update.svelte';
   let found = $state<Release | null>(null);
   checkForUpdate(true).then((r) => (found = r)).catch(() => {}); // offline or GitHub busy: try again tomorrow
-  const later = () => { if (found) skipVersion(found.version); found = null; };
+  const later = () => (found = null);
 </script>
 
 {#if found}
   <div class="apkpop" role="dialog" aria-labelledby="upd-title">
     <h2 id="upd-title">Update Cadet Compass</h2>
-    <Update release={found} onlater={later} />
+    <Update release={found} onlater={later} auto />
   </div>
 {/if}
 

@@ -16,6 +16,8 @@
   // Only the program and the 13+ agreement are required; everything else can be skipped and changed later.
   const OPTIONAL: Step[] = ['region', 'level', 'goal', 'time', 'theme'];
   const TEST_LENGTH = 10;
+  // Original marks in each service's colors. The services' own emblems are protected and would suggest an endorsement.
+  const MARK: Record<string, string> = { usmc: 'USMC', army: 'ARMY', navy: 'NAVY', usaf: 'USAF', ussf: 'USSF', uscg: 'USCG' };
 
   let step = $state<Step>(STEPS.includes(app.step as Step) ? (app.step as Step) : 'splash');
   let dir = $state(1);
@@ -166,7 +168,7 @@
           <h1 tabindex="-1">Which JROTC program are you in?</h1>
           <div class="picks" role="radiogroup" aria-label="Program">
             {#each BRANCHES as b}
-              <button class="pick" role="radio" aria-checked={p.branch === b.id} onclick={(e) => pickBranch(b.id, e)}><span>{b.name}</span></button>
+              <button class="pick" role="radio" aria-checked={p.branch === b.id} onclick={(e) => pickBranch(b.id, e)}><i class="bmark" data-branch={b.id} aria-hidden="true">{MARK[b.id]}</i><span>{b.name}</span></button>
             {/each}
           </div>
 

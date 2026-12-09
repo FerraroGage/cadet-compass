@@ -90,10 +90,10 @@
   {/each}
 {:else if page === 'about'}
   <h1>About</h1>
-  <p>Cadet Compass is a study aid for Junior ROTC cadets. It covers ranks, ribbons, chain of command, uniform, drill, general knowledge and program rules, and it tests what you know so you can train what you do not.</p>
-  <p>The name: a compass gives you a bearing. The app does the same for what to study next.</p>
+  <p>Cadet Compass is a study aid for Junior ROTC cadets. It covers ranks, ribbons, chain of command, uniform, drill, general knowledge and program rules.</p>
+  <!-- TODO(owner): a few lines from Gage on why he built this. -->
   <p class="notice"><strong>Unofficial.</strong> This app is not affiliated with or endorsed by the Department of Defense (Department of War), any military service or any JROTC program. See <a href="#/settings/legal">Legal and credits</a>.</p>
-  <h2>How the content is kept honest</h2>
+  <h2>Where the facts come from</h2>
   <ol>
     <li>Every fact names the publication it came from, the edition, and the date it was last checked.</li>
     <li>A fact that could not be checked is marked "Not verified" and is never used in a quiz.</li>

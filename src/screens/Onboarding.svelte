@@ -150,8 +150,8 @@
           <div class="hero">
             <img class="logo-light" src="./icons/logo.svg" alt="Cadet Compass" width="1100" height="300" /><img class="logo-dark" src="./icons/logo-dark.svg" alt="Cadet Compass" width="1100" height="300" />
             <h1 tabindex="-1" class="sr">Cadet Compass</h1>
-            <p>Find your way through JROTC.</p>
-            <span class="help">Ranks, ribbons, chain of command, uniform, drill and general knowledge. An unofficial study aid.</span>
+            <p>Study ranks, ribbons, chain of command, uniform, drill and general knowledge.</p>
+            <span class="help">An unofficial study aid.</span>
           </div>
           <label class="opt" style="margin-top: 24px">
             <input type="checkbox" bind:checked={agreed} />

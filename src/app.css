@@ -665,10 +665,6 @@ td .btn .icon { margin-right: var(--u); }
   body:has(nav.bar) .verdictbar { left: 232px; }
 }
 
-/* Small labels that tell Home's cards apart at a glance. */
-.flag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font: 700 0.75rem/1.4 var(--body); letter-spacing: 0.04em; text-transform: uppercase; background: var(--branch); color: #fff; }
-.flag.gold { background: var(--gold); color: #1a1a1a; }
-.flag.plain { background: var(--fill); color: var(--ink); }
 
 /* Tablets and up: wider pages, answer choices side by side, bigger game tiles. */
 @media (min-width: 700px) {

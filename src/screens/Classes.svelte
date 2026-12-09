@@ -139,7 +139,7 @@
           </li>
         {/each}
       </ol>
-      <p class="help">XP this week counts from Monday and comes from the server, so it cannot be typed in.</p>
+      <p class="help">Counted since Monday.</p>
 
       {#if linked.length > 1}
         <h2 class="menuhead">Linked classes</h2>

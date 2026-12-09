@@ -55,8 +55,8 @@
     location.hash = '';
   }
   const PAGES = [
-    ['changes', 'What changed', `Content version ${b.version}, ${fmtDate(b.date)}`, 'news'],
     ['about', 'About', 'What this app is and is not', 'info'],
+    ['changes', 'What changed', `Content version ${b.version}, ${fmtDate(b.date)}`, 'news'],
     ['legal', 'Legal and credits', 'Disclaimer, fonts, software, sources', 'letters'],
     ['terms', 'Terms of Service', TERMS[0].date, 'regulations'],
     ['privacy', 'Privacy Policy', PRIVACY[0].date, 'lock'],
@@ -135,29 +135,6 @@
   {#each PRIVACY as doc, i}<Doc title={i ? 'Earlier version' : 'Current version'} {doc} />{/each}
 {:else}
   <h1>Settings</h1>
-  <ul class="menu">
-    {#each PAGES as [id, name, note, icon]}
-      <li><a href="#/settings/{id}"><span class="ic"><Icon name={icon} size={20} /></span><span><b>{name}</b><small>{note}</small></span></a></li>
-    {/each}
-    {#if app.dev}<li><a href="#/dev"><span class="ic"><Icon name="sliders" size={20} /></span><span><b>Dev tools</b><small>Developer mode is on.</small></span></a></li>{/if}
-  </ul>
-  <h2>Hidden questions</h2>
-  {#if app.hidden.length}
-    {@const items = b.facts.filter((f) => app.hidden.includes(f.id))}
-    <p>{items.length} {items.length === 1 ? 'item is' : 'items are'} left out of quizzes, cards and games because you marked them as not in your program.</p>
-    <details class="fold">
-      <summary>Show the list<span class="label">{items.length}</span></summary>
-      <ul class="hiddenlist">
-        {#each items as f (f.id)}
-          <li><span>{f.text}</span><button class="btn link" onclick={() => setHidden([f.id], false)}>Turn back on</button></li>
-        {/each}
-      </ul>
-    </details>
-    <div class="row" style="margin-top: 8px"><button class="btn" onclick={() => setHidden(app.hidden, false)}>Turn all back on</button></div>
-  {:else}
-    <p class="help">Nothing hidden. If your program does not use something, such as a uniform you do not wear, tap "Not in my program" on the question, or switch items off in Learn.</p>
-  {/if}
-
   <h2>Appearance</h2>
   <label class="field"><span class="label">Light or dark</span>
     <select value={app.theme} onchange={(e) => save('theme', (e.currentTarget as HTMLSelectElement).value as 'light' | 'dark' | 'system')}>
@@ -195,7 +172,27 @@
     {:else}
       {#if checked}<p role="status">{checked}</p>{/if}
       <button class="btn" disabled={checking} onclick={check}>{checking ? 'Checking…' : 'Check for updates'}</button>
-    {/if}
+    {:else}
+    <h2>Study reminders</h2>
+    <p class="help">Reminders are in the Android app.</p>
+  {/if}
+  {/if}
+
+  <h2>Hidden questions</h2>
+  {#if app.hidden.length}
+    {@const items = b.facts.filter((f) => app.hidden.includes(f.id))}
+    <p>{items.length} {items.length === 1 ? 'item is' : 'items are'} left out of quizzes, cards and games because you marked them as not in your program.</p>
+    <details class="fold">
+      <summary>Show the list<span class="label">{items.length}</span></summary>
+      <ul class="hiddenlist">
+        {#each items as f (f.id)}
+          <li><span>{f.text}</span><button class="btn link" onclick={() => setHidden([f.id], false)}>Turn back on</button></li>
+        {/each}
+      </ul>
+    </details>
+    <div class="row" style="margin-top: 8px"><button class="btn" onclick={() => setHidden(app.hidden, false)}>Turn all back on</button></div>
+  {:else}
+    <p class="help">Nothing hidden. If your program does not use something, such as a uniform you do not wear, tap "Not in my program" on the question, or switch items off in Learn.</p>
   {/if}
 
   {#if !installed()}
@@ -220,6 +217,14 @@
   {/if}
   {#if failed}<p class="err" role="alert">The account could not be deleted: {failed}</p>{/if}
   <button class="btn danger" onclick={wipe}>{app.user ? 'Delete my account' : 'Delete my data'}</button>
+
+  <h2>About</h2>
+  <ul class="menu">
+    {#each PAGES as [id, name, note, icon]}
+      <li><a href="#/settings/{id}"><span class="ic"><Icon name={icon} size={20} /></span><span><b>{name}</b><small>{note}</small></span></a></li>
+    {/each}
+    {#if app.dev}<li><a href="#/dev"><span class="ic"><Icon name="sliders" size={20} /></span><span><b>Dev tools</b><small>Developer mode is on.</small></span></a></li>{/if}
+  </ul>
 {/if}
 
 {#if page}

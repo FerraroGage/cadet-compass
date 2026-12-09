@@ -37,6 +37,7 @@
   import Checklist from './screens/Checklist.svelte';
   import Sizing from './screens/Sizing.svelte';
   import Drill from './screens/Drill.svelte';
+  import Teach from './screens/Teach.svelte';
   import Tools from './screens/Tools.svelte';
   import Radio from './screens/Radio.svelte';
   import GigLine from './screens/GigLine.svelte';
@@ -92,9 +93,9 @@
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
   // Settings opens from the profile menu, so it lights up Profile.
-  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks', 'search', 'drill'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
+  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks', 'search', 'drill'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' || section === 'teach' ? 'profile' : section);
   // Any other address is a wrong or old link: say so instead of quietly showing Home.
-  const SECTIONS = ['hub', 'session', 'search', 'drill', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
+  const SECTIONS = ['hub', 'session', 'search', 'drill', 'teach', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
   const known = $derived(SECTIONS.includes(section) || (section === 'dev' && app.dev));
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
@@ -156,6 +157,8 @@
           <RankStudy tab={parts[1]} />
         {:else if section === 'dev' && app.dev}
           <Dev />
+        {:else if section === 'teach'}
+          <Teach />
         {:else if section === 'drill'}
           <Drill tab={parts[1]} />
         {:else if section === 'search'}

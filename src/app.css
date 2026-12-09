@@ -73,6 +73,8 @@ a { color: var(--navy); text-underline-offset: 3px; }
 .band .brand img { height: 36px; width: auto; } /* no display here: the light/dark logo rules decide which one shows */
 .chip { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 10px; border-radius: 99px; background: var(--fill); color: var(--ink); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; flex: none; }
 .chip svg { flex: none; }
+.band .find { min-width: 44px; min-height: 44px; justify-content: center; padding: 0; background: none; }
+@media (max-width: 400px) { .band .brand img { height: 28px; } }
 .notice { border-radius: var(--r); background: var(--gold-tint); border: 2px solid var(--gold); padding: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 2); }
 
 /* Card with a numbered heading */
@@ -100,7 +102,7 @@ a { color: var(--navy); text-underline-offset: 3px; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: calc(var(--u) * 3); }
 .field { display: block; margin-bottom: calc(var(--u) * 1.5); }
 .field > span { display: block; margin-bottom: calc(var(--u) / 2); }
-input[type='text'], input[type='email'], input[type='password'], input[type='date'], select { width: 100%; min-height: 50px; padding: 0 calc(var(--u) * 1.5); border: 2px solid var(--edge); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; transition: border-color 0.15s; }
+input[type='text'], input[type='search'], input[type='email'], input[type='password'], input[type='date'], select { width: 100%; min-height: 50px; padding: 0 calc(var(--u) * 1.5); border: 2px solid var(--edge); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; transition: border-color 0.15s; }
 input:hover:not([type='checkbox'], [type='radio']), select:hover:not(:disabled) { border-color: var(--ink-2); }
 
 /* Drop-downs: one chevron, and where the browser allows it (appearance: base-select) a styled list */
@@ -245,11 +247,6 @@ nav.bar a[aria-current='page'] svg { transform: translateY(-2px) scale(1.12); }
 .feedback { margin-top: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) calc(var(--u) * 2); border-radius: var(--r); animation: rise 0.25s var(--ease) backwards; }
 .feedback.good { background: var(--good-tint); }
 .feedback.bad { background: var(--red-tint); }
-.build { list-style: none; padding: 0; margin: calc(var(--u) * 4) 0 0; display: grid; gap: calc(var(--u) * 2); font-weight: 500; }
-.build li { display: flex; align-items: center; gap: calc(var(--u) * 1.5); margin: 0; color: var(--ink-2); transition: color 0.3s; }
-.build li.on { color: var(--ink); }
-.build li::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--edge); }
-.build li.on::before { border-color: var(--navy); background: var(--navy) var(--tick) center / 16px no-repeat; animation: pop 0.3s var(--ease); }
 .bars { display: grid; gap: calc(var(--u) * 1.5); margin-top: calc(var(--u) * 2); }
 .bars div { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--u); font-size: 0.875rem; font-weight: 600; }
 .bars .meter { grid-column: 1 / -1; display: block; }
@@ -609,7 +606,7 @@ td .btn .icon { margin-right: var(--u); }
 .picks[aria-label='Program'] .pick[aria-checked='true']::after { border-color: #fff; background-color: var(--branch-2); }
 
 /* Menus in the rank chart look: a heading tab over a bordered box, one row per item with its symbol */
-.menuhead { display: inline-block; margin: calc(var(--u) * 2.5) 0 0; padding: 4px 14px; border-radius: 10px 10px 0 0; background: var(--navy); color: #fff; font-size: 0.9375rem; }
+.menuhead { display: block; width: fit-content; margin: calc(var(--u) * 2.5) 0 0; padding: 4px 14px; border-radius: 10px 10px 0 0; background: var(--navy); color: #fff; font-size: 0.9375rem; }
 .menu { list-style: none; margin: calc(var(--u) * 2) 0 0; padding: 0; border: var(--rule); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
 .menuhead + .menu { margin-top: 0; border-top-left-radius: 0; }
 .menu li { margin: 0; animation: rise 0.3s var(--soft) backwards; }
@@ -668,10 +665,6 @@ td .btn .icon { margin-right: var(--u); }
   body:has(nav.bar) .verdictbar { left: 232px; }
 }
 
-/* Small labels that tell Home's cards apart at a glance. */
-.flag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font: 700 0.75rem/1.4 var(--body); letter-spacing: 0.04em; text-transform: uppercase; background: var(--branch); color: #fff; }
-.flag.gold { background: var(--gold); color: #1a1a1a; }
-.flag.plain { background: var(--fill); color: var(--ink); }
 
 /* Tablets and up: wider pages, answer choices side by side, bigger game tiles. */
 @media (min-width: 700px) {

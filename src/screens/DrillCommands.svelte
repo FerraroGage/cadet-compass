@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Drill commands: which foot each marching command falls on, and what to do, grouped as in the drill manual.
+  // The Commands tab of Drill: which foot each marching command falls on, and what to do, grouped as in the drill manual.
   import { facts } from '../lib/store.svelte';
   import { splitCommand } from '../lib/drill';
   import Cite from '../lib/Cite.svelte';
@@ -13,7 +13,6 @@
   const quiz = (topic?: string) => `#/train/quiz?module=drill&group=drill-foot${topic ? '&topic=' + encodeURIComponent(topic) : ''}&n=10`;
 </script>
 
-<h1>Drill commands</h1>
 {#if rule}<p class="label">{rule.text}</p>{/if}
 {#if all.length}
   <a class="btn primary" style="margin-top: 12px" href={quiz()}>Quiz all commands</a>

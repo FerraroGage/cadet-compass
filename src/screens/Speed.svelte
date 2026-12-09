@@ -1,6 +1,7 @@
 <script lang="ts">
   // Speed Round: ten questions against the clock. Points for a right answer, more the faster it comes,
   // plus a streak bonus. Wrong answers go back into today's cards.
+  import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, effectiveWeights, save, grade, tick, award, today, setHidden } from '../lib/store.svelte';
   import Ask from '../lib/Ask.svelte';
@@ -99,8 +100,8 @@
       <p>{right} of {set.length} right{score > best ? (best ? ', a new best' : '') : `. Your best is ${best.toLocaleString()}`}.</p>
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
-        <button class="btn primary" onclick={() => location.reload()}>Play again</button>
-        <a class="btn" href="#/train">All games</a>
+        <button class="btn primary" onclick={replay}>Play again</button>
+        <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>
   {:else}
@@ -120,7 +121,7 @@
         </button>
       {/each}
     </div>
-    {#if phase === 'ask' || (phase === 'shown' && picked !== cur.q.correct)}<Skip onskip={skip} after={phase === 'shown'} />{/if}
+    {#if phase === 'ask' || (phase === 'shown' && picked !== cur.q.correct)}<Skip onskip={skip} after={phase === 'shown'} tip={false} />{/if}
     {#if phase === 'shown'}
       <div class="verdictbar {picked === cur.q.correct ? 'good' : 'bad'}" role="status">
         <strong>{picked === cur.q.correct ? `+${gained}` : picked === -1 ? 'Out of time' : 'Not this time'}</strong>

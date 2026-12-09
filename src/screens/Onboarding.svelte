@@ -4,22 +4,26 @@
   // and closing the app resumes on the same screen.
   import { tick as domTick } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { app, save, facts, today, award, makeDue, hooks, setHidden, BLANK, BRANCHES, STATES, branchName, type Profile } from '../lib/store.svelte';
+  import { app, save, facts, today, award, makeDue, hooks, setHidden, BLANK, BRANCHES, branchName, type Profile } from '../lib/store.svelte';
+  import { capOf } from '../lib/path';
   import { GOALS, MODULES, quizzable, buildQuestion, newPlacement, nextFact, record, summarize, gaps, modulePriority, type Question, type Placement } from '../lib/quiz';
   import type { Fact } from '../lib/bundle';
   import { TERMS } from '../legal/terms';
   import { configured } from '../lib/backend';
   import Skip from '../lib/Skip.svelte';
 
-  const STEPS = ['splash', 'branch', 'region', 'level', 'goal', 'time', 'theme', 'test', 'build', 'results', 'account'] as const;
+  const STEPS = ['splash', 'branch', 'level', 'goal', 'time', 'theme', 'test', 'results', 'account'] as const;
   type Step = (typeof STEPS)[number];
   // Only the program and the 13+ agreement are required; everything else can be skipped and changed later.
-  const OPTIONAL: Step[] = ['region', 'level', 'goal', 'time', 'theme'];
+  const OPTIONAL: Step[] = ['level', 'goal', 'time', 'theme'];
   const TEST_LENGTH = 10;
   // Original marks in each service's colors. The services' own emblems are protected and would suggest an endorsement.
   const MARK: Record<string, string> = { usmc: 'USMC', army: 'ARMY', navy: 'NAVY', usaf: 'USAF', ussf: 'USSF', uscg: 'USCG' };
 
-  let step = $state<Step>(STEPS.includes(app.step as Step) ? (app.step as Step) : 'splash');
+  // Setup saved partway through an older version may sit on a screen that is gone; resume on the one after it.
+  const MOVED: Record<string, Step> = { region: 'level', build: 'results' };
+  const resume = MOVED[app.step] ?? app.step;
+  let step = $state<Step>(STEPS.includes(resume as Step) ? (resume as Step) : 'splash');
   let dir = $state(1);
   let agreed = $state(!!app.terms);
   // Signed in before setup (a new account): the welcome screen has done its job.
@@ -87,7 +91,7 @@
     picked = null;
   }
   async function startTest() {
-    await save('placement', newPlacement(pool.length, TEST_LENGTH, Math.min(2, Math.max(1, (p.experience || 2) - 1)) as 1 | 2));
+    await save('placement', newPlacement(pool.length, TEST_LENGTH, capOf(p).min)); // year one starts on basic questions
     loadQuestion();
   }
   async function pick(i: number) {
@@ -109,19 +113,9 @@
   async function skipTest() {
     cur = null; // the question on screen reads the test, so clear it first
     if (testing) await save('placement', null);
-    await show('build', 1);
+    await show('results', 1);
   }
   $effect(() => { if (step === 'test' && testing && !cur && picked === null) loadQuestion(); });
-
-  // ---- "Building your plan": three lines tick off, then the results ----
-  let built = $state(0);
-  $effect(() => {
-    if (step !== 'build') return;
-    built = 0;
-    const ids = [600, 1300, 2000].map((ms, i) => setTimeout(() => (built = i + 1), slide ? ms : 0));
-    ids.push(setTimeout(() => void show('results', 1), slide ? 2800 : 600));
-    return () => ids.forEach(clearTimeout);
-  });
 
   const results = $derived(app.placement?.done ? summarize(app.placement.answers).filter((r) => r.asked) : null);
   const path = $derived(modulePriority(p.goals, app.placement?.done ? summarize(app.placement.answers) : null).slice(0, 4).map((m) => MODULES.find((x) => x.id === m)!.name));
@@ -141,7 +135,7 @@
 {#if wash}{#key wash.key}<div class="wash {wash.dir}" style="--x: {wash.x}px; --y: {wash.y}px" aria-hidden="true">{#if wash.name}<b>{wash.name}</b>{/if}</div>{/key}{/if}
 <div class="ob">
   <div class="ob-top">
-    {#if step !== 'splash' && step !== 'build'}
+    {#if step !== 'splash'}
       <button class="back" onclick={back} aria-label="Back">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
@@ -156,8 +150,8 @@
           <div class="hero">
             <img class="logo-light" src="./icons/logo.svg" alt="Cadet Compass" width="1100" height="300" /><img class="logo-dark" src="./icons/logo-dark.svg" alt="Cadet Compass" width="1100" height="300" />
             <h1 tabindex="-1" class="sr">Cadet Compass</h1>
-            <p>Find your way through JROTC.</p>
-            <span class="help">Ranks, ribbons, chain of command, uniform, drill and general knowledge. An unofficial study aid.</span>
+            <p>Study ranks, ribbons, chain of command, uniform, drill and general knowledge.</p>
+            <span class="help">An unofficial study aid.</span>
           </div>
           <label class="opt" style="margin-top: 24px">
             <input type="checkbox" bind:checked={agreed} />
@@ -172,13 +166,6 @@
             {/each}
           </div>
 
-        {:else if step === 'region'}
-          <h1 tabindex="-1">Which state is your unit in?</h1>
-          <p class="help">Optional. Your state tells the app which region you are in. Nothing more exact is asked for or kept.</p>
-          <label class="field" style="margin-top: 16px"><span class="label">State or territory</span>
-            <select bind:value={p.region}><option value="">Choose one</option>{#each STATES as s}<option>{s}</option>{/each}</select>
-          </label>
-
         {:else if step === 'level'}
           <h1 tabindex="-1">What year are you in the program?</h1>
           <div class="picks" role="radiogroup" aria-label="Cadet level">
@@ -189,7 +176,7 @@
 
         {:else if step === 'goal'}
           <h1 tabindex="-1">What are you studying for?</h1>
-          <p class="help">Optional. Pick any that apply and your plan puts them first, or skip this.</p>
+          <p class="help">Pick any that apply. Your plan puts them first.</p>
           <div class="picks" role="group" aria-label="Study goals">
             {#each GOALS as g}
               <button class="pick" role="checkbox" aria-checked={p.goals.includes(g.id)} onclick={() => toggleGoal(g.id)}><span>{g.name}</span></button>
@@ -206,11 +193,11 @@
           </div>
 
         {:else if step === 'time'}
-          <h1 tabindex="-1">How long can you study each day?</h1>
-          <p class="help">This sets your daily goal. Skip it and the goal is 10 minutes. You can change it later.</p>
-          <div class="picks two" role="radiogroup" aria-label="Daily study time">
+          <h1 tabindex="-1">How many cards a day?</h1>
+          <p class="help">Your daily goal. Skip it and it is 10. You can change it later.</p>
+          <div class="picks two" role="radiogroup" aria-label="Cards a day">
             {#each [5, 10, 15, 20] as m}
-              <button class="pick" role="radio" aria-checked={p.minutes === m} onclick={() => (p.minutes = m)}><span>{m} min<small>{m} items a day</small></span></button>
+              <button class="pick" role="radio" aria-checked={p.minutes === m} onclick={() => (p.minutes = m)}><span>{m} cards</span></button>
             {/each}
           </div>
 
@@ -241,14 +228,6 @@
             {#if app.placement?.done}<p class="notice">You have taken this test. Take it again, or skip to keep your results.</p>{/if}
           {/if}
 
-        {:else if step === 'build'}
-          <h1 tabindex="-1" style="margin-top: 48px">Building your plan</h1>
-          <ul class="build" role="status">
-            <li class:on={built > 0}>Sorting {facts().length} {branchName(p.branch)} items</li>
-            <li class:on={built > 1}>Putting your goals first</li>
-            <li class:on={built > 2}>Setting a {p.minutes}-minute daily goal</li>
-          </ul>
-
         {:else if step === 'results'}
           <h1 tabindex="-1">Your plan is ready</h1>
           {#if results}
@@ -262,13 +241,13 @@
               {/each}
             </div>
           {:else}
-            <p class="help">No placement test taken, so the plan follows your goals. You can take the test later from Train.</p>
+            <p class="help">No placement test taken, so the plan follows your goals. You can take the test later from Play.</p>
           {/if}
           <h2>Your path</h2>
           <ol class="plan">
             {#each path as name, i}<li><div><span class="n">{i + 1}</span><strong>{name}</strong></div></li>{/each}
           </ol>
-          <p class="help" style="margin-top: 16px">{p.minutes} items a day. Cards you miss come back until they stick.</p>
+          <p class="help" style="margin-top: 16px">{p.minutes} cards a day. Cards you miss come back until they stick.</p>
 
         {:else if step === 'account'}
           <h1 tabindex="-1">Save your progress</h1>
@@ -285,7 +264,6 @@
     {/key}
   </div>
 
-  {#if step !== 'build'}
     <div class="ob-foot">
       <div>
         {#if step === 'splash'}
@@ -311,5 +289,4 @@
         {/if}
       </div>
     </div>
-  {/if}
 </div>

@@ -57,6 +57,6 @@
   <p class="help">Correct is 2 points, partly is 1. Missed questions are back in your cards, due today. Your unit's board may ask different questions and score differently.</p>
   <div class="row">
     <button class="btn primary" onclick={again}>New board</button>
-    <a class="btn" href="#/train">Training menu</a>
+    <a class="btn" href="#/train">Back to Play</a>
   </div>
 {/if}

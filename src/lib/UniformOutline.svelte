@@ -61,7 +61,6 @@
   </defs>
   <rect width="200" height="310" rx="12" fill="var(--sheet)" />
 
-  <!-- legs: slacks or skirt, shoes -->
   {#if f && !util}
     <path d="M68 236 L96 236 L94 292 L70 292 Z M104 236 L132 236 L130 292 L106 292 Z" fill="#3a2f2c" />
     <path d="M66 292 L96 292 L96 304 L62 304 Z M104 292 L134 292 L138 304 L104 304 Z" fill="#111" />
@@ -72,7 +71,6 @@
   {#if !f && blue}<rect x="50" y="144" width="3" height="150" fill="#b3202a" /><rect x="147" y="144" width="3" height="150" fill="#b3202a" />{/if}
   {#if util}{@render pocket(54, 180, 30, 26)}{@render pocket(116, 180, 30, 26)}{/if}
 
-  <!-- sleeves -->
   {@render shade(sleeve, util ? camo : top)}
   <g transform="translate(200 0) scale(-1 1)">{@render shade(sleeve, util ? camo : top)}</g>
   {#if longSleeve && !util}
@@ -81,12 +79,10 @@
   {/if}
   {#if util}<path d="M26 120 L42 122 M158 122 L174 120" stroke="rgba(0,0,0,.35)" stroke-width="1.3" />{/if}
 
-  <!-- body -->
   {@render shade(torso, util ? camo : top)}
   {#if f}<path d="M86 70 Q92 90 86 100 M114 70 Q108 90 114 100" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2" />{/if}
   <line x1="100" y1="58" x2="100" y2="142" stroke="rgba(0,0,0,.35)" stroke-width="1.1" />
 
-  <!-- neck / collar -->
   {#if id === 'blue-dress-b'}
     {@render shade('M82 24 L118 24 L120 38 L100 44 L80 38 Z', top)}
     {@render dot(88, 34, btn, 2.4)}{@render dot(112, 34, btn, 2.4)}
@@ -103,7 +99,6 @@
     <path d="M95 44 L105 44 L103 52 L106 100 L100 108 L94 100 L97 52 Z" fill="#5a5a2a" stroke={ln} stroke-width="1" />
   {/if}
 
-  <!-- pockets, buttons, belt -->
   {#if coat}
     {@render pocket(112, 76, 26, 22)}
     {@render pocket(60, 112, 30, 16)}{@render pocket(110, 112, 30, 16)}

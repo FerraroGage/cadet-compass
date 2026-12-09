@@ -37,6 +37,8 @@ beforeAll(async () => {
   `);
   await db.exec(readFileSync('supabase/schema.sql', 'utf8'));
   await db.exec(readFileSync('supabase/schema.sql', 'utf8')); // it says it can be run again safely
+  await db.exec(readFileSync('supabase/instructors.sql', 'utf8'));
+  await db.exec(readFileSync('supabase/instructors.sql', 'utf8')); // also safe to run again
   for (let i = 0; i < 90; i++) {
     const id = (await db.query<{ id: string }>(`select gen_random_uuid() as id`)).rows[0].id;
     ids.push(id);
@@ -195,5 +197,137 @@ describe('XP backdating', () => {
     expect(await award(88, 30)).toBe(0);
     expect(await award(88, 7)).toBe(10); // studied offline this week
     expect(await award(88, 0)).toBe(10);
+  });
+});
+
+describe('instructors', () => {
+  // Accounts the tests above leave alone: 14 owns the class, 15 and 16 are members, the rest come in as needed.
+  let cid = '', join = '', code = '';
+  const today = async () => (await db.query<{ d: string }>(`select current_date::text as d`)).rows[0].d;
+  const newCode = async (owner: number, cls: string) => (await as<{ c: string }>(owner, `select public.make_instructor_code($1) as c`, [cls]))[0].c;
+  const become = async (who: number, c: string) => (await as<{ class_id: string | null; problem: string | null }>(who, `select * from public.become_instructor($1)`, [c]))[0];
+  const report = (who: number) => as<Record<string, unknown>>(who, `select * from public.class_report($1)`, [cid]);
+
+  test('setup: a class with two members', async () => {
+    const r = (await as<{ class_id: string; join_code: string }>(14, `select * from public.create_class('Instructed')`))[0];
+    cid = r.class_id; join = r.join_code;
+    for (const n of [15, 16]) expect((await as<{ problem: string | null }>(n, `select * from public.join_class($1)`, [join]))[0].problem).toBeNull();
+  });
+
+  test('class_instructors cannot be read or changed directly, and the helpers cannot be called', async () => {
+    for (const who of [null, 14, 15]) {
+      await fails(who, `select * from public.class_instructors`);
+      await fails(who, `delete from public.class_instructors`);
+      await fails(who, `update public.class_instructors set added_at = now()`);
+    }
+    await fails(15, `insert into public.class_instructors (class_id, user_id) values ($1, $2)`, [cid, user(15)]);
+    await fails(15, `update public.classes set instructor_code = 'AAAAAAAAAA'`);
+    for (const f of [`public.is_instructor($1, $1)`, `public.safe_int('1')`, `public.safe_date('2026-01-01')`]) await fails(15, `select ${f}`, f.includes('$1') ? [user(15)] : []);
+    for (const f of [`public.make_instructor_code($1)`, `public.class_report($1)`, `public.list_instructors($1)`]) await fails(null, `select * from ${f}`, [cid]);
+    await fails(null, `select * from public.become_instructor('AAAAAAAAAA')`);
+    await fails(null, `select * from public.instructor_classes()`);
+  });
+
+  test('only the owner makes a code, and it works once, for a non-member', async () => {
+    await fails(15, `select public.make_instructor_code($1)`, [cid]);
+    code = await newCode(14, cid);
+    expect(code).toMatch(/^[A-HJKMNP-Z2-9]{10}$/);
+    expect((await become(15, code)).problem).toMatch(/member/);
+    expect((await become(14, code)).problem).toMatch(/member/); // the owner is a member too
+    expect(await become(17, code.toLowerCase())).toEqual({ class_id: cid, problem: null });
+    expect((await become(18, code)).problem).toMatch(/wrong or has expired/);
+  });
+
+  test('a code stops working after a day', async () => {
+    const c = await newCode(14, cid);
+    await db.exec(`reset role`);
+    await db.query(`update public.classes set instructor_expires = now() - interval '1 minute' where id = $1`, [cid]);
+    expect((await become(18, c)).problem).toMatch(/wrong or has expired/);
+  });
+
+  test('wrong instructor codes count toward the hourly limit', async () => {
+    for (let i = 0; i < 10; i++) expect((await become(16, 'ZZZZZZZZZZ')).problem).toMatch(/wrong or has expired/);
+    expect((await become(16, await newCode(14, cid))).problem).toMatch(/Too many/);
+  });
+
+  test('the report: study totals only, to instructors only, and bad progress rows do not break it', async () => {
+    await as(15, `insert into public.progress (user_id, fact_id, card) values
+      (auth.uid(), 'usmc.drill.a', '{"ef":2.5,"interval":1,"reps":1,"lapses":2,"due":"2000-01-01"}'),
+      (auth.uid(), 'usmc.ranks.b', '{"ef":2.5,"interval":0,"reps":0,"lapses":1,"due":"2999-01-01"}'),
+      (auth.uid(), 'usmc.chain.c', '{"reps":"lots","lapses":[],"due":"2026-99-99"}'),
+      (auth.uid(), 'evil.hack.z', '{"reps":5}')`);
+    await as(15, `select public.award_xp(gen_random_uuid(), 'lesson', $1::date)`, [await today()]);
+    for (const who of [14, 15, 18]) await fails(who, `select * from public.class_report($1)`, [cid]);
+    const rows = await report(17);
+    expect(rows.map((r) => r.name)).toEqual(['Cadet 14', 'Cadet 15', 'Cadet 16']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['avatar', 'days_active', 'due', 'last_day', 'learned', 'member', 'modules', 'name', 'points', 'weakest']);
+    expect(rows[1]).toMatchObject({ points: 10, days_active: 1, learned: 1, due: 1, modules: { drill: 1, ranks: 0, chain: 0 }, weakest: 'drill' });
+    expect(rows[1].last_day).toBeTruthy();
+    expect(rows[2]).toMatchObject({ points: 0, days_active: 0, learned: 0, due: 0, modules: {}, weakest: null, last_day: null });
+    expect(rows.map((r) => r.member)).not.toContain(user(15)); // member ids, not account ids
+  });
+
+  test('an instructor is not a member: not on the board, not in my_classes', async () => {
+    const board = await as<{ name: string }>(14, `select * from public.class_board($1)`, [cid]);
+    expect(board.map((r) => r.name)).not.toContain('Cadet 17');
+    expect(await as(17, `select * from public.my_classes()`)).toHaveLength(0);
+    await fails(17, `select * from public.class_board($1)`, [cid]);
+    expect(await as(17, `select * from public.instructor_classes()`)).toEqual([{ class_id: cid, name: 'Instructed', members: 3 }]);
+  });
+
+  test('members and instructors see who the instructors are; outsiders do not', async () => {
+    const list = await as<{ name: string; me: boolean }>(15, `select * from public.list_instructors($1)`, [cid]);
+    expect(list.map((r) => [r.name, r.me])).toEqual([['Cadet 17', false]]);
+    expect((await as<{ me: boolean }>(17, `select * from public.list_instructors($1)`, [cid]))[0].me).toBe(true);
+    await fails(18, `select * from public.list_instructors($1)`, [cid]);
+  });
+
+  test('3 instructors a class at most', async () => {
+    for (const n of [18, 19]) expect((await become(n, await newCode(14, cid))).problem).toBeNull();
+    expect((await become(81, await newCode(14, cid))).problem).toMatch(/already has 3/);
+  });
+
+  test('a member cannot remove an instructor; the owner can, and an instructor can leave', async () => {
+    const list = async () => as<{ instructor: string; name: string }>(14, `select * from public.list_instructors($1)`, [cid]);
+    const id = (name: string) => list().then((l) => l.find((r) => r.name === name)!.instructor);
+    await fails(15, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
+    await as(14, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
+    await as(19, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 19')]);
+    expect((await list()).map((r) => r.name)).toEqual(['Cadet 17']);
+  });
+
+  test('a removed member leaves the report', async () => {
+    const board = await as<{ member: string; name: string }>(14, `select * from public.class_board($1)`, [cid]);
+    await as(14, `select public.remove_member($1)`, [board.find((r) => r.name === 'Cadet 16')!.member]);
+    expect((await report(17)).map((r) => r.name)).toEqual(['Cadet 14', 'Cadet 15']);
+  });
+
+  test('10 classes per instructor at most', async () => {
+    const classes = [cid];
+    for (const owner of [84, 86, 89]) for (let i = 0; i < 3; i++) classes.push((await as<{ class_id: string }>(owner, `select * from public.create_class('Unit ${owner}${i}')`))[0].class_id);
+    const owners = [14, 84, 84, 84, 86, 86, 86, 89, 89, 89];
+    for (let i = 0; i < 10; i++) expect((await become(83, await newCode(owners[i], classes[i]))).problem).toBeNull();
+    expect((await become(17, await newCode(84, classes[1]))).problem).toBeNull(); // 17 is still free to take more
+    const extra = (await as<{ class_id: string }>(82, `select * from public.create_class('Eleventh')`))[0].class_id;
+    expect((await become(83, await newCode(82, extra))).problem).toMatch(/10 classes/);
+  });
+
+  test("deleting an instructor's account removes them from every class", async () => {
+    await as(17, `select public.delete_account()`);
+    expect((await as<{ name: string }>(15, `select * from public.list_instructors($1)`, [cid])).map((r) => r.name)).toEqual(['Cadet 83']);
+  });
+});
+
+describe('instructor rollback', () => {
+  test('undoes instructors.sql, runs twice, and leaves classes working', async () => {
+    await db.exec(`reset role`);
+    await db.exec(readFileSync('supabase/instructors-rollback.sql', 'utf8'));
+    await db.exec(readFileSync('supabase/instructors-rollback.sql', 'utf8'));
+    const left = await db.query(`select 1 from pg_proc where proname in ('class_report', 'become_instructor', 'is_instructor') union all
+      select 1 from information_schema.columns where table_name = 'classes' and column_name like 'instructor%' union all
+      select 1 from information_schema.tables where table_name = 'class_instructors'`);
+    expect(left.rows).toHaveLength(0);
+    expect((await as<{ name: string }>(14, `select * from public.my_classes()`)).map((r) => r.name)).toEqual(['Instructed']);
+    await db.exec(readFileSync('supabase/instructors.sql', 'utf8')); // and it can be put back
   });
 });

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { app, facts, save, level, today } from '../lib/store.svelte';
+  import { app, facts, level, today } from '../lib/store.svelte';
   import { UNLOCK } from '../lib/xp';
   import { MODULES, quizzable } from '../lib/quiz';
 
@@ -10,26 +10,22 @@
   const mine = facts().filter((f) => quizzable(f, t));
 
   let f = $state({ module: '', topic: '', type: 'mc', n: '10', diff: '', timer: '', pool: 'all' });
-  let eventType = $state(app.profile!.eventType);
-  let eventDate = $state(app.profile!.eventDate);
   const topics = $derived([...new Set(mine.filter((x) => x.module === f.module).map((x) => x.topic))]);
   $effect(() => { if (!topics.includes(f.topic)) f.topic = ''; });
 
-  async function start(e: Event) {
+  function start(e: Event) {
     e.preventDefault();
-    await save('profile', { ...$state.snapshot(app.profile!), eventType: eventDate ? eventType || 'Inspection' : '', eventDate });
     location.hash = '#/train/quiz?' + new URLSearchParams(Object.entries(f).filter(([, v]) => v));
   }
 
   const lvl = level().level;
-  /** The level an event needs, or 0 when it is open. */
+  /** The level a game needs, or 0 when it is open. */
   const need = (href: string) => { const min = UNLOCK[href.split('/')[2]] ?? 0; return min > lvl ? min : 0; };
   // [link, name, what it is, icon path on a 24 grid]
   const GAMES = [
     ['#/train/speed', 'Speed Round', 'Ten questions against the clock. Faster answers and streaks score more.', 'M13 2 4 14h7l-1 8 9-12h-7z'],
     ['#/train/match', 'Match Up', 'Six questions, six answers. Tap the pairs as fast as you can.', 'M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z'],
     ['#/train/order/ranks', 'Seniority Ladder', 'Put cadet ranks in order, senior first.', 'M6 20h12M8 16h8M10 12h4M12 4v4'],
-    ['#/ranks', 'Rank study', 'Your cadet ranks and the services you study.', 'M6 20h12M8 16h8M10 12h4M12 4v4'],
     ['#/train/order/ribbons', 'Rack Builder', 'Put ribbons in order of precedence.', 'M4 7h5v4H4zM10 7h5v4h-5zM16 7h4v4h-4zM7 13h5v4H7zM13 13h5v4h-5z'],
     ['#/train/order/chain', 'Chain Builder', 'Rebuild the chain of command from the top down.', 'M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0M9 17a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 10v4'],
   ];
@@ -62,7 +58,7 @@
       {/if}
     {/each}
   </div>
-  {#if later.length}<p class="help">{later.map(([n, g]) => `More at level ${n}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
+  {#if later.length}<p class="help lockline">{later.map(([n, g]) => `More at level ${n}: ${g.map((x) => x[1]).join(', ')}.`).join(' ')}</p>{/if}
   <h2>Field Games</h2>
   <div class="games">
     {#each FIELD as [href, name, note, icon, fmt]}
@@ -82,12 +78,8 @@
       </li>
     {/each}
   </ol>
-{:else if need('#/train/custom')}
-  <h1>Custom training</h1>
-  <p class="notice">Custom training opens at level {need('#/train/custom')}. Finish a few lessons and quizzes to get there.</p>
-  <div class="row"><a class="btn" href="#/train">Training menu</a></div>
 {:else}
-  <h1>Custom training</h1>
+  <h1>Custom quiz</h1>
   <form onsubmit={start}>
     <fieldset class="block">
       <legend><span class="n">1</span><span class="t">What to study</span></legend>
@@ -134,21 +126,13 @@
       </div>
     </fieldset>
 
-    <fieldset class="block">
-      <legend><span class="n">5</span><span class="t">Exam date (optional)</span></legend>
-      <div class="in cols">
-        <label class="field"><span class="label">Event</span>
-          <select bind:value={eventType}><option value="">None</option><option>Inspection</option><option>Promotion board</option><option>Competition</option></select>
-        </label>
-        <label class="field"><span class="label">Date</span><input type="date" bind:value={eventDate} />
-          <span class="help">Shown as a countdown on your hub.</span>
-        </label>
-      </div>
-    </fieldset>
-
     <div class="row">
       <button class="btn primary" type="submit">Start</button>
       <a class="btn" href="#/train">Back</a>
     </div>
   </form>
 {/if}
+
+<style>
+  .lockline { margin: 12px 0 8px; }
+</style>

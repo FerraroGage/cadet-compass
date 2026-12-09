@@ -58,7 +58,7 @@
         <input type="text" bind:value={f.name} maxlength="20" autocomplete="off" aria-invalid={!!problem} aria-describedby="name-help" />
         <span class="help" id="name-help" class:err={!!problem} role={problem ? 'alert' : undefined}>{problem || 'A nickname is fine. Do not use your full name.'}</span>
       </label>
-      <div class="preview"><Avatar id={f.avatar} size={80} look={f.look} /><span class="help">Your avatar</span></div>
+      <div class="preview"><Avatar id={f.avatar} size={80} look={f.look} /></div>
       <div class="avatars" role="radiogroup" aria-label="Avatar symbol">
         {#each AVATARS as [name], i}
           <button type="button" role="radio" aria-checked={f.avatar === i} aria-label={name} onclick={() => (f.avatar = i)}><Avatar id={i} size={48} look={{ bg: f.look?.bg, fg: f.look?.fg }} /></button>
@@ -127,21 +127,22 @@
   </fieldset>
 
   <fieldset class="block">
-    <legend><span class="n">5</span><span class="t">Daily goal</span></legend>
+    <legend><span class="n">5</span><span class="t">Cards a day</span></legend>
     <div class="in cols">
       {#each [5, 10, 15, 20] as m}
-        <label class="opt"><input type="radio" name="minutes" value={m} bind:group={f.minutes} /><span>{m} minutes <small>{m} items a day</small></span></label>
+        <label class="opt"><input type="radio" name="minutes" value={m} bind:group={f.minutes} /><span>{m} cards</span></label>
       {/each}
     </div>
   </fieldset>
 
   <fieldset class="block">
-    <legend><span class="n">6</span><span class="t">Upcoming date (optional)</span></legend>
+    <legend id="event"><span class="n">6</span><span class="t">Inspection, board or competition</span></legend>
     <div class="in cols">
       <label class="field"><span class="label">Event</span>
         <select bind:value={f.eventType}><option value="">None</option><option>Inspection</option><option>Promotion board</option><option>Competition</option></select>
       </label>
       <label class="field"><span class="label">Date</span><input type="date" bind:value={f.eventDate} /></label>
+      <p class="help">In the last two weeks, your study path puts this event's subjects first.</p>
     </div>
   </fieldset>
 

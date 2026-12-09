@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { capOf } from '../lib/path';
   import { app, facts, save, makeDue, award, today, fmtDate, setHidden } from '../lib/store.svelte';
   import { MODULES, quizzable, obscure, buildQuestion, newPlacement, nextFact, record, summarize, gaps, modulePriority, type Question } from '../lib/quiz';
   import { addDays } from '../lib/srs';
@@ -22,7 +23,7 @@
     result = null;
   }
   async function start() {
-    await save('placement', newPlacement(pool.length));
+    await save('placement', newPlacement(pool.length, undefined, capOf(app.profile!).min));
     load();
   }
   // The answer is saved the moment it is given, so the test can be left and resumed at any point.
@@ -102,7 +103,7 @@
   </table>
   <p class="help">A right answer marked as a guess counts half. Mastered is 85 percent or better, Solid is 50 percent or better.</p>
 
-  <h2>Training plan</h2>
+  <h2>Your study plan</h2>
   {#if plan.length}
     <p>The {gapIds.length} items you missed or guessed are in your cards and due today. Work them in this order:</p>
     <ol>

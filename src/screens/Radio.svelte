@@ -1,6 +1,7 @@
 <script lang="ts">
   // Radio Check: the question comes in one word at a time through static. Buzz in as soon as you know it;
   // the earlier you buzz, the more a right answer scores. Once you buzz, the rest of the question stays in the static.
+  import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, effectiveWeights, save, grade, tick, award, today } from '../lib/store.svelte';
   import { quizzable, buildQuestion, pickWeighted, type Question } from '../lib/quiz';
@@ -68,8 +69,8 @@
       <p>{right} of {set.length} right{score > best ? (best ? ', a new best' : '') : `. Your best is ${best.toLocaleString()}`}.</p>
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
-        <button class="btn primary" onclick={() => location.reload()}>Play again</button>
-        <a class="btn" href="#/train">All games</a>
+        <button class="btn primary" onclick={replay}>Play again</button>
+        <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>
   {:else}

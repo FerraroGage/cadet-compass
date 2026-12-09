@@ -6,6 +6,8 @@
   import { refreshReminders } from './lib/remind';
   import { initBackend } from './lib/backend';
   import Onboarding from './screens/Onboarding.svelte';
+  import Session from './screens/Session.svelte';
+  import Search from './screens/Search.svelte';
   import Hub from './screens/Hub.svelte';
   import Cards from './screens/Cards.svelte';
   import Placement from './screens/Placement.svelte';
@@ -34,7 +36,8 @@
   import RackBuilder from './screens/RackBuilder.svelte';
   import Checklist from './screens/Checklist.svelte';
   import Sizing from './screens/Sizing.svelte';
-  import DrillCommands from './screens/DrillCommands.svelte';
+  import Drill from './screens/Drill.svelte';
+  import Teach from './screens/Teach.svelte';
   import Tools from './screens/Tools.svelte';
   import Radio from './screens/Radio.svelte';
   import GigLine from './screens/GigLine.svelte';
@@ -64,7 +67,6 @@
     const id = setTimeout(() => document.getElementById('splash')?.classList.add('out'), Math.max(0, 400 - performance.now()));
     return () => clearTimeout(id);
   });
-  // The accent color follows the cadet's branch.
   $effect(() => { document.documentElement.dataset.branch = app.profile?.branch || ''; });
   $effect(() => { document.documentElement.dataset.theme = app.theme; });
   // One +XP toast at a time; each stays for its animation, then the next one shows.
@@ -91,9 +93,9 @@
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
   // Settings opens from the profile menu, so it lights up Profile.
-  const navSection = $derived(['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
+  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks', 'search', 'drill'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' || section === 'teach' ? 'profile' : section);
   // Any other address is a wrong or old link: say so instead of quietly showing Home.
-  const SECTIONS = ['hub', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
+  const SECTIONS = ['hub', 'session', 'search', 'drill', 'teach', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
   const known = $derived(SECTIONS.includes(section) || (section === 'dev' && app.dev));
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
@@ -110,6 +112,7 @@
     <div>
       <a class="brand" href="#/hub" aria-label="Cadet Compass home"><img class="logo-light" src="./icons/logo.svg" alt="" width="132" height="36" /><img class="logo-dark" src="./icons/logo-dark.svg" alt="" width="132" height="36" /></a>
       {#if inApp}
+        <a class="chip find" href="#/search" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg></a>
         <a class="chip" href="#/profile" aria-label="{streak()} day streak">
           <svg width="16" height="16" viewBox="0 0 24 24" fill={streak() ? '#c0392b' : '#8b97a3'} aria-hidden="true"><path d="M12 2.5c3.5 4 5.5 6.3 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2 1-3.4 2.2-4.6.1 2 .9 3.2 2 3.4-.2-3 .1-5.7 1.3-8.5z" /></svg>
           {streak()}
@@ -148,12 +151,20 @@
           {:else if parts[1] === 'checklist'}<Checklist />
           {:else if parts[1] === 'placement'}<UniformGuide />
           {:else if parts[1] === 'sizing'}<Sizing />
-          {:else if parts[1] === 'drill'}<DrillCommands />
+          {:else if parts[1] === 'drill'}<Drill />
           {:else}<Tools />{/if}
         {:else if section === 'ranks'}
           <RankStudy tab={parts[1]} />
         {:else if section === 'dev' && app.dev}
           <Dev />
+        {:else if section === 'teach'}
+          <Teach />
+        {:else if section === 'drill'}
+          <Drill tab={parts[1]} />
+        {:else if section === 'search'}
+          <Search />
+        {:else if section === 'session'}
+          <Session />
         {:else if section === 'guide'}
           <Guide />
         {:else if section === 'train'}

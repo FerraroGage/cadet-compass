@@ -1,14 +1,15 @@
 <script lang="ts">
-  // Quick check: three questions right on Home, no higher than the cadet's year.
+  // The session warm-up: three questions, no higher than the cadet's year.
   // Due cards come first, then what the study path is on, then anything else at their level.
+  // No XP of its own: three questions is under the quiz minimum. The session's quiz earns it.
   import { term } from './terms';
   import Ask from './Ask.svelte';
-  import { app, facts, grade, tick, award, today } from './store.svelte';
+  import { app, facts, grade, tick, today } from './store.svelte';
   import { quizzable, buildQuestion, shuffle, type Question } from './quiz';
   import { fits, type Cap } from './path';
   import type { Fact } from './bundle';
 
-  let { cap, focus = [] }: { cap: Cap; focus?: Fact[] } = $props();
+  let { cap, focus = [], ondone }: { cap: Cap; focus?: Fact[]; ondone: () => void } = $props();
   const N = 3;
   const t = today();
   const all = facts();
@@ -44,26 +45,23 @@
     else if (!app.progress[cur.fact.id]) await grade(cur.fact.id, 2);
     await tick();
   }
-  async function next() {
+  function next() {
     if (n + 1 < set.length) { n++; picked = -1; return; }
     done = true;
-    await award('quiz', { score: right / set.length });
   }
-  function again() { set = deal(); n = 0; picked = -1; right = 0; done = false; }
 </script>
 
 {#if set.length >= 2}
   <section class="qc" aria-labelledby="qc-h">
     <div class="qchead">
-      <span class="flag">Quick check</span>
+      <h2 class="qct">Warm-up</h2>
       <span class="num">{done ? `${right} / ${set.length}` : `${n + 1} / ${set.length}`}</span>
     </div>
     {#if done}
-      <h2 id="qc-h">{right === set.length ? 'All right.' : `${right} of ${set.length} right.`}</h2>
-      <p>{right === set.length ? 'Those are squared away.' : 'The ones you missed come back in your cards.'}</p>
-      <button class="btn primary" onclick={again}>Three more</button>
+      <p id="qc-h" class="ask">{right} of {set.length} right.{right < set.length ? ' Misses come back in your cards.' : ''}</p>
+      <button class="btn primary" onclick={ondone}>On to your cards</button>
     {:else}
-      <h2 id="qc-h" class="ask"><Ask fact={cur.fact} q={cur.q} /></h2>
+      <p id="qc-h" class="ask"><Ask fact={cur.fact} q={cur.q} /></p>
       <div class="opts" role="radiogroup" aria-labelledby="qc-h">
         {#each cur.q.choices as c, i}
           <button class="pick" role="radio" aria-checked={picked === i} disabled={picked >= 0}
@@ -81,7 +79,8 @@
 <style>
   .qc { margin-top: 16px; padding: 16px; border: var(--rule); border-top: 4px solid var(--branch); border-radius: var(--r); background: var(--sheet); color: var(--ink); }
   .qchead { display: flex; justify-content: space-between; align-items: center; }
-  .qc h2 { margin: 10px 0 12px; font-size: 1.125rem; line-height: 1.35; }
+  .qct { margin: 0; font-size: 1rem; }
+  .qc .ask { margin: 10px 0 12px; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
   .opts { display: grid; gap: 8px; margin-bottom: 12px; }
   .opts .pick { min-height: 48px; }
   .verdict { margin: 0 0 12px; }

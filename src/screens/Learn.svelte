@@ -10,6 +10,9 @@
   import UniformPhotos from '../lib/UniformPhotos.svelte';
 
   let { tab }: { tab?: string } = $props();
+  // From Search: ?find=<fact id> opens that fact's section and scrolls to its row.
+  const find = new URLSearchParams(location.hash.split('?')[1] ?? '').get('find') ?? '';
+  let words = $state('');
   const all = facts(true); // Learn lists hidden items too, so they can be turned back on
   const mods = MODULES.filter((m) => all.some((f) => f.module === m.id));
   const current = $derived(mods.find((m) => m.id === tab) ?? mods[0]);
@@ -27,14 +30,21 @@
   const LAST = ['Enrollment', 'Eligibility', 'Program', 'Program basis', 'Program sponsorship', 'Purpose of drill', 'History', 'Drill history', 'Navy history', 'Coast Guard history', 'Marine Corps history', 'Glossary', 'Navy enlisted ranks', 'Navy officer ranks', 'Marine Corps enlisted ranks pay grades', 'Marine Corps officer ranks pay grades', 'Navy enlisted ranks pay grades', 'Navy officer ranks pay grades'];
   const ease = (t: string) => { const d = rows.filter((f) => f.topic === t).map((f) => f.difficulty ?? 2); return d.reduce((s, x) => s + x, 0) / d.length / 10; };
   const place = (t: string) => (FIRST.includes(t) ? FIRST.indexOf(t) - 100 : LAST.includes(t) ? LAST.indexOf(t) + 1 : ease(t));
-  const topics = $derived([...new Set(rows.map((f) => f.topic))].sort((a, b) => place(a) - place(b)).map((name) => ({ name, rows: rows.filter((f) => f.topic === name) })));
+  // Drill follows the order of the drill manual instead.
+  const DRILL = ['Drill terms', 'Steps and measures', 'Cadence', 'Halts and steps', 'Flanks and to the rear', 'Column movements', 'Obliques', 'Eyes right and left', 'Color guard', 'Purpose of drill'];
+  const drillAt = (t: string) => (DRILL.includes(t) ? DRILL.indexOf(t) : DRILL.length);
+  const topics = $derived([...new Set(rows.map((f) => f.topic))].sort((a, b) => (current.id === 'drill' ? drillAt(a) - drillAt(b) : 0) || place(a) - place(b)).map((name) => ({ name, rows: rows.filter((f) => f.topic === name) })));
 </script>
 
 <h1>Learn</h1>
+<form class="lsearch" role="search" onsubmit={(e) => { e.preventDefault(); location.hash = '#/search?q=' + encodeURIComponent(words); }}>
+  <input type="search" bind:value={words} aria-label="Search ranks, ribbons, terms and commands" placeholder="Search ranks, ribbons, terms…" enterkeyhint="search" />
+  <button class="btn" type="submit">Search</button>
+</form>
 {#if !current}
   <p class="notice">Study content for your branch is not published yet.</p>
 {:else}
-  <nav class="tabs" aria-label="Modules">
+  <nav class="tabs" aria-label="Modules" {@attach (el) => { el.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>
     {#each mods as m}
       <a href="#/learn/{m.id}" aria-current={m.id === current.id ? 'page' : undefined}><Icon name={m.id} size={18} />{m.name}</a>
     {/each}
@@ -63,7 +73,7 @@
   {#each topics as topic}
     {@const live = topic.rows.filter((f) => quizzable(f, today()) && !app.hidden.includes(f.id)).length}
     {@const off = topic.rows.filter((f) => app.hidden.includes(f.id)).length}
-    <details class="fold">
+    <details class="fold" open={topic.rows.some((f) => f.id === find)}>
       <summary><Icon name={topicIcon(topic.name, current.id)} size={20} /><span>{topic.name}</span><span class="label">{off ? `${off} hidden / ` : ''}{topic.rows.length}</span></summary>
       {#if live >= 3}
         <div class="foldquiz">
@@ -76,12 +86,12 @@
         <span class="help">Not taught in your program? Switch items off and they stop showing up in quizzes and games.</span>
         <button class="btn link" onclick={() => setHidden(topic.rows.map((f) => f.id), off < topic.rows.length)}>{off < topic.rows.length ? 'Hide this whole section' : 'Turn this section back on'}</button>
       </div>
-      <FactTable rows={topic.rows} toggle />
+      <FactTable rows={topic.rows} toggle {find} />
     </details>
   {/each}
 
   <div class="actions">
-    {#if current.id === 'drill'}<a class="act" href="#/tools/drill"><Icon name="drill" /><b>Drill commands</b><small>Which foot each command falls on</small></a>{/if}
+    {#if current.id === 'drill'}<a class="act" href="#/drill"><Icon name="drill" /><b>Drill</b><small>Commands, cadence, and giving the command</small></a>{/if}
     <a class="act" href="#/cards/{current.id}"><Icon name="cards" /><b>Flashcards</b><small>Study {current.name}, a few cards at a time</small></a>
     <a class="act" href="#/train/quiz?module={current.id}&n=10"><Icon name="quiz" /><b>Test yourself</b><small>10 questions on {current.name}</small></a>
     <a class="act" href="#/train/speed?module={current.id}"><Icon name="speed" /><b>Speed Round</b><small>Beat the clock on {current.name}</small></a>
@@ -94,5 +104,7 @@
 {/if}
 
 <style>
+  .lsearch { display: flex; gap: 8px; margin: 8px 0 12px; }
+  .lsearch input { flex: 1; min-width: 0; min-height: 44px; }
   .tabs { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
 </style>

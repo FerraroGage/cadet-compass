@@ -1,5 +1,6 @@
 <script lang="ts">
-  // Inspection: an inspection of five statements. Four are right; one has a wrong detail. Find the gig.
+  // Inspection: a row of statements, all right but one with a wrong detail. Find the gig.
+  import { replay } from '../lib/replay';
   import { term } from '../lib/terms';
   import { app, facts, save, grade, tick, award, today } from '../lib/store.svelte';
   import { quizzable } from '../lib/quiz';
@@ -53,8 +54,8 @@
       <p>{right === rounds.length ? 'Every wrong detail found.' : `${rounds.length - right} got past you.`}{best && right <= best ? ` Your best is ${best}.` : ''}</p>
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
-        <button class="btn primary" onclick={() => location.reload()}>Play again</button>
-        <a class="btn" href="#/train">All games</a>
+        <button class="btn primary" onclick={replay}>Play again</button>
+        <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>
   {:else}

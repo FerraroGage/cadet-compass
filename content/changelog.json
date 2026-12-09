@@ -1,5 +1,13 @@
 [
   {
+    "version": 12,
+    "date": "2026-12-09",
+    "branch": "all",
+    "changes": [
+      "Plainer wording for rank order, ribbon precedence and chain of command questions, such as \"Which NJROTC ribbon is 9th in precedence?\" Answers and sources are unchanged."
+    ]
+  },
+  {
     "version": 11,
     "date": "2026-12-02",
     "branch": "all",

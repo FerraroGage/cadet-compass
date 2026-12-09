@@ -18,7 +18,7 @@ export const STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California',
 export const branchName = (id: string) => BRANCHES.find((b) => b.id === id)?.name ?? '';
 
 export interface Profile {
-  branch: Branch | ''; region: string; unit: string; level: string; goals: string[]; experience: 0 | 1 | 2 | 3; minutes: number;
+  branch: Branch | ''; region: string; unit: string; level: string; goals: string[]; minutes: number; // minutes: cards a day (the name is kept so saved profiles still load)
   rank: string; billet: string; eventType: string; eventDate: string;
   name: string; avatar: number; joined: string;
   look?: Look;
@@ -26,7 +26,7 @@ export interface Profile {
 /** Avatar styling. Kept on this device only: the account and classmates get just the avatar number. */
 export interface Look { bg?: string; fg?: string; ring?: string; photo?: string }
 /** Empty answers: onboarding fills them in one screen at a time. */
-export const BLANK: Profile = { branch: '', region: '', unit: '', level: '', goals: [], experience: 0, minutes: 0, rank: 'Not sure', billet: 'None', eventType: '', eventDate: '', name: 'Cadet', avatar: 0, joined: '' };
+export const BLANK: Profile = { branch: '', region: '', unit: '', level: '', goals: [], minutes: 0, rank: 'Not sure', billet: 'None', eventType: '', eventDate: '', name: 'Cadet', avatar: 0, joined: '' };
 export interface Acceptance { version: string; acceptedOn: string }
 
 class DB extends Dexie {
@@ -51,6 +51,7 @@ interface Saved {
   remind: boolean; remindAt: string; ageBlocked: boolean; // study reminders in the Android app, and their time
   nudgeAt: string; // when the guest sign-up reminder was last put off
   apkSkip: boolean; // the website stopped offering the Android app
+  skipTip: boolean; // the first-time explanation of "Not in my program" has been read
   scores: Record<string, number>; // best score per game, on this device
   theme: 'light' | 'dark' | 'system';
   hidden: string[]; // fact ids the cadet marked "not in my program"; never quizzed
@@ -61,7 +62,7 @@ interface Saved {
   checks: Record<string, string[]>; // inspection checklist lines ticked, by uniform id
   dev: boolean; weightsOverride: Weights | null; // developer mode, and this device's own question weights
 }
-const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, remindAt: '18:00', ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
+const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, remindAt: '18:00', ageBlocked: false, nudgeAt: '', apkSkip: false, skipTip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
 
 export const app = $state({
   ready: false, error: '', notice: '',
@@ -167,7 +168,7 @@ export async function award(kind: Kind, d: { score?: number; n?: number } = {}):
   return pts;
 }
 
-/** Counts items studied today toward the daily goal: one item for each minute of the cadet's daily time. */
+/** Counts one card toward today's goal. */
 export async function tick(n = 1) {
   const day = today(), goal = app.profile?.minutes || 10, was = app.days[day] ?? 0;
   await save('days', { ...app.days, [day]: was + n });

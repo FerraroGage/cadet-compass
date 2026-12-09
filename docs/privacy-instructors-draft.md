@@ -1,6 +1,6 @@
 # Privacy Policy change for instructors: draft
 
-Status: a draft for the owner to approve. It isn't in the app yet.
+Status: approved by the owner on 9 December 2026 and added to the app as the 2026-12-09 Privacy Policy and Terms.
 
 Before `supabase/instructors.sql` is run on the live database, this wording goes into `src/legal/privacy.ts` as a new version above the current one (2 December 2026), dated the day it goes live. Users then see the instructor features and the policy that describes them at the same time.
 

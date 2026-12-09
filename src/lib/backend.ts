@@ -164,6 +164,21 @@ export const makeLinkCode = (id: string) => call<string>('make_link_code', { p_c
 export const linkClass = (id: string, code: string) => call<string | null>('link_class', { p_class: id, p_code: code });
 export const unlinkClass = (id: string, other: string) => call('unlink_class', { p_class: id, p_other: other });
 
+// ---- Instructors (supabase/instructors.sql) ---------------------------------------
+// An instructor sees study totals per member, never answers, emails or regions. On a database where
+// instructors.sql has not been run these calls fail, and the app shows no instructor features.
+
+export interface TaughtRow { class_id: string; name: string; members: number }
+export interface ReportRow { member: string; name: string; avatar: number; points: number; days_active: number; last_day: string | null; learned: number; due: number; modules: Record<string, number>; weakest: string | null }
+export interface InstructorRow { instructor: string; name: string; me: boolean }
+
+export const instructorClasses = () => call<TaughtRow[]>('instructor_classes');
+export const classReport = (id: string) => call<ReportRow[]>('class_report', { p_class: id });
+export const listInstructors = (id: string) => call<InstructorRow[]>('list_instructors', { p_class: id });
+export const makeInstructorCode = (id: string) => call<string>('make_instructor_code', { p_class: id });
+export const becomeInstructor = async (code: string) => one(await call<{ class_id: string | null; problem: string | null }[]>('become_instructor', { p_code: code }));
+export const removeInstructor = (id: string, instructor: string) => call('remove_instructor', { p_class: id, p_instructor: instructor });
+
 /** Deletes the account and every row that belongs to it on the server, then clears this device. */
 export async function deleteAccount(): Promise<string> {
   const c = await sb();

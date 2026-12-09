@@ -91,7 +91,7 @@
   {/each}
 
   <div class="actions">
-    {#if current.id === 'drill'}<a class="act" href="#/tools/drill"><Icon name="drill" /><b>Drill commands</b><small>Which foot each command falls on</small></a>{/if}
+    {#if current.id === 'drill'}<a class="act" href="#/drill"><Icon name="drill" /><b>Drill</b><small>Commands, cadence, and giving the command</small></a>{/if}
     <a class="act" href="#/cards/{current.id}"><Icon name="cards" /><b>Flashcards</b><small>Study {current.name}, a few cards at a time</small></a>
     <a class="act" href="#/train/quiz?module={current.id}&n=10"><Icon name="quiz" /><b>Test yourself</b><small>10 questions on {current.name}</small></a>
     <a class="act" href="#/train/speed?module={current.id}"><Icon name="speed" /><b>Speed Round</b><small>Beat the clock on {current.name}</small></a>

@@ -124,7 +124,7 @@
   <div class="row">
     <button class="btn primary" onclick={() => location.reload()}>Go again</button>
     {#if missed.length}<a class="btn" href="#/train/quiz?pool=missed&n=10">Review misses</a>{/if}
-    <a class="btn" href="#/train">All games and tests</a>
+    <a class="btn" href="#/train">Back to Play</a>
   </div>
 {:else}
   {@const fact = cur.fact}

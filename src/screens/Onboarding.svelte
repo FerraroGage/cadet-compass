@@ -262,7 +262,7 @@
               {/each}
             </div>
           {:else}
-            <p class="help">No placement test taken, so the plan follows your goals. You can take the test later from Train.</p>
+            <p class="help">No placement test taken, so the plan follows your goals. You can take the test later from Play.</p>
           {/if}
           <h2>Your path</h2>
           <ol class="plan">

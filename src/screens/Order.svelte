@@ -96,7 +96,7 @@
 {/if}
 <div class="row">
   {#if checked}<button class="btn primary" onclick={deal}>New round</button>{:else}<button class="btn primary" onclick={check}>Check order</button>{/if}
-  <a class="btn" href="#/train">Training menu</a>
+  <a class="btn" href="#/train">Back to Play</a>
 </div>
 
 {#if game.items.length < 4}

@@ -67,7 +67,7 @@
       {#if earned}<p class="xpline">+{earned} XP</p>{/if}
       <div class="row">
         <button class="btn primary" onclick={() => location.reload()}>Play again</button>
-        <a class="btn" href="#/train">All games</a>
+        <a class="btn" href="#/train">Back to Play</a>
       </div>
     </div>
   {:else}

@@ -8,7 +8,9 @@
   import { factRanks } from './rankArt';
 
   // `toggle`: show a switch on each row to hide it from quizzes (Learn uses this).
-  let { rows, toggle = false }: { rows: Fact[]; toggle?: boolean } = $props();
+  // `find`: a fact to scroll to and mark, when arriving from Search.
+  let { rows, toggle = false, find = '' }: { rows: Fact[]; toggle?: boolean; find?: string } = $props();
+  const reveal = (el: HTMLElement) => { el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   const t = today();
   // One shared source for the whole table is cited once underneath; mixed sources are cited row by row.
   const shared = $derived(rows.every((f) => f.source.url === rows[0].source.url && f.source.locator === rows[0].source.locator && f.verified_on === rows[0].verified_on));
@@ -18,7 +20,7 @@
   <thead><tr><th class="num" scope="col">No.</th><th scope="col">Item</th>{#if toggle}<th scope="col" class="sw">In quizzes</th>{/if}</tr></thead>
   <tbody>
     {#each rows as f, i}
-      <tr class:off={app.hidden.includes(f.id)}>
+      <tr class:off={app.hidden.includes(f.id)} class:found={f.id === find} {@attach f.id === find ? reveal : null}>
         <td class="num">{i + 1}</td>
         <td>
           {#if factRanks(f).length}<span class="rankrow">{#each factRanks(f) as r}<RankInsignia rank={r.name} service={r.service} size={48} />{/each}</span>{/if}
@@ -36,3 +38,7 @@
   </tbody>
 </table>
 {#if shared}<Cite fact={rows[0]} />{/if}
+
+<style>
+  .found td { background: var(--gold-tint); }
+</style>

@@ -7,6 +7,7 @@
   import { initBackend } from './lib/backend';
   import Onboarding from './screens/Onboarding.svelte';
   import Session from './screens/Session.svelte';
+  import Search from './screens/Search.svelte';
   import Hub from './screens/Hub.svelte';
   import Cards from './screens/Cards.svelte';
   import Placement from './screens/Placement.svelte';
@@ -92,9 +93,9 @@
   ];
   // Cards and the Study Guide belong to Learn; the placement test to Play.
   // Settings opens from the profile menu, so it lights up Profile.
-  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
+  const navSection = $derived(section === 'session' ? 'hub' : ['cards', 'guide', 'ranks', 'search'].includes(section) ? 'learn' : section === 'test' ? 'train' : section === 'settings' ? 'profile' : section);
   // Any other address is a wrong or old link: say so instead of quietly showing Home.
-  const SECTIONS = ['hub', 'session', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
+  const SECTIONS = ['hub', 'session', 'search', 'learn', 'cards', 'test', 'tools', 'ranks', 'guide', 'train', 'profile', 'settings'];
   const known = $derived(SECTIONS.includes(section) || (section === 'dev' && app.dev));
   // The pill under the active tab: its leading edge moves first and the other catches up, so it stretches as it travels.
   const navAt = $derived(NAV.findIndex(([id]) => id === navSection));
@@ -111,6 +112,7 @@
     <div>
       <a class="brand" href="#/hub" aria-label="Cadet Compass home"><img class="logo-light" src="./icons/logo.svg" alt="" width="132" height="36" /><img class="logo-dark" src="./icons/logo-dark.svg" alt="" width="132" height="36" /></a>
       {#if inApp}
+        <a class="chip find" href="#/search" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg></a>
         <a class="chip" href="#/profile" aria-label="{streak()} day streak">
           <svg width="16" height="16" viewBox="0 0 24 24" fill={streak() ? '#c0392b' : '#8b97a3'} aria-hidden="true"><path d="M12 2.5c3.5 4 5.5 6.3 5.5 9.7a5.5 5.5 0 0 1-11 0c0-2 1-3.4 2.2-4.6.1 2 .9 3.2 2 3.4-.2-3 .1-5.7 1.3-8.5z" /></svg>
           {streak()}
@@ -155,6 +157,8 @@
           <RankStudy tab={parts[1]} />
         {:else if section === 'dev' && app.dev}
           <Dev />
+        {:else if section === 'search'}
+          <Search />
         {:else if section === 'session'}
           <Session />
         {:else if section === 'guide'}

@@ -10,6 +10,9 @@
   import UniformPhotos from '../lib/UniformPhotos.svelte';
 
   let { tab }: { tab?: string } = $props();
+  // From Search: ?find=<fact id> opens that fact's section and scrolls to its row.
+  const find = new URLSearchParams(location.hash.split('?')[1] ?? '').get('find') ?? '';
+  let words = $state('');
   const all = facts(true); // Learn lists hidden items too, so they can be turned back on
   const mods = MODULES.filter((m) => all.some((f) => f.module === m.id));
   const current = $derived(mods.find((m) => m.id === tab) ?? mods[0]);
@@ -34,6 +37,10 @@
 </script>
 
 <h1>Learn</h1>
+<form class="lsearch" role="search" onsubmit={(e) => { e.preventDefault(); location.hash = '#/search?q=' + encodeURIComponent(words); }}>
+  <input type="search" bind:value={words} aria-label="Search ranks, ribbons, terms and commands" placeholder="Search ranks, ribbons, terms…" enterkeyhint="search" />
+  <button class="btn" type="submit">Search</button>
+</form>
 {#if !current}
   <p class="notice">Study content for your branch is not published yet.</p>
 {:else}
@@ -66,7 +73,7 @@
   {#each topics as topic}
     {@const live = topic.rows.filter((f) => quizzable(f, today()) && !app.hidden.includes(f.id)).length}
     {@const off = topic.rows.filter((f) => app.hidden.includes(f.id)).length}
-    <details class="fold">
+    <details class="fold" open={topic.rows.some((f) => f.id === find)}>
       <summary><Icon name={topicIcon(topic.name, current.id)} size={20} /><span>{topic.name}</span><span class="label">{off ? `${off} hidden / ` : ''}{topic.rows.length}</span></summary>
       {#if live >= 3}
         <div class="foldquiz">
@@ -79,7 +86,7 @@
         <span class="help">Not taught in your program? Switch items off and they stop showing up in quizzes and games.</span>
         <button class="btn link" onclick={() => setHidden(topic.rows.map((f) => f.id), off < topic.rows.length)}>{off < topic.rows.length ? 'Hide this whole section' : 'Turn this section back on'}</button>
       </div>
-      <FactTable rows={topic.rows} toggle />
+      <FactTable rows={topic.rows} toggle {find} />
     </details>
   {/each}
 
@@ -97,5 +104,7 @@
 {/if}
 
 <style>
+  .lsearch { display: flex; gap: 8px; margin: 8px 0 12px; }
+  .lsearch input { flex: 1; min-width: 0; min-height: 44px; }
   .tabs { mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent); }
 </style>

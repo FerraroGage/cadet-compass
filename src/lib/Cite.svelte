@@ -8,8 +8,7 @@
   let { fact }: { fact: Fact } = $props();
   // Plain mailto, so it works offline: the mail app keeps it until it can send.
   const report = $derived(`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Mistake in ${fact.id}`)}&body=${encodeURIComponent(
-    [`Fact: ${fact.id}`, `Question: ${fact.q}`, `Answer: ${fact.a}`, `Source: ${fact.source.title}, ${fact.source.locator}`, `App version: ${__APP_VERSION__}`, `Content version: ${app.bundle?.version ?? 'unknown'}`, '', "What's wrong:", ''].join('
-'))}`);
+    [`Fact: ${fact.id}`, `Question: ${fact.q}`, `Answer: ${fact.a}`, `Source: ${fact.source.title}, ${fact.source.locator}`, `App version: ${__APP_VERSION__}`, `Content version: ${app.bundle?.version ?? 'unknown'}`, '', "What's wrong:", ''].join('\n'))}`);
 </script>
 
 <div class="cite">

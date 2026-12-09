@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { app, facts, save, level, today } from '../lib/store.svelte';
+  import { app, facts, level, today } from '../lib/store.svelte';
   import { UNLOCK } from '../lib/xp';
   import { MODULES, quizzable } from '../lib/quiz';
 
@@ -10,14 +10,11 @@
   const mine = facts().filter((f) => quizzable(f, t));
 
   let f = $state({ module: '', topic: '', type: 'mc', n: '10', diff: '', timer: '', pool: 'all' });
-  let eventType = $state(app.profile!.eventType);
-  let eventDate = $state(app.profile!.eventDate);
   const topics = $derived([...new Set(mine.filter((x) => x.module === f.module).map((x) => x.topic))]);
   $effect(() => { if (!topics.includes(f.topic)) f.topic = ''; });
 
-  async function start(e: Event) {
+  function start(e: Event) {
     e.preventDefault();
-    await save('profile', { ...$state.snapshot(app.profile!), eventType: eventDate ? eventType || 'Inspection' : '', eventDate });
     location.hash = '#/train/quiz?' + new URLSearchParams(Object.entries(f).filter(([, v]) => v));
   }
 
@@ -126,18 +123,6 @@
         <label class="opt"><input type="radio" name="pool" value="all" bind:group={f.pool} /><span>Everything</span></label>
         <label class="opt"><input type="radio" name="pool" value="due" bind:group={f.pool} /><span>Due for review</span></label>
         <label class="opt"><input type="radio" name="pool" value="missed" bind:group={f.pool} /><span>Only what I have missed</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="block">
-      <legend><span class="n">5</span><span class="t">Exam date (optional)</span></legend>
-      <div class="in cols">
-        <label class="field"><span class="label">Event</span>
-          <select bind:value={eventType}><option value="">None</option><option>Inspection</option><option>Promotion board</option><option>Competition</option></select>
-        </label>
-        <label class="field"><span class="label">Date</span><input type="date" bind:value={eventDate} />
-          <span class="help">Shown as a countdown on your hub.</span>
-        </label>
       </div>
     </fieldset>
 

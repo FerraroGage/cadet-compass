@@ -28,7 +28,8 @@ export interface Step { key: string; name: string; facts: Fact[]; learned: numbe
 /** A fact counts as learned once it has been answered right at least once. */
 const learned = (f: Fact, progress: Record<string, Card>) => (progress[f.id]?.reps ?? 0) > 0;
 
-export function studyPath(branch: string, pool: Fact[], cap: Cap, progress: Record<string, Card>, order: Module[] = MODULES.map((m) => m.id)): Step[] {
+/** `first`: modules an upcoming event is about; their steps go ahead of the rank steps. */
+export function studyPath(branch: string, pool: Fact[], cap: Cap, progress: Record<string, Card>, order: Module[] = MODULES.map((m) => m.id), first: Module[] = []): Step[] {
   const ok = pool.filter((f) => fits(f, cap));
   // Within each step, items at the cadet's starting level come before the easier ones.
   const sort = (fs: Fact[]) => [...fs].sort((a, b) => Number((b.difficulty ?? 2) >= cap.min) - Number((a.difficulty ?? 2) >= cap.min) || (a.difficulty ?? 2) - (b.difficulty ?? 2));
@@ -38,6 +39,7 @@ export function studyPath(branch: string, pool: Fact[], cap: Cap, progress: Reco
     ...(SERVICES[branch] ?? []).map((s) => ({ key: s, name: `${SERVICE_NAME[s]} ranks`, facts: ok.filter((f) => serviceGroup(f.group, s)), href: `#/cards?set=${s}&${q}` })),
     ...order.map((m) => ({ key: m, name: MODULES.find((x) => x.id === m)!.name, facts: ok.filter((f) => f.module === m && !f.group?.startsWith('ins-') && !cadetGroup(f.group)), href: `#/cards/${m}?${q}` })),
   ];
+  steps.sort((x, y) => Number(first.includes(y.key as Module)) - Number(first.includes(x.key as Module)));
   return steps.filter((s) => s.facts.length).map((s) => ({ ...s, facts: sort(s.facts), learned: s.facts.filter((f) => learned(f, progress)).length }));
 }
 
@@ -48,3 +50,27 @@ export const nextStep = (steps: Step[]) => steps.find((s) => s.learned < Math.ce
 export function stepFacts(set: string, pool: Fact[]) {
   return set === 'cadet' ? pool.filter((f) => cadetGroup(f.group)) : pool.filter((f) => serviceGroup(f.group, set));
 }
+
+/** Modules each event is about, as cadets prepare for them. */
+export const EVENT_MODULES: Record<string, Module[]> = {
+  Inspection: ['uniform', 'ribbons'],
+  'Promotion board': ['knowledge', 'chain', 'ranks'],
+  Competition: ['drill', 'knowledge'],
+};
+export const EVENT_DAYS = 14;
+/** Days until the event, or null when none is set or it has passed. */
+export const daysTo = (date: string | undefined, today: string) => {
+  if (!date) return null;
+  const d = Math.round((Date.parse(date) - Date.parse(today)) / 864e5);
+  return d >= 0 ? d : null;
+};
+/** Within two weeks of an event, its modules go to the front; the rest keep their order. */
+export const eventModules = (eventType: string | undefined, days: number | null): Module[] => (days !== null && days <= EVENT_DAYS ? EVENT_MODULES[eventType ?? ''] ?? [] : []);
+export function withEvent(order: Module[], eventType: string | undefined, days: number | null): Module[] {
+  const first = eventModules(eventType, days);
+  return [...first.filter((m) => order.includes(m)), ...order.filter((m) => !first.includes(m))];
+}
+
+/** The module the session's quiz is on: the first in study order that still has unseen cards. */
+export const focusModule = (order: Module[], pool: Fact[], progress: Record<string, Card>): Module =>
+  order.find((m) => pool.some((f) => f.module === m && !progress[f.id])) ?? order.find((m) => pool.some((f) => f.module === m)) ?? order[0];

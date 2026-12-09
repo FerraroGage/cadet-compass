@@ -136,12 +136,13 @@
   </fieldset>
 
   <fieldset class="block">
-    <legend><span class="n">6</span><span class="t">Upcoming date (optional)</span></legend>
+    <legend id="event"><span class="n">6</span><span class="t">Inspection, board or competition</span></legend>
     <div class="in cols">
       <label class="field"><span class="label">Event</span>
         <select bind:value={f.eventType}><option value="">None</option><option>Inspection</option><option>Promotion board</option><option>Competition</option></select>
       </label>
       <label class="field"><span class="label">Date</span><input type="date" bind:value={f.eventDate} /></label>
+      <p class="help">In the last two weeks, your study path puts this event's subjects first.</p>
     </div>
   </fieldset>
 

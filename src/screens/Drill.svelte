@@ -2,7 +2,6 @@
   // Drill: the commands, the numbers you march by, practice giving commands aloud, and a card to print.
   import { app, facts, grade, tick, branchName } from '../lib/store.svelte';
   import { calls, cadence } from '../lib/drillParts';
-  import { sayCommand, canSpeak } from '../lib/speak';
   import { shuffle } from '../lib/quiz';
   import DrillCommands from './DrillCommands.svelte';
   import FactTable from '../lib/FactTable.svelte';
@@ -21,7 +20,6 @@
   let n = $state(0);
   let shown = $state(false);
   let right = $state(0);
-  let how = $state('');
   const cur = $derived(deck[n]);
   async function mark(ok: boolean) {
     if (ok) right++;
@@ -29,10 +27,8 @@
     void tick();
     n++;
     shown = false;
-    how = '';
   }
   const again = () => { deck = shuffle(all).slice(0, N); n = 0; right = 0; shown = false; };
-  const hear = (cmd: string) => (how = sayCommand(cmd));
 </script>
 
 <h1>Drill</h1>
@@ -67,8 +63,6 @@
           <div class="a" aria-live="polite">
             <p class="call">{cur.cmd}</p>
             {#if cur.foot}<p>Command of execution: <strong>{cur.foot}</strong></p>{/if}
-            <button class="btn" onclick={() => hear(cur.cmd)}>Hear it</button>
-            {#if how === 'beep'}<p class="help">This device has no voice, so you heard a beep. Read the command above.</p>{/if}
             <Cite fact={cur.fact} />
           </div>
         {/if}
@@ -82,7 +76,6 @@
           <button class="btn" onclick={() => mark(false)}>I missed it</button>
         </div>
       {/if}
-      {#if !canSpeak()}<p class="help">Your device can't speak commands, so Hear it plays a beep.</p>{/if}
     {/if}
 
   {:else if tab === 'card'}

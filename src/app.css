@@ -609,7 +609,7 @@ td .btn .icon { margin-right: var(--u); }
 .picks[aria-label='Program'] .pick[aria-checked='true']::after { border-color: #fff; background-color: var(--branch-2); }
 
 /* Menus in the rank chart look: a heading tab over a bordered box, one row per item with its symbol */
-.menuhead { display: inline-block; margin: calc(var(--u) * 2.5) 0 0; padding: 4px 14px; border-radius: 10px 10px 0 0; background: var(--navy); color: #fff; font-size: 0.9375rem; }
+.menuhead { display: block; width: fit-content; margin: calc(var(--u) * 2.5) 0 0; padding: 4px 14px; border-radius: 10px 10px 0 0; background: var(--navy); color: #fff; font-size: 0.9375rem; }
 .menu { list-style: none; margin: calc(var(--u) * 2) 0 0; padding: 0; border: var(--rule); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
 .menuhead + .menu { margin-top: 0; border-top-left-radius: 0; }
 .menu li { margin: 0; animation: rise 0.3s var(--soft) backwards; }

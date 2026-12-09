@@ -27,14 +27,17 @@
   const LAST = ['Enrollment', 'Eligibility', 'Program', 'Program basis', 'Program sponsorship', 'Purpose of drill', 'History', 'Drill history', 'Navy history', 'Coast Guard history', 'Marine Corps history', 'Glossary', 'Navy enlisted ranks', 'Navy officer ranks', 'Marine Corps enlisted ranks pay grades', 'Marine Corps officer ranks pay grades', 'Navy enlisted ranks pay grades', 'Navy officer ranks pay grades'];
   const ease = (t: string) => { const d = rows.filter((f) => f.topic === t).map((f) => f.difficulty ?? 2); return d.reduce((s, x) => s + x, 0) / d.length / 10; };
   const place = (t: string) => (FIRST.includes(t) ? FIRST.indexOf(t) - 100 : LAST.includes(t) ? LAST.indexOf(t) + 1 : ease(t));
-  const topics = $derived([...new Set(rows.map((f) => f.topic))].sort((a, b) => place(a) - place(b)).map((name) => ({ name, rows: rows.filter((f) => f.topic === name) })));
+  // Drill follows the order of the drill manual instead.
+  const DRILL = ['Drill terms', 'Steps and measures', 'Cadence', 'Halts and steps', 'Flanks and to the rear', 'Column movements', 'Obliques', 'Eyes right and left', 'Color guard', 'Purpose of drill'];
+  const drillAt = (t: string) => (DRILL.includes(t) ? DRILL.indexOf(t) : DRILL.length);
+  const topics = $derived([...new Set(rows.map((f) => f.topic))].sort((a, b) => (current.id === 'drill' ? drillAt(a) - drillAt(b) : 0) || place(a) - place(b)).map((name) => ({ name, rows: rows.filter((f) => f.topic === name) })));
 </script>
 
 <h1>Learn</h1>
 {#if !current}
   <p class="notice">Study content for your branch is not published yet.</p>
 {:else}
-  <nav class="tabs" aria-label="Modules">
+  <nav class="tabs" aria-label="Modules" {@attach (el) => { el.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }}>
     {#each mods as m}
       <a href="#/learn/{m.id}" aria-current={m.id === current.id ? 'page' : undefined}><Icon name={m.id} size={18} />{m.name}</a>
     {/each}

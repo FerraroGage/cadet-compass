@@ -257,13 +257,21 @@ describe('instructors', () => {
       (auth.uid(), 'usmc.chain.c', '{"reps":"lots","lapses":[],"due":"2026-99-99"}'),
       (auth.uid(), 'evil.hack.z', '{"reps":5}')`);
     await as(15, `select public.award_xp(gen_random_uuid(), 'lesson', $1::date)`, [await today()]);
+    for (const [s, ago] of [[0.8, 0], [0.6, 1], [0.5, 9]] as const)
+      await as(15, `select public.award_xp(gen_random_uuid(), 'quiz', $1::date - $2::integer, $3)`, [await today(), ago, s]);
     for (const who of [14, 15, 18]) await fails(who, `select * from public.class_report($1)`, [cid]);
     const rows = await report(17);
     expect(rows.map((r) => r.name)).toEqual(['Cadet 14', 'Cadet 15', 'Cadet 16']);
-    expect(Object.keys(rows[0]).sort()).toEqual(['avatar', 'days_active', 'due', 'last_day', 'learned', 'member', 'modules', 'name', 'points', 'weakest']);
-    expect(rows[1]).toMatchObject({ points: 10, days_active: 1, learned: 1, due: 1, modules: { drill: 1, ranks: 0, chain: 0 }, weakest: 'drill' });
+    expect(Object.keys(rows[0]).sort()).toEqual(['avatar', 'days_active', 'due', 'last_day', 'learned', 'member', 'missed', 'modules', 'name', 'points', 'quiz_last_week', 'quiz_week', 'quizzes_week', 'weakest']);
+    expect(rows[1]).toMatchObject({
+      days_active: 2, learned: 1, due: 1, weakest: 'drill', quizzes_week: 2,
+      modules: { drill: { learned: 1, misses: 2 }, ranks: { learned: 0, misses: 1 }, chain: { learned: 0, misses: 0 } },
+      missed: [{ id: 'usmc.drill.a', misses: 2 }, { id: 'usmc.ranks.b', misses: 1 }],
+    });
+    expect(Number(rows[1].quiz_week)).toBe(0.7);
+    expect(Number(rows[1].quiz_last_week)).toBe(0.5);
     expect(rows[1].last_day).toBeTruthy();
-    expect(rows[2]).toMatchObject({ points: 0, days_active: 0, learned: 0, due: 0, modules: {}, weakest: null, last_day: null });
+    expect(rows[2]).toMatchObject({ points: 0, days_active: 0, learned: 0, due: 0, modules: {}, weakest: null, last_day: null, missed: [], quiz_week: null, quizzes_week: 0, quiz_last_week: null });
     expect(rows.map((r) => r.member)).not.toContain(user(15)); // member ids, not account ids
   });
 
@@ -287,11 +295,13 @@ describe('instructors', () => {
     expect((await become(81, await newCode(14, cid))).problem).toMatch(/already has 3/);
   });
 
-  test('a member cannot remove an instructor; the owner can, and an instructor can leave', async () => {
+  test('no cadet can remove an instructor, not even the owner; an instructor can leave', async () => {
     const list = async () => as<{ instructor: string; name: string }>(14, `select * from public.list_instructors($1)`, [cid]);
     const id = (name: string) => list().then((l) => l.find((r) => r.name === name)!.instructor);
     await fails(15, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
-    await as(14, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
+    await fails(14, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
+    await fails(17, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]); // nor another instructor
+    await as(18, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 18')]);
     await as(19, `select public.remove_instructor($1, $2)`, [cid, await id('Cadet 19')]);
     expect((await list()).map((r) => r.name)).toEqual(['Cadet 17']);
   });

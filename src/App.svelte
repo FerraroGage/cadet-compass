@@ -2,7 +2,8 @@
   import { tick } from 'svelte';
   import { Tween } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { app, boot, xpTotal, streak } from './lib/store.svelte';
+  import { app, boot, xpTotal, streak, goalMet, save, today } from './lib/store.svelte';
+  import { applyReminder, onReminderTap } from './lib/reminders';
   import { initBackend } from './lib/backend';
   import Onboarding from './screens/Onboarding.svelte';
   import Hub from './screens/Hub.svelte';
@@ -54,6 +55,18 @@
     return () => removeEventListener('hashchange', onHash);
   });
   boot().then(initBackend);
+  onReminderTap();
+
+  // Study reminders follow the setting, and today's is dropped once the daily goal is reached.
+  const doneToday = $derived(app.ready && goalMet());
+  $effect(() => {
+    if (!app.ready || !app.onboarded) return;
+    const r = $state.snapshot(app.reminder);
+    const items = app.profile?.minutes || 10;
+    applyReminder(r, items, doneToday, {
+      doneToday: goalMet, shownOn: () => app.remindedOn || null, markShown: () => save('remindedOn', today()),
+    }).catch(() => { /* blocked or unsupported: Settings explains */ });
+  });
 
   // The loading screen lives in index.html so it shows before this script loads. It fades as soon as the app is ready,
   // with a short floor so a fast load does not just flash it.

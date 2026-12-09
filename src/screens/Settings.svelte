@@ -9,6 +9,7 @@
   import InstallGuide from '../lib/InstallGuide.svelte';
   import Update from '../lib/Update.svelte';
   import { checkForUpdate, installedVersion, type Release } from '../lib/update';
+  import { askPermission, permission, type Permission } from '../lib/reminders';
 
   let { page }: { page: string } = $props();
   const b = app.bundle!;
@@ -33,6 +34,22 @@
     try { update = await checkForUpdate(); if (!update) checked = 'You have the latest version.'; }
     catch { checked = 'Could not reach GitHub. Check your connection and try again.'; }
     checking = false;
+  }
+  // Study reminders: switching on asks the device for permission first, and stays off without it.
+  let allowed = $state<Permission | null>(null);
+  $effect(() => { if (!page) permission().then((p) => (allowed = p)).catch(() => (allowed = 'unsupported')); });
+  let remindMsg = $state('');
+  async function setReminder(on: boolean, el?: HTMLInputElement) {
+    remindMsg = '';
+    if (on) {
+      allowed = await askPermission().catch(() => 'unsupported' as const);
+      if (allowed !== 'granted') {
+        if (el) el.checked = false;
+        remindMsg = allowed === 'unsupported' ? 'This browser cannot show notifications.' : 'Notifications are blocked for Cadet Compass. Allow them in your phone or browser settings, then switch this on again.';
+        return;
+      }
+    }
+    await save('reminder', { ...app.reminder, on });
   }
   let failed = $state('');
   async function wipe() {
@@ -171,6 +188,18 @@
       <option value="in">Inches</option><option value="cm">Centimeters</option>
     </select>
   </label>
+
+  <h2>Study reminders</h2>
+  <label class="opt">
+    <input type="checkbox" checked={app.reminder.on} onchange={(e) => setReminder(e.currentTarget.checked, e.currentTarget)} />
+    <span>Remind me to study every day<small>Skipped on days you have already reached your goal.</small></span>
+  </label>
+  <label class="field" style="margin-top: 8px"><span class="label">Time</span>
+    <input type="time" value={app.reminder.time} disabled={!app.reminder.on} onchange={(e) => { const time = e.currentTarget.value; if (time) save('reminder', { ...app.reminder, time }); }} />
+  </label>
+  {#if remindMsg}<p class="err" role="alert">{remindMsg}</p>
+  {:else if app.reminder.on && allowed && allowed !== 'granted'}<p class="err" role="alert">Reminders are on, but notifications are blocked for Cadet Compass. Allow them in your phone or browser settings.</p>{/if}
+  {#if !inApk()}<p class="help">On the website, reminders show while Cadet Compass is open, and sometimes in the background if you installed it from Chrome. The Android app reminds you on time even when it is closed.</p>{/if}
 
   {#if inApk()}
     <h2>App updates</h2>

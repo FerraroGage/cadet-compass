@@ -7,6 +7,7 @@ import { CONTENT_PUBLIC_KEY } from './content-key';
 import { review, type Card, type Grade } from './srs';
 import type { Placement, Weights } from './quiz';
 import weightDefaults from '../data/question-weights.json';
+import type { Reminder } from './reminders';
 import { earn, levelOf, streakOf, LABEL, MILESTONES, type Kind, type XpEvent } from './xp';
 
 export type Branch = 'usmc' | 'army' | 'navy' | 'usaf' | 'ussf' | 'uscg';
@@ -48,7 +49,8 @@ interface Saved {
   onboarded: boolean; step: string;              // where onboarding stands
   ledger: XpEvent[]; days: Record<string, number>; best: number; // XP events, items studied per day, longest streak
   serverXp: number | null; dirty: string[];      // account sync: the server's total, cards not yet uploaded
-  remind: boolean; ageBlocked: boolean;
+  reminder: Reminder; remindedOn: string; // daily study reminder, and the last day the website showed one
+  ageBlocked: boolean;
   nudgeAt: string; // when the guest sign-up reminder was last put off
   apkSkip: boolean; // the website stopped offering the Android app
   scores: Record<string, number>; // best score per game, on this device
@@ -61,7 +63,7 @@ interface Saved {
   checks: Record<string, string[]>; // inspection checklist lines ticked, by uniform id
   dev: boolean; weightsOverride: Weights | null; // developer mode, and this device's own question weights
 }
-const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], remind: false, ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
+const DEFAULTS: Saved = { profile: null, terms: null, placement: null, seenVersion: 0, onboarded: false, step: '', ledger: [], days: {}, best: 0, serverXp: null, dirty: [], reminder: { on: false, time: '19:00' }, remindedOn: '', ageBlocked: false, nudgeAt: '', apkSkip: false, scores: {}, hidden: [], theme: 'system', units: 'in', wording: 'simple', cut: 'male', rack: { ids: [], devices: {} }, checks: {}, dev: false, weightsOverride: null };
 
 export const app = $state({
   ready: false, error: '', notice: '',
@@ -166,6 +168,9 @@ export async function award(kind: Kind, d: { score?: number; n?: number } = {}):
   else void hooks.sync();
   return pts;
 }
+
+/** Today's items reached the daily goal. */
+export const goalMet = () => (app.days[today()] ?? 0) >= (app.profile?.minutes || 10);
 
 /** Counts items studied today toward the daily goal: one item for each minute of the cadet's daily time. */
 export async function tick(n = 1) {

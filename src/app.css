@@ -100,12 +100,12 @@ a { color: var(--navy); text-underline-offset: 3px; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: calc(var(--u) * 3); }
 .field { display: block; margin-bottom: calc(var(--u) * 1.5); }
 .field > span { display: block; margin-bottom: calc(var(--u) / 2); }
-input[type='text'], input[type='email'], input[type='password'], input[type='date'], select { width: 100%; min-height: 50px; padding: 0 calc(var(--u) * 1.5); border: 2px solid var(--edge); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; transition: border-color 0.15s; }
+input[type='text'], input[type='email'], input[type='password'], input[type='date'], input[type='time'], select { width: 100%; min-height: 50px; padding: 0 calc(var(--u) * 1.5); border: 2px solid var(--edge); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; transition: border-color 0.15s; }
 input:hover:not([type='checkbox'], [type='radio']), select:hover:not(:disabled) { border-color: var(--ink-2); }
 
 /* Drop-downs: one chevron, and where the browser allows it (appearance: base-select) a styled list */
 select { appearance: none; -webkit-appearance: none; padding-right: calc(var(--u) * 5); background: var(--sheet) var(--chev) no-repeat right 12px center / 20px; cursor: pointer; }
-select:disabled { background-color: var(--fill); color: #5f6b78; cursor: not-allowed; }
+select:disabled, input[type='time']:disabled { background-color: var(--fill); color: #5f6b78; cursor: not-allowed; }
 @supports (appearance: base-select) {
   select, ::picker(select) { appearance: base-select; }
   select { align-items: center; }

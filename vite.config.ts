@@ -28,6 +28,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,woff2,png,jpg,svg,ico}'],
         // The content bundle is fetched, signature-checked and kept in IndexedDB by the app itself.
         globIgnores: ['content/**'],
+        // Study reminders in the background, for an installed Chrome app.
+        importScripts: ['reminders-sw.js'],
       },
     }),
   ],

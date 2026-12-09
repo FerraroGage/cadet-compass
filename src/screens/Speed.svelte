@@ -121,7 +121,7 @@
         </button>
       {/each}
     </div>
-    {#if phase === 'ask' || (phase === 'shown' && picked !== cur.q.correct)}<Skip onskip={skip} after={phase === 'shown'} />{/if}
+    {#if phase === 'ask' || (phase === 'shown' && picked !== cur.q.correct)}<Skip onskip={skip} after={phase === 'shown'} tip={false} />{/if}
     {#if phase === 'shown'}
       <div class="verdictbar {picked === cur.q.correct ? 'good' : 'bad'}" role="status">
         <strong>{picked === cur.q.correct ? `+${gained}` : picked === -1 ? 'Out of time' : 'Not this time'}</strong>

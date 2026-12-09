@@ -7,3 +7,6 @@ keys/
 .env.*
 !.env.example
 officials-report.md
+
+# Local editor and assistant settings
+.claude/

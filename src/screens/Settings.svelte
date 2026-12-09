@@ -56,7 +56,7 @@
   }
   const PAGES = [
     ['about', 'About', 'What this app is and is not', 'info'],
-    ['changes', 'What changed', `Content version ${b.version}, ${fmtDate(b.date)}`, 'news'],
+    ['changes', 'What changed', `You're on version ${__APP_VERSION__}`, 'news'],
     ['legal', 'Legal and credits', 'Disclaimer, fonts, software, sources', 'letters'],
     ['terms', 'Terms of Service', TERMS[0].date, 'regulations'],
     ['privacy', 'Privacy Policy', PRIVACY[0].date, 'lock'],
@@ -79,13 +79,23 @@
     ['Logo, app icon and avatars', 'Made for this app', 'Original work'],
   ];
   const sources = [...new Map(b.facts.map((f) => [f.source.url, f])).values()];
+  import { VERSIONS, type AppVersion } from '../lib/versions';
 </script>
 
 {#if page === 'changes'}
   <h1>What changed</h1>
-  <p class="label">You have content version {b.version}, dated {fmtDate(b.date)}</p>
+  <p class="label">You're on version {__APP_VERSION__}, with study content update {b.version}</p>
+  {#snippet entry(v: AppVersion)}
+    <h2>Version {v.version}, {fmtDate(v.date)} {#if v.version === __APP_VERSION__}<span class="tag">Yours</span>{/if}</h2>
+    <ul>{#each v.changes as line}<li>{line}</li>{/each}</ul>
+  {/snippet}
+  {#each VERSIONS.slice(0, 4) as v}{@render entry(v)}{/each}
+  <details class="fold"><summary>Older versions</summary><div class="foldin">{#each VERSIONS.slice(4) as v}{@render entry(v)}{/each}</div></details>
+
+  <h2>Study content updates</h2>
+  <p class="help">Facts and questions are updated on their own, without a new app version.</p>
   {#each b.changelog as c}
-    <h2>Version {c.version}, {fmtDate(c.date)} {#if c.version > seen}<span class="tag">New</span>{/if}</h2>
+    <h3>Update {c.version}, {fmtDate(c.date)} {#if c.version > seen}<span class="tag">New</span>{/if}</h3>
     <ul>{#each c.changes as line}<li>{line}</li>{/each}</ul>
   {/each}
 {:else if page === 'about'}

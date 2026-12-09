@@ -92,6 +92,7 @@
 {/if}
 
 <p class="help" style="margin-top: 24px">Your instructor and your unit's standing orders outrank anything in this app. Cadet Compass is an unofficial study aid.</p>
+<p class="help">You're on version {__APP_VERSION__}. <a href="#/settings/changes">See what's new</a>.</p>
 
 <style>
   .today { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; margin-top: 12px; padding: 16px; border: var(--rule); border-radius: var(--r); background: var(--sheet); color: var(--ink); }

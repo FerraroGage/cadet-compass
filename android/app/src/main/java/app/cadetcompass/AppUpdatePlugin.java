@@ -23,8 +23,9 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.MessageDigest;
-import java.util.Arrays;
 import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * Updates the sideloaded APK from this project's GitHub releases.
@@ -137,30 +138,45 @@ public class AppUpdatePlugin extends Plugin {
     }
 
     /** The file must be this app, signed with the same key, and newer. Android checks the key again when installing. */
-    @SuppressWarnings("deprecation")
     private void check(File apk) throws Exception {
         PackageManager pm = getContext().getPackageManager();
         String name = getContext().getPackageName();
-        int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? PackageManager.GET_SIGNING_CERTIFICATES : PackageManager.GET_SIGNATURES;
-        PackageInfo got = pm.getPackageArchiveInfo(apk.getPath(), flags);
-        PackageInfo mine = pm.getPackageInfo(name, flags);
+        PackageInfo got = pm.getPackageArchiveInfo(apk.getPath(), signingFlags());
+        PackageInfo mine = pm.getPackageInfo(name, signingFlags());
         if (got == null || !name.equals(got.packageName)) throw new Exception("The download is not Cadet Compass.");
         if (code(got) <= code(mine)) throw new Exception("You already have this version or a newer one.");
-        if (!Arrays.equals(fingerprint(got), fingerprint(mine))) throw new Exception("The download is not signed by Cadet Compass, so it was not installed.");
+        Set<String> theirs = signers(got), ours = signers(mine);
+        if (theirs.isEmpty() || ours.isEmpty()) throw new Exception("Could not read the download's signature, so it was not installed.");
+        if (!theirs.equals(ours)) throw new Exception("The download is not signed by Cadet Compass, so it was not installed.");
     }
 
+    /**
+     * Both flags on purpose. On Android 9 to 12, reading a downloaded file (not an installed app) with only
+     * GET_SIGNING_CERTIFICATES often leaves signingInfo empty, which made every real update look unsigned.
+     * GET_SIGNATURES still fills the older field on those versions.
+     */
     @SuppressWarnings("deprecation")
-    private static byte[] fingerprint(PackageInfo p) throws Exception {
-        Signature[] sigs;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            if (p.signingInfo == null) return new byte[0];
-            sigs = p.signingInfo.getApkContentsSigners();
-        } else {
-            sigs = p.signatures;
+    private static int signingFlags() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
+            ? PackageManager.GET_SIGNING_CERTIFICATES | PackageManager.GET_SIGNATURES
+            : PackageManager.GET_SIGNATURES;
+    }
+
+    /** The SHA-256 of each signing certificate, as hex. Uses the newer field when Android filled it, else the older one. */
+    @SuppressWarnings("deprecation")
+    private static Set<String> signers(PackageInfo p) throws Exception {
+        Signature[] sigs = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && p.signingInfo != null) sigs = p.signingInfo.getApkContentsSigners();
+        if (sigs == null || sigs.length == 0) sigs = p.signatures;
+        Set<String> out = new TreeSet<>();
+        if (sigs == null) return out;
+        for (Signature s : sigs) {
+            if (s == null) continue;
+            byte[] d = MessageDigest.getInstance("SHA-256").digest(s.toByteArray());
+            StringBuilder hex = new StringBuilder();
+            for (byte b : d) hex.append(String.format(Locale.ROOT, "%02x", b));
+            out.add(hex.toString());
         }
-        if (sigs == null || sigs.length == 0) return new byte[0];
-        MessageDigest sha = MessageDigest.getInstance("SHA-256");
-        for (Signature s : sigs) sha.update(sha.digest(s.toByteArray()));
-        return sha.digest();
+        return out;
     }
 }

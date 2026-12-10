@@ -3,6 +3,12 @@
 export interface AppVersion { version: string; date: string; changes: string[] }
 
 export const VERSIONS: AppVersion[] = [
+  { version: '0.14.0', date: '2026-12-10', changes: [
+    'On Android, the back gesture goes back a screen instead of closing the app.',
+    'Setup works on computers, and the age checkbox is no longer hidden under the buttons.',
+    'On a computer, press 1 to 4 to answer and Enter for the next question. Tapping the question card also moves on.',
+    'Leaving a quiz partway asks first, and Home lets you pick it up where you left off.',
+  ] },
   { version: '0.13.1', date: '2026-12-09', changes: ['The website updates itself to the newest version, even in a tab left open.'] },
   { version: '0.13.0', date: '2026-12-09', changes: [
     'Instructor view: a class can add up to 3 instructors with a one-time code from Classes.',

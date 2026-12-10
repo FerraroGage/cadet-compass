@@ -4,6 +4,7 @@
   import { configured } from '../lib/backend';
   import { MODULES, quizzable, modulePriority, summarize } from '../lib/quiz';
   import Icon from '../lib/Icon.svelte';
+  import { lastRun } from '../lib/run';
   import LevelBadge from '../lib/LevelBadge.svelte';
   import { badgeOf, badgeText } from '../lib/levelBadge';
   import { capOf, studyPath, nextStep, withEvent, eventModules, daysTo, focusModule } from '../lib/path';
@@ -34,12 +35,14 @@
   // Guests are asked now and then to make an account, so a lost phone does not take their progress with it.
   // "Not now" puts it off for 5 days. Only asked once a first session is finished.
   const NUDGE_DAYS = 5;
+  const run = lastRun();
   const finished = app.ledger.some((e) => e.kind === 'lesson' || e.kind === 'quiz') || Object.keys(app.days).some((d) => d < t);
   const nudge = $derived(configured && !app.user && xpTotal() > 0 && finished && (!app.nudgeAt || (Date.parse(t) - Date.parse(app.nudgeAt)) / 864e5 >= NUDGE_DAYS));
 </script>
 
 <h1>{greeting}</h1>
 <p class="label">{[branchName(p.branch) + ' JROTC', p.level, p.region].filter(Boolean).join(' / ')}</p>
+{#if run}<p class="notice">You left a quiz partway: {run.label}. <a href={run.hash}>Pick up where you left off</a></p>{/if}
 
 {#if !cards.length}
   <p class="notice"><strong>Study content for {branchName(p.branch)} JROTC is not published yet.</strong> Each program is added once it has been checked against that program's own publications. You can switch program in <a href="#/profile/edit">your profile</a>.</p>

@@ -10,6 +10,7 @@
   import Cite from '../lib/Cite.svelte';
   import Ask from '../lib/Ask.svelte';
   import Skip from '../lib/Skip.svelte';
+  import { leave, saveRun, lastRun, clearRun } from '../lib/run';
 
   let { params }: { params: URLSearchParams } = $props();
   const t = today();
@@ -33,9 +34,18 @@
   // One entry per question: the fact, its choices (kept so a review shows the same ones), and the result once answered.
   type Item = { fact: (typeof pool)[number]; q: Question | null; picked: number | null; ok?: boolean };
   const deal = (): Item[] => pickWeighted(pool, Number(p('n')) || 10, effectiveWeights()).map((fact) => ({ fact, q: recall ? null : buildQuestion(fact, all), picked: null }));
-  let set = $state<Item[]>(deal());
+  // Picking up an unfinished quiz from this address, if every question in it still exists.
+  type Saved = { i: number; items: { id: string; q: Question | null; picked: number | null; ok?: boolean }[] };
+  const resumed = (() => {
+    const r = lastRun();
+    if (r?.hash !== location.hash) return null;
+    const d = r.data as Saved;
+    const items = d.items.map((x) => ({ ...x, fact: pool.find((f) => f.id === x.id) }));
+    return items.every((x) => x.fact) ? { i: d.i, items: items.map(({ id: _, ...x }) => x as Item) } : null;
+  })();
+  let set = $state<Item[]>(resumed?.items ?? deal());
 
-  let i = $state(0); // the question being answered
+  let i = $state(resumed?.i ?? 0); // the question being answered
   let view = $state<number | null>(null); // an earlier question being looked at again
   let revealed = $state(false); // recall only: answer on screen, not yet marked
   let left = $state(seconds);
@@ -101,6 +111,16 @@
       if (left <= 0) mark(false); // time ran out
     }, 1000);
     return () => clearInterval(id);
+  });
+  // Mid-quiz: kept for resuming, and leaving asks first. Finished: forgotten.
+  $effect(() => {
+    const items = $state.snapshot(set);
+    if (i >= items.length) { clearRun(); leave.msg = ''; return; }
+    if (!items.some((x) => x.ok !== undefined)) { leave.msg = ''; return; }
+    saveRun({ hash: location.hash, label: `${title}, question ${i + 1} of ${items.length}`, at: Date.now(),
+      data: { i, items: items.map((x) => ({ id: x.fact.id, q: x.q, picked: x.picked, ok: x.ok })) } satisfies Saved });
+    leave.msg = 'Leave this quiz? You can pick it up again from Home.';
+    return () => { leave.msg = ''; };
   });
   const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   const title = session ? "Today's session" : p('pool') === 'missed' ? 'Missed questions' : p('pool') === 'due' ? 'Due for review'
@@ -186,7 +206,7 @@
         <button class="btn" onclick={async () => { await mark(false); next(); }}>I missed it</button>
       </div>
     {:else if answered}
-      <div class="row"><button class="btn primary" onclick={next}>{i + 1 === set.length ? 'See score' : 'Next question'}</button></div>
+      <div class="row"><button class="btn primary" data-next onclick={next}>{i + 1 === set.length ? 'See score' : 'Next question'}</button></div>
     {/if}
   {/if}
 {/if}

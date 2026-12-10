@@ -46,6 +46,16 @@
     document.querySelector<HTMLElement>('.ob h1')?.focus({ preventScroll: true }); // screen readers announce the new question
   }
   const next = () => show(STEPS[index + 1], 1);
+  // The Android back gesture steps back through setup, like the Back arrow (see App.svelte).
+  $effect(() => {
+    const w = window as unknown as { cadetSetupBack?: () => boolean };
+    w.cadetSetupBack = () => {
+      if (step === 'splash') return false;
+      void show(['results', 'test'].includes(step) ? 'theme' : STEPS[index - 1], -1);
+      return true;
+    };
+    return () => { delete w.cadetSetupBack; };
+  });
   // The 13+ agreement comes first, on the welcome screen, before any answer is saved.
   async function start() {
     if (!app.terms) await save('terms', { version: TERMS[0].version, acceptedOn: t });
@@ -276,7 +286,7 @@
           {/if}
         {:else if step === 'test' && pool.length >= TEST_LENGTH}
           {#if cur}
-            <button class="btn primary wide" disabled={picked === null} onclick={() => { if (app.placement!.done) { cur = null; picked = null; void next(); } else loadQuestion(); }}>Continue</button>
+            <button class="btn primary wide" data-next disabled={picked === null} onclick={() => { if (app.placement!.done) { cur = null; picked = null; void next(); } else loadQuestion(); }}>Continue</button>
           {:else}
             <button class="btn primary wide" onclick={startTest}>{app.placement?.done ? 'Take it again' : 'Start the test'}</button>
           {/if}

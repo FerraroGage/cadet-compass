@@ -241,7 +241,9 @@ nav.bar a[aria-current='page'] svg { transform: translateY(-2px) scale(1.12); }
 .pick.right { border-color: var(--good); background: var(--good-tint); }
 .pick.wrong { border-color: var(--red); background: var(--red-tint); }
 .pick:disabled { cursor: default; color: var(--ink); }
-.hero { display: grid; justify-items: center; align-content: center; text-align: center; gap: calc(var(--u) * 2); min-height: 70dvh; }
+.hero { display: grid; justify-items: center; align-content: center; text-align: center; gap: calc(var(--u) * 2); min-height: 45dvh; }
+/* The welcome screen has three buttons in the bar, so leave room for all of them above it. */
+.ob-body:has(.hero) { padding-bottom: 210px; }
 .hero img { width: min(78%, 300px); height: auto; }
 .hero p { font-size: 1.125rem; font-weight: 500; margin: 0; }
 .feedback { margin-top: calc(var(--u) * 2); padding: calc(var(--u) * 1.5) calc(var(--u) * 2); border-radius: var(--r); animation: rise 0.25s var(--ease) backwards; }
@@ -687,6 +689,16 @@ td .btn .icon { margin-right: var(--u); }
   .ob { max-width: 46rem; padding-inline: 32px; }
   .ob h1 { font-size: 2.125rem; margin-top: 6vh; }
   .ob-foot div { max-width: 46rem; padding-inline: 16px; }
+}
+/* Computers: the setup sits in a centered panel with its buttons right under the question,
+   instead of a phone-style bar stuck to the bottom of a wide screen. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .ob { min-height: auto; margin: 6vh auto; padding: 8px 40px 32px; border: var(--rule); border-radius: calc(var(--r) * 2); background: var(--sheet); }
+  .ob-body, .ob-body:has(.hero) { flex: none; padding-bottom: 0; }
+  .ob h1 { margin-top: 24px; }
+  .hero { min-height: 0; padding-top: 32px; }
+  .ob-foot { position: static; padding: 24px 0 0; border: 0; background: none; }
+  .ob-foot div { max-width: none; padding: 0; }
 }
 
 /* Program badge on the setup picker: each one carries its own service colors through data-branch. */

@@ -27,6 +27,7 @@
   import ApkPrompt from './lib/ApkPrompt.svelte';
   import UpdatePrompt from './lib/UpdatePrompt.svelte';
   import { inApk } from './lib/apk';
+  import { leave } from './lib/run';
   import LevelBadge from './lib/LevelBadge.svelte';
   import { badgeText } from './lib/levelBadge';
   import Learn from './screens/Learn.svelte';
@@ -50,6 +51,9 @@
   $effect(() => {
     // Screens cross-fade where the browser supports view transitions; elsewhere they just change.
     const onHash = () => {
+      // Leaving a quiz in progress asks first; staying puts the address back without a new history step.
+      if (leave.msg && !confirm(leave.msg)) { history.replaceState(null, '', '#/' + hash); return; }
+      leave.msg = '';
       const go = () => { hash = location.hash.slice(2); scrollTo(0, 0); return tick(); };
       if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go);
       else go();
@@ -57,6 +61,16 @@
     addEventListener('hashchange', onHash);
     return () => removeEventListener('hashchange', onHash);
   });
+  // The Android back gesture (MainActivity asks this). True when the app went back a step;
+  // false on Home or the first setup screen, and then Android puts the app away.
+  const w = window as unknown as { cadetBack: () => boolean; cadetSetupBack?: () => boolean };
+  w.cadetBack = () => {
+    if (w.cadetSetupBack) return w.cadetSetupBack();
+    if (section === 'hub') return false;
+    if (history.length > 1) history.back();
+    else location.hash = '#/hub';
+    return true;
+  };
   // Reminders are rebuilt on every launch and whenever the daily goal is met.
   boot().then(initBackend).then(() => { hooks.remind = refreshReminders; return refreshReminders(); });
 

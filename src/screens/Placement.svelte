@@ -83,7 +83,7 @@
     </div>
     <p class="help" style="margin-top: 16px">You can leave at any time. The test picks up where you stopped.</p>
   {:else}
-    <div class="row"><button class="btn primary" onclick={load}>{app.placement!.done ? 'See results' : 'Next question'}</button></div>
+    <div class="row"><button class="btn primary" data-next onclick={load}>{app.placement!.done ? 'See results' : 'Next question'}</button></div>
   {/if}
 {:else if results}
   <p class="label">Tested {fmtDate(app.placement!.finishedOn!)}. Retest after {fmtDate(addDays(app.placement!.finishedOn!, 14))}.</p>

@@ -178,6 +178,7 @@ export async function tick(n = 1) {
 /** Removes the profile, progress, test results and stored content from this device. */
 export async function wipeLocal() {
   await db.delete();
+  localStorage.removeItem('cc-run'); // an unfinished quiz (lib/run.ts) belongs to the cadet leaving
   location.hash = '';
   location.reload();
 }

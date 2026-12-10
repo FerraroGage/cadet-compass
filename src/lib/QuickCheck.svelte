@@ -70,7 +70,7 @@
       </div>
       {#if picked >= 0}
         <p class="verdict {picked === cur.q.correct ? 'good' : 'bad'}" role="status">{picked === cur.q.correct ? 'Correct' : `Not quite. ${term(cur.fact.a)}.`}</p>
-        <button class="btn primary" onclick={next}>{n + 1 < set.length ? 'Next' : 'Finish'}</button>
+        <button class="btn primary" data-next onclick={next}>{n + 1 < set.length ? 'Next' : 'Finish'}</button>
       {/if}
     {/if}
   </section>
